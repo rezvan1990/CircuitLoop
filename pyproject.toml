@@ -4,35 +4,42 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "circuitloop"
-version = "1.0.0"
-description = "Machine learning and operations research for industrial waste forecasting, circular economy optimization, and sustainable regional development."
+version = "2.0.0"
+description = "Machine learning and optimization for sustainable manufacturing and regional industrial waste management."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [{ name = "Rezvan Rezaei", email = "Rezvan.ca90@gmail.com" }]
 dependencies = [
     "numpy>=2.0,<3.0",
+    "pandas>=2.2,<4.0",
     "scipy>=1.14,<2.0",
     "scikit-learn>=1.5,<2.0",
+    "xgboost>=2.1,<4.0",
+    "shap>=0.46,<1.0",
+    "geopandas>=1.0,<2.0",
+    "folium>=0.18,<2.0",
+    "matplotlib>=3.9,<4.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "matplotlib>=3.9",
     "pytest>=8.0",
     "ruff>=0.8",
+    "nbformat>=5.10",
     "playwright>=1.49",
 ]
 
 [tool.setuptools]
-py-modules = ["circuitloop"]
+py-modules = ["circuitloop", "region"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.ruff]
-line-length = 100
+line-length = 105
 target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

@@ -1,188 +1,95 @@
-# CircuitLoop
-
-**Apprentissage automatique et recherche opérationnelle pour la prévision des rebuts industriels, l'optimisation de l'économie circulaire et le développement régional durable.**
+# CircuitLoop : Apprentissage automatique et optimisation pour la fabrication durable et la gestion régionale des déchets industriels
 
 [![CI](https://github.com/rezvan1990/CircuitLoop/actions/workflows/ci.yml/badge.svg)](https://github.com/rezvan1990/CircuitLoop/actions/workflows/ci.yml)
-[![Démo interactive](https://img.shields.io/badge/D%C3%A9mo%20interactive-GitHub%20Pages-117a6b?logo=github)](https://rezvan1990.github.io/CircuitLoop/)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab?logo=python&logoColor=white)](https://www.python.org/)
-[![Licence : MIT](https://img.shields.io/badge/Licence-MIT-0f3a33.svg)](LICENSE)
-[![Données : Synthétiques](https://img.shields.io/badge/Donn%C3%A9es-Synth%C3%A9tiques%20(D%C3%A9clar%C3%A9es)-d97706.svg)](#6-description-du-jeu-de-donn%C3%A9es)
+[![Pages](https://github.com/rezvan1990/CircuitLoop/actions/workflows/pages.yml/badge.svg)](https://rezvan1990.github.io/CircuitLoop/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
 
-**Documentation :** [English](README.md) · **Français** | **Tableau de bord interactif :** [rezvan1990.github.io/CircuitLoop](https://rezvan1990.github.io/CircuitLoop/) | **Données :** [CSV synthétique](factory_weeks.csv) · [25 plans optimaux (JSON)](results.json)
+**Tableau de bord interactif en ligne (EN / FR) :** [https://rezvan1990.github.io/CircuitLoop/](https://rezvan1990.github.io/CircuitLoop/)  
+**Version anglaise :** [README.md](README.md) · **Étude régionale Québec :** [docs/region.html](https://rezvan1990.github.io/CircuitLoop/region.html)
 
----
-
-## 1. Présentation du projet
-
-**CircuitLoop** est un prototype de recherche reproductible reliant le **génie industriel**, l'**apprentissage automatique**, la **recherche opérationnelle**, l'**économie circulaire** et le **développement territorial durable**.
-
-Il examine une question concrète de planification régionale :
-
-> *Dans quelles conditions de portée logistique et de capacité six usines régionales d'assemblage électronique peuvent-elles retenir davantage de rebuts de cartes de circuits imprimés (PCB) dans un réseau régional mutualisé — sans agrandir les centres existants ?*
-
-CircuitLoop couple un **modèle de prévision temporelle** à un **programme linéaire (PL) d'affectation spatiale** et rend les 25 scénarios de politique explorables via un **tableau de bord interactif bilingue (FR/EN)** autonome.
-
-> **Déclaration sur les données synthétiques :** Toutes les coordonnées d'usines, séries hebdomadaires de production, masses de rebuts, capacités des centres et grilles tarifaires (CAD/kg) de ce dépôt sont **entièrement synthétiques** et générées de manière déterministe (`seed = 42`). Aucune donnée industrielle privée n'est utilisée, et les économies simulées ne démontrent pas une réduction réelle des déchets ni des émissions.
+> **Intégrité scientifique et provenance des données :** Ce dépôt sépare strictement les **données gouvernementales et géographiques réelles** (tonnages 2023 du MELCCFP pour les 8 MRC du Bas-Saint-Laurent ; coordonnées WGS84 réelles), le **contexte documenté issu de la littérature vérifiée** (Nord de l'Iran / province du Gilan), les **données synthétiques** (simulation hebdomadaire de 630 lignes de rebuts de cartes électroniques et pôles régionaux hypothétiques) et les **estimations de scénarios** (émissions de transport basées sur les facteurs officiels US EPA 2025 et UK DESNZ 2025). Aucun déploiement industriel réel ni aucune donnée d'usine iranienne n'ont été fabriqués.
 
 ---
 
-## 2. Objectifs de recherche
+## 1. Contexte de recherche
 
-1. **Prévoir la génération hebdomadaire de rebuts industriels** à partir de variables disponibles au moment de la planification (identifiant d'usine, volume prévu, part d'assemblages complexes, semaines depuis la dernière maintenance) avec une séparation temporelle stricte.
-2. **Formuler et résoudre un modèle d'optimisation circulaire** intégrant frais de traitement des centres, coûts de transport proportionnels à la distance, limites de capacité, rayon maximal de collecte et recours externe.
-3. **Quantifier l'arbitrage entre coopération territoriale et investissement en capacité** : comparer l'élargissement de la portée de collecte (40 km → 60 km) à un agrandissement physique des centres (+25 %).
-4. **Fournir un outil d'aide à la décision bilingue, auditable et interactif** permettant d'analyser les flux, les goulots d'étranglement et la sensibilité des politiques directement dans un navigateur.
+La fabrication industrielle génère des flux de matières résiduelles complexes qui relient le génie industriel, l'intelligence artificielle, l'économie circulaire et le développement territorial. Dans l'assemblage électronique — notamment la production de cartes de circuits imprimés (PCB) — les taux de rebut varient selon le volume produit, la complexité des assemblages et les cycles d'entretien préventif des lignes SMT.
 
----
+Ce cadre de recherche s'appuie sur une expérience industrielle en fabrication électronique, contrôle qualité, planification de la production et inspection industrielle par IA en Iran. Dans les territoires manufacturiers situés hors des grands centres métropolitains, les PME manquent souvent d'un volume critique individuel pour justifier des infrastructures locales de valorisation.
 
-## 3. Méthodologie
+CircuitLoop propose un **cadre méthodologique comparatif applicable à l'international** combinant prévision par apprentissage automatique, programmation linéaire mixte en nombres entiers (MILP), analyse géospatiale SIG et évaluation environnementale :
 
-CircuitLoop suit une architecture en deux étapes (**Prévoir puis Optimiser**) :
-
-1. **Étape 1 — Prévision temporelle (`circuitloop.forecast`, `circuitloop.evaluate_models`) :**
-   - **Séparation temporelle :** Semaines 1 à 84 (504 usines-semaines) pour l'entraînement ; Semaines 85 à 104 (120 usines-semaines) réservées au test hors échantillon ; réentraînement sur les semaines 1 à 104 (624 lignes) pour prévoir la semaine 105.
-   - **Modèle principal :** Forêt aléatoire (`RandomForestRegressor`, 150 arbres, `min_samples_leaf=3`, `random_state=42`) captant les interactions non linéaires entre volume, complexité et seuil de maintenance (`weeks_since_service >= 10`).
-   - **Modèles de référence :** Régression Ridge (`alpha = 1.0`) et moyenne historique par usine.
-2. **Étape 2 — Affectation par programmation linéaire (`circuitloop.plan`) :**
-   - Résout un programme linéaire de transport avec prestataire externe via **SciPy HiGHS** sur une grille de $5 \times 5$ scénarios : rayons maximaux $R \in \{20, 40, 60, 90, 180\}\text{ km}$ et échelles de capacité $\alpha \in \{50, 75, 100, 125, 150\}\,\%$.
+1. **Est du Québec (Bas-Saint-Laurent, Canada) :** Analyse empirique fondée sur les données officielles 2023 du gouvernement du Québec (MELCCFP) couvrant huit municipalités régionales de comté (MRC).
+2. **Nord de l'Iran (Province du Gilan — Rasht, Lahijan, Roudsar) :** **Étude de cas comparative proposée**, appuyée sur la littérature scientifique vérifiée et accompagnée d'un protocole harmonisé de collecte de données sur 52 semaines, en l'absence de séries chronologiques publiques par usine.
 
 ---
 
-## 4. Modèle mathématique d'optimisation
+## 2. Questions de recherche
 
-### Ensembles et paramètres
-- $I = \{1, \dots, 6\}$ : Usines électroniques ($\text{F01}$–$\text{F06}$) ; $J = \{1, 2, 3\}$ : Centres régionaux (A, B, C).
-- $s_i \ge 0$ : Masse de rebuts prévue (kg) pour l'usine $i$ (semaine 105).
-- $C_j \in \{54, 76, 47\}\text{ kg/sem.}$ : Capacité de base du centre $j$, modulée par $\alpha / 100$.
-- $d_{ij} = 1{,}25 \cdot \|p_i - q_j\|_2$ : Distance routière estimée (km) entre l'usine $i$ et le centre $j$.
-- $c_{ij} = c_j^{\text{hub}} + 0{,}014\, d_{ij}$ : Coût unitaire régional (CAD/kg), avec $c^{\text{hub}} = (1{,}22,\; 0{,}91,\; 1{,}07)$.
-- $c^{\text{ext}} = 2{,}40\text{ CAD/kg}$ : Tarif du prestataire externe (capacité illimitée).
+1. **QR1 (Prévision et explicabilité) :** Quelle précision atteignent les modèles ensemblistes (XGBoost, Gradient Boosting, Random Forest) et la régression Ridge sous validation temporelle glissante sans fuite de données, et comment l'importance par permutation, SHAP et les intervalles conformes quantifient-ils les facteurs explicatifs et l'incertitude ?
+2. **QR2 (Optimisation multi-objectifs et équité) :** Comment les coûts fixes de tournée, les plafonds d'émissions de CO₂e et les planchers minimaux de détournement modifient-ils la structure d'un réseau régional dans un modèle MILP ?
+3. **QR3 (Inégalités spatiales et transférabilité comparative) :** Comment se répartissent spatialement l'élimination ICI et l'accessibilité aux pôles dans les 8 MRC du Bas-Saint-Laurent, et quel protocole harmonisé permet une comparaison rigoureuse avec la province du Gilan ?
 
-### Variables et formulation
-Soit $x_{ij} \ge 0$ la masse (kg) envoyée de l'usine $i$ au centre $j$ et $e_i \ge 0$ la masse confiée au prestataire externe :
+---
+
+## 3. Revue de littérature et lacune identifiée
+
+La littérature montre que l'apprentissage automatique améliore la prévision des déchets par rapport aux moyennes historiques (Abbasi & El Hanandeh, 2016 ; Oguz-Ekim, 2021 ; Sunayana et al., 2021 ; Yang et al., 2021 ; Mudannayake et al., 2022), à condition d'utiliser une validation temporelle rigoureuse (Bergmeir & Benítez, 2012) et une explicabilité non biaisée telle que SHAP (Lundberg & Lee, 2017). Les travaux sur l'économie circulaire et la symbiose industrielle (Geissdoerfer et al., 2017 ; Kirchherr et al., 2017 ; Neves et al., 2020), la logistique inverse MILP multi-objectifs (Alumur et al., 2012 ; Ayvaz et al., 2015 ; Bouchery & Fransoo, 2015 ; Safdar et al., 2020), l'analyse SIG (Brunsdon et al., 1998 ; Yesilnacar et al., 2012) et l'ACV des déchets électroniques et PCB (Rubin et al., 2014 ; Ghodrat et al., 2017 ; He et al., 2024) restent toutefois rarement intégrés dans un même dépôt reproductible reliant régions à données publiques ouvertes et territoires en émergence.
+
+---
+
+## 4. Méthodologie et formulation mathématique
+
+Le pipeline intègre : (i) un banc d'essai de 5 modèles ML avec validation temporelle glissante en 4 plis dans les semaines 1–84 et évaluation sur les semaines 85–104 ; (ii) un modèle MILP résolu par HiGHS (`scipy.optimize.milp`) introduisant les variables binaires d'activation de route $y_{ij} \in \{0, 1\}$, les coûts fixes de tournée $F_{ij}$, les contraintes de capacité $\alpha C_j$, une frontière de Pareto coût–CO₂e par contrainte $\varepsilon$, et un plancher d'équité territoriale ; (iii) une analyse GeoPandas (EPSG:32185 pour le Québec ; EPSG:32639 pour le Gilan) avec cartes interactives Folium ; (iv) une évaluation environnementale fondée sur les facteurs officiels UK DESNZ 2025 et US EPA 2025.
 
 $$
-\min_{x, e} \quad Z = \sum_{i \in I} \sum_{j \in J} c_{ij} x_{ij} + c^{\text{ext}} \sum_{i \in I} e_i
+\min_{x, e, y} \; \sum_{i \in I} \sum_{j \in J} \left( c_{ij} x_{ij} + F_{ij} y_{ij} \right) + \sum_{i \in I} c^{\text{ext}} e_i + \lambda \frac{\text{EF}}{1000} \left( \sum_{i \in I} \sum_{j \in J} d_{ij} x_{ij} + \sum_{i \in I} d^{\text{ext}} e_i \right)
 $$
 
-Sous contraintes :
-$$
-\begin{aligned}
-\sum_{j \in J} x_{ij} + e_i &= s_i && \forall i \in I && \text{(conservation de la masse)} \\
-\sum_{i \in I} x_{ij} &\le \frac{\alpha}{100} C_j && \forall j \in J && \text{(capacité des centres)} \\
-x_{ij} &= 0 && \forall (i,j) : d_{ij} > R && \text{(rayon maximal de collecte)} \\
-x_{ij},\, e_i &\ge 0 && \forall i \in I,\, j \in J && \text{(non-négativité)}
-\end{aligned}
-$$
+sous les contraintes $\sum_{j} x_{ij} + e_i = s_i$, $\sum_{i} x_{ij} \le \alpha C_j$, $x_{ij} \le s_i y_{ij}$ et $y_{ij} = 0$ si $d_{ij} > R$.
 
-Par substitution ($e_i = s_i - \sum_j x_{ij}$), le solveur HiGHS maximise directement les économies hebdomadaires $\sum_{i,j} (c^{\text{ext}} - c_{ij}) x_{ij}$ par rapport à un traitement entièrement externe.
+> **Précision terminologique :** Pour les modèles de régression par arbres, le critère de séparation est la **réduction de variance (EQM/MSE)** et non l'impureté de Gini (réservée à la classification). Nous rapportons donc l'importance par permutation et les valeurs SHAP.
 
 ---
 
-## 5. Architecture du système
+## 5. Résultats expérimentaux vérifiés
 
-```mermaid
-flowchart LR
-    A[Générateur synthétique<br/>circuitloop.simulate<br/>seed=42 · 630 usines-semaines] --> B[factory_weeks.csv]
-    A --> C[Séparation temporelle<br/>Train : S1–S84 · Test : S85–S104]
-    C --> D[Prévision ML & Références<br/>Forêt aléatoire · Ridge · Moyenne]
-    D --> E[Prévision Semaine 105<br/>160,99 kg sur F01–F06]
-    E --> F[Solveur PL SciPy HiGHS<br/>Grille 5x5 de politiques]
-    F --> G[results.json<br/>25 plans optimaux + métriques]
-    G --> H[Figures Matplotlib<br/>scripts/generate_figures.py]
-    G --> I[Tableau de bord bilingue<br/>templates/dashboard.html.in -> docs/index.html]
-    I --> J[Démo GitHub Pages<br/>FR / EN · Carte SVG · Export CSV]
-```
+### 5.1 Prévision des rebuts (données synthétiques, semaines 85–104, `seed=42`)
 
----
+| Modèle | MAE CV glissante (kg) | MAE test (kg) | RMSE test (kg) | $R^2$ test | MAPE test (%) |
+|---|---:|---:|---:|---:|---:|
+| **XGBoost** (meilleur) | **2,4614** | **2,5611** | **3,3581** | **0,8945** | **10,13 %** |
+| Gradient Boosting | 2,4679 | 2,6563 | 3,5447 | 0,8824 | 10,37 % |
+| Random Forest | 2,6591 | 2,8042 | 3,6033 | 0,8785 | 11,28 % |
+| Régression Ridge | 3,6847 | 3,5877 | 4,6990 | 0,7934 | 13,90 % |
+| Moyenne historique | 7,1795 | 7,4854 | 9,3814 | 0,1766 | 30,99 % |
 
-## 6. Description du jeu de données
+- **Explicabilité :** SHAP et l'importance par permutation classent les variables dans le même ordre : `boards` (4,73 kg) > `weeks_since_service` (4,32 kg) > `complex_share` (3,04 kg) > `site_id` (2,09 kg).
+- **Incertitude :** Les intervalles de prédiction conformes à 90 % ($\pm 5{,}00$ kg) atteignent **90,0 % de couverture empirique** sur l'ensemble test.
 
-> **Avertissement :** Le jeu de données (`factory_weeks.csv`) est **100 % synthétique**. Il sert de banc d'essai transparent et reproductible sans divulguer de données industrielles confidentielles.
+![Comparaison des modèles ML et SHAP](docs/assets/fig1_ml_benchmark_and_shap.png)
 
-- **Structure :** 630 lignes (105 semaines × 6 usines). Les semaines 1 à 104 (624 lignes) contiennent les observations simulées ; la semaine 105 (6 lignes) laisse `scrap_kg` vide pour la prévision opérationnelle.
-- **Variables :** `week`, `site` (0 à 5), `boards` (8 000 à 16 000 cartes), `complex_share` (0,100 à 0,900), `weeks_since_service` (cycle de 14 semaines), `scrap_kg` (loi binomiale à 0,14 kg/rebut avec seuil de maintenance à $\ge 10$ semaines et bruit gaussien $\sigma = 0{,}0012$).
+### 5.2 Optimisation MILP, frontière de Pareto et équité spatiale
 
----
+- **Frontière de Pareto coût–CO₂e** ($r = 60$ km, capacité 100 %, coût fixe $F = 20$ CAD/route) : de **4 routes** (**339,22 CAD/sem.**, **1,0820 kg CO₂e**) à **7 routes** (**359,00 CAD/sem.**, **0,3777 kg CO₂e**, soit **-65,1 %** d'émissions de transport pour +19,78 CAD/sem.).
+- **Équité sous capacité contrainte** (60 km, 75 %) : l'imposition d'un plancher de détournement de **60 %** par usine abaisse l'indice de Gini de **0,1858** à **0,1060** et élimine toute usine sous-desservie pour un surcoût de **+4,04 CAD/sem.**.
 
-## 7. Résultats expérimentaux
+![Frontière de Pareto MILP et équité spatiale](docs/assets/fig3_milp_pareto_fairness.png)
 
-Tous les chiffres ci-dessous proviennent directement de l'exécution reproductible de `python circuitloop.py` (`seed = 42`).
+### 5.3 Analyse régionale : Bas-Saint-Laurent (données réelles) & Gilan (étude proposée)
 
-### 7.1 Évaluation de la prévision (Semaines 85–104, $n = 120$ usines-semaines)
+- **Bas-Saint-Laurent (MELCCFP 2023, données réelles) :** Sur **29 816 t** de matières ICI éliminées dans les 8 MRC, **9 399 t (31,52 %)** sont éliminées hors de leur MRC d'origine (4 MRC : La Mitis, Kamouraska, Les Basques, La Matapédia). Indice de Gini d'élimination = **0,2983** (Theil T = **0,1722**) ; distance moyenne au pôle hypothétique le plus proche = **47,34 km** pour les MRC exportatrices contre **25,45 km** pour les MRC disposant d'une élimination locale.
+- **Nord de l'Iran (Gilan — étude comparative proposée) :** La littérature vérifiée documente ~1 976 unités industrielles en 2009 (Mohammadnejad, 2009), ~800 t/jour de déchets municipaux à Rasht dont ~500 t/jour à Saravan (Bakhshipour et al., 2021), la contamination par lixiviat à Lahijan (Javahershenas et al., 2020), un modèle LP pour le Gilan (Abedinzadeh & Feyzi, 2026) et 92 unités industrielles actives à Roudsar (Mehr News, avril 2025). Le protocole de collecte harmonisé figure dans [data/metadata/gilan_data_collection_protocol.md](data/metadata/gilan_data_collection_protocol.md).
 
-| Modèle | EAM / MAE (kg) | REQM / RMSE (kg) | $R^2$ | MAPE (%) |
-|---|---:|---:|---:|---:|
-| **Forêt aléatoire (150 arbres)** | **2,86** (2,8594) | **3,66** (3,6623) | **0,8745** | **11,46 %** |
-| Régression Ridge ($\alpha = 1{,}0$) | 3,62 (3,6206) | 4,69 (4,6905) | 0,7942 | 13,92 % |
-| Moyenne historique par usine | 7,49 (7,4854) | 9,38 (9,3814) | 0,1766 | 30,99 % |
-
-- **Importance des variables (Gini, forêt aléatoire) :** `boards` **44,1 %**, `weeks_since_service` **32,3 %**, `complex_share` **15,9 %**, `site_id` **7,7 %**.
-- **Prévision semaine 105 :** **160,99 kg** au total (`F01 : 21,52 · F02 : 20,27 · F03 : 38,16 · F04 : 22,91 · F05 : 31,72 · F06 : 26,41 kg`).
-
-### 7.2 Scénarios d'optimisation régionale (Semaine 105)
-
-| Distance max. | Capacité | Apport régional (kg) | Part régionale | Externe (kg) | Économies hebdo. (CAD) | Utilisation A / B / C (kg) |
-|---:|---:|---:|---:|---:|---:|---|
-| 20 km | 100 % | 44,43 | 27,6 % | 116,56 | 49,13 | 21,52 / 22,91 / 0,00 |
-| 40 km | 50 % | 88,50 | 55,0 % | 72,49 | 96,04 | 27,00 / 38,00 / 23,50 |
-| 40 km | 75 % | 132,75 | 82,5 % | 28,24 | 142,28 | 40,50 / 57,00 / 35,25 |
-| **40 km** | **100 % (Réf.)** | **149,86** | **93,1 %** | **11,13** | **159,09** | **41,79 / 61,07 / 47,00 (C saturé)** |
-| **60 km** | **100 % (Élargie)** | **160,99** | **100,0 %** | **0,00** | **167,38** | **41,79 / 72,20 / 47,00 (C saturé)** |
-| **40 km** | **125 % (+25 %)** | **160,99** | **100,0 %** | **0,00** | **169,33** | **41,79 / 61,07 / 58,13** |
-
-**Enseignement territorial clé :** À 40 km, le centre C est saturé (47,00 / 47,00 kg) alors que les centres A et B disposent d'une marge libre, obligeant l'usine périphérique F06 à externaliser 11,13 kg. Porter le rayon de coopération de **40 à 60 km** permet à F05 de réorienter 11,13 kg vers le centre B (à 45,77 km), libérant le centre C pour F06 et atteignant **100 % de valorisation régionale** (+8,29 CAD/sem.). Un agrandissement de **+25 %** de tous les centres à 40 km n'apporte que **1,95 CAD/sem.** de gain supplémentaire par rapport à l'élargissement du rayon.
-
----
-
-## 8. Visualisations scientifiques
-
-![Comparaison des modèles de prévision](docs/assets/fig1_forecast_benchmark.png)
-
-![Surface d'optimisation et sensibilité](docs/assets/fig2_optimization_surface.png)
-
-![Réseau spatial d'affectation 40 km vs 60 km](docs/assets/fig3_network_allocation.png)
-
----
-
-## 9. Tableau de bord interactif
-
-Accès direct à la démo en ligne : **[https://rezvan1990.github.io/CircuitLoop/](https://rezvan1990.github.io/CircuitLoop/)** (bascule **EN / FR**, carte réseau SVG dynamique, matrice de sensibilité cliquable et export CSV).
+![Analyse régionale Bas-Saint-Laurent](docs/assets/fig4_quebec_bsl_regional.png)
 
 ![Tableau de bord en français](docs/assets/dashboard_fr_overview.png)
 
-![Tableau de bord scénario 60 km](docs/assets/dashboard_en_60km.png)
-
 ---
 
-## 10. Installation et reproduction
+## 6. Limites, reproductibilité, transparence IA et références
 
-```bash
-git clone https://github.com/rezvan1990/CircuitLoop.git
-cd CircuitLoop
-
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt pytest ruff
-
-python circuitloop.py
-python scripts/generate_figures.py
-ruff check circuitloop.py scripts/ tests/test_circuitloop.py tests/test_browser.py
-pytest -v
-node tests/test_dashboard.cjs
-```
-
----
-
-## 11. Limites et perspectives de recherche
-
-- **Validation empirique :** Les données étant synthétiques, une étude de terrain exigerait des relevés industriels anonymisés, des coûts routiers réels et la vérification de l'admissibilité réglementaire des centres.
-- **Bilan environnemental :** L'apport régional mesure la masse orientée vers les centres, non le rendement matière ni les émissions de GES liées au transport. Un modèle **multi-objectif (coût + émissions)** permettrait d'arbitrer explicitement l'allongement des trajets.
-- **Logistique discrète (PLNE / MILP) :** Les flux continus négligent les tailles minimales de collecte, les capacités des camions et le stockage multi-période.
-- **Gouvernance territoriale :** L'implantation d'une symbiose industrielle requiert des mécanismes équitables de partage des économies (ex. valeur de Shapley) et de confidentialité des données entre PME centrales et périphériques.
-
----
-
-## Licence
-
-Distribué sous [licence MIT](LICENSE).
+- **Limites :** Séries d'usines synthétiques ; tonnages ICI du Québec agrégés sans distinction des PCB ; absence de séries publiques par usine au Gilan ; facteurs d'émissions par défaut excluant les crédits d'émissions évitées.
+- **Reproductibilité :** Exécuter `python scripts/run_all.py`, `ruff check circuitloop.py region.py src/ scripts/ tests/`, `python -m pytest -v` et `node tests/test_dashboard.cjs`.
+- **Développement assisté par IA :** La refactorisation logicielle, les tests, les graphiques et l'édition bilingue ont été réalisés avec assistance IA sous supervision humaine ; les 22 références ont été vérifiées en direct via Crossref/OpenAlex/DataCite et tous les résultats proviennent de l'exécution du code source.
+- **Références complètes (22 DOI vérifiés) :** Voir [references/references.md](references/references.md), [references/references.bib](references/references.bib) et la section 13 de [README.md](README.md).

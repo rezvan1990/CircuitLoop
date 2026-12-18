@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or research framework, please cite it as below."
+title: "CircuitLoop: Machine Learning and Optimization for Sustainable Manufacturing and Regional Industrial Waste Management"
+type: software
+authors:
+  - family-names: "Rezaei"
+    given-names: "Rezvan"
+    email: "Rezvan.ca90@gmail.com"
+repository-code: "https://github.com/rezvan1990/CircuitLoop"
+url: "https://rezvan1990.github.io/CircuitLoop/"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-18"
+keywords:
+  - circular-economy
+  - industrial-waste-management
+  - machine-learning
+  - mixed-integer-linear-programming
+  - geospatial-analysis
+  - sustainable-manufacturing
+  - life-cycle-assessment
+  - bas-saint-laurent
+  - gilan-province
