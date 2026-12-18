@@ -1,0 +1,161 @@
+audit_budget_t,policy,mrc,covered_t,coverage_pct
+500,volume,La Mitis,500.0,16.551
+500,volume,Kamouraska,0.0,0.0
+500,volume,Les Basques,0.0,0.0
+500,volume,La Matapédia,0.0,0.0
+500,equity,La Matapédia,110.171,5.32
+500,equity,La Mitis,160.709,5.32
+500,equity,Les Basques,111.448,5.32
+500,equity,Kamouraska,117.672,5.32
+1000,volume,La Mitis,1000.0,33.102
+1000,volume,Kamouraska,0.0,0.0
+1000,volume,Les Basques,0.0,0.0
+1000,volume,La Matapédia,0.0,0.0
+1000,equity,La Matapédia,220.343,10.639
+1000,equity,La Mitis,321.417,10.639
+1000,equity,Les Basques,222.896,10.639
+1000,equity,Kamouraska,235.344,10.639
+1500,volume,La Mitis,1500.0,49.652
+1500,volume,Kamouraska,0.0,0.0
+1500,volume,Les Basques,0.0,0.0
+1500,volume,La Matapédia,0.0,0.0
+1500,equity,La Matapédia,330.514,15.959
+1500,equity,La Mitis,482.126,15.959
+1500,equity,Les Basques,334.344,15.959
+1500,equity,Kamouraska,353.016,15.959
+2000,volume,La Mitis,2000.0,66.203
+2000,volume,Kamouraska,0.0,0.0
+2000,volume,Les Basques,0.0,0.0
+2000,volume,La Matapédia,0.0,0.0
+2000,equity,La Matapédia,440.685,21.279
+2000,equity,La Mitis,642.834,21.279
+2000,equity,Les Basques,445.792,21.279
+2000,equity,Kamouraska,470.688,21.279
+2500,volume,La Mitis,2500.0,82.754
+2500,volume,Kamouraska,0.0,0.0
+2500,volume,Les Basques,0.0,0.0
+2500,volume,La Matapédia,0.0,0.0
+2500,equity,La Matapédia,550.856,26.599
+2500,equity,La Mitis,803.543,26.599
+2500,equity,Les Basques,557.24,26.599
+2500,equity,Kamouraska,588.36,26.599
+3000,volume,La Mitis,3000.0,99.305
+3000,volume,Kamouraska,0.0,0.0
+3000,volume,Les Basques,0.0,0.0
+3000,volume,La Matapédia,0.0,0.0
+3000,equity,La Matapédia,661.028,31.918
+3000,equity,La Mitis,964.252,31.918
+3000,equity,Les Basques,668.688,31.918
+3000,equity,Kamouraska,706.033,31.918
+3500,volume,La Mitis,3021.0,100.0
+3500,volume,Kamouraska,479.0,21.655
+3500,volume,Les Basques,0.0,0.0
+3500,volume,La Matapédia,0.0,0.0
+3500,equity,La Matapédia,771.199,37.238
+3500,equity,La Mitis,1124.96,37.238
+3500,equity,Les Basques,780.136,37.238
+3500,equity,Kamouraska,823.705,37.238
+4000,volume,La Mitis,3021.0,100.0
+4000,volume,Kamouraska,979.0,44.259
+4000,volume,Les Basques,0.0,0.0
+4000,volume,La Matapédia,0.0,0.0
+4000,equity,La Matapédia,881.37,42.558
+4000,equity,La Mitis,1285.669,42.558
+4000,equity,Les Basques,891.584,42.558
+4000,equity,Kamouraska,941.377,42.558
+4500,volume,La Mitis,3021.0,100.0
+4500,volume,Kamouraska,1479.0,66.863
+4500,volume,Les Basques,0.0,0.0
+4500,volume,La Matapédia,0.0,0.0
+4500,equity,La Matapédia,991.542,47.877
+4500,equity,La Mitis,1446.377,47.877
+4500,equity,Les Basques,1003.032,47.877
+4500,equity,Kamouraska,1059.049,47.877
+5000,volume,La Mitis,3021.0,100.0
+5000,volume,Kamouraska,1979.0,89.467
+5000,volume,Les Basques,0.0,0.0
+5000,volume,La Matapédia,0.0,0.0
+5000,equity,La Matapédia,1101.713,53.197
+5000,equity,La Mitis,1607.086,53.197
+5000,equity,Les Basques,1114.48,53.197
+5000,equity,Kamouraska,1176.721,53.197
+5500,volume,La Mitis,3021.0,100.0
+5500,volume,Kamouraska,2212.0,100.0
+5500,volume,Les Basques,267.0,12.745
+5500,volume,La Matapédia,0.0,0.0
+5500,equity,La Matapédia,1211.884,58.517
+5500,equity,La Mitis,1767.794,58.517
+5500,equity,Les Basques,1225.928,58.517
+5500,equity,Kamouraska,1294.393,58.517
+6000,volume,La Mitis,3021.0,100.0
+6000,volume,Kamouraska,2212.0,100.0
+6000,volume,Les Basques,767.0,36.611
+6000,volume,La Matapédia,0.0,0.0
+6000,equity,La Matapédia,1322.056,63.837
+6000,equity,La Mitis,1928.503,63.837
+6000,equity,Les Basques,1337.376,63.837
+6000,equity,Kamouraska,1412.065,63.837
+6500,volume,La Mitis,3021.0,100.0
+6500,volume,Kamouraska,2212.0,100.0
+6500,volume,Les Basques,1267.0,60.477
+6500,volume,La Matapédia,0.0,0.0
+6500,equity,La Matapédia,1432.227,69.156
+6500,equity,La Mitis,2089.212,69.156
+6500,equity,Les Basques,1448.824,69.156
+6500,equity,Kamouraska,1529.737,69.156
+7000,volume,La Mitis,3021.0,100.0
+7000,volume,Kamouraska,2212.0,100.0
+7000,volume,Les Basques,1767.0,84.344
+7000,volume,La Matapédia,0.0,0.0
+7000,equity,La Matapédia,1542.398,74.476
+7000,equity,La Mitis,2249.92,74.476
+7000,equity,Les Basques,1560.272,74.476
+7000,equity,Kamouraska,1647.409,74.476
+7500,volume,La Mitis,3021.0,100.0
+7500,volume,Kamouraska,2212.0,100.0
+7500,volume,Les Basques,2095.0,100.0
+7500,volume,La Matapédia,172.0,8.305
+7500,equity,La Matapédia,1652.569,79.796
+7500,equity,La Mitis,2410.629,79.796
+7500,equity,Les Basques,1671.72,79.796
+7500,equity,Kamouraska,1765.081,79.796
+8000,volume,La Mitis,3021.0,100.0
+8000,volume,Kamouraska,2212.0,100.0
+8000,volume,Les Basques,2095.0,100.0
+8000,volume,La Matapédia,672.0,32.448
+8000,equity,La Matapédia,1762.741,85.115
+8000,equity,La Mitis,2571.337,85.115
+8000,equity,Les Basques,1783.168,85.115
+8000,equity,Kamouraska,1882.753,85.115
+8500,volume,La Mitis,3021.0,100.0
+8500,volume,Kamouraska,2212.0,100.0
+8500,volume,Les Basques,2095.0,100.0
+8500,volume,La Matapédia,1172.0,56.591
+8500,equity,La Matapédia,1872.912,90.435
+8500,equity,La Mitis,2732.046,90.435
+8500,equity,Les Basques,1894.616,90.435
+8500,equity,Kamouraska,2000.426,90.435
+9000,volume,La Mitis,3021.0,100.0
+9000,volume,Kamouraska,2212.0,100.0
+9000,volume,Les Basques,2095.0,100.0
+9000,volume,La Matapédia,1672.0,80.734
+9000,equity,La Matapédia,1983.083,95.755
+9000,equity,La Mitis,2892.755,95.755
+9000,equity,Les Basques,2006.064,95.755
+9000,equity,Kamouraska,2118.098,95.755
+9500,volume,La Mitis,3021.0,100.0
+9500,volume,Kamouraska,2212.0,100.0
+9500,volume,Les Basques,2095.0,100.0
+9500,volume,La Matapédia,2071.0,100.0
+9500,equity,La Matapédia,2071.0,100.0
+9500,equity,La Mitis,3021.0,100.0
+9500,equity,Les Basques,2095.0,100.0
+9500,equity,Kamouraska,2212.0,100.0
+10000,volume,La Mitis,3021.0,100.0
+10000,volume,Kamouraska,2212.0,100.0
+10000,volume,Les Basques,2095.0,100.0
+10000,volume,La Matapédia,2071.0,100.0
+10000,equity,La Matapédia,2071.0,100.0
+10000,equity,La Mitis,3021.0,100.0
+10000,equity,Les Basques,2095.0,100.0
+10000,equity,Kamouraska,2212.0,100.0

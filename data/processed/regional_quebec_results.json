@@ -1,0 +1,111 @@
+{
+  "data_origin": "real_government_data_with_hypothetical_audit_scenarios",
+  "source_name": "Gouvernement du Québec (MELCCFP) — Tonnages éliminés par MRC, 2023",
+  "source_url": "https://www.environnement.gouv.qc.ca/matieres/donnees-elimination/tonnages-2023-MRC.pdf",
+  "region": "Bas-Saint-Laurent (Administrative Region 01), Eastern Quebec, Canada",
+  "year": 2023,
+  "mrc_count": 8,
+  "mrcs_exporting_outside": 4,
+  "total_population": 202147,
+  "total_ici_disposed_t": 29816,
+  "inside_mrc_t": 20417,
+  "outside_mrc_t": 9399,
+  "outside_share_pct": 31.52,
+  "regional_per_capita_kg": 147.5,
+  "mrcs": [
+    {
+      "mrc": "La Matapédia",
+      "population": 17830,
+      "inside_t": 0,
+      "outside_t": 2071,
+      "total_t": 2071,
+      "per_capita_kg": 116.2,
+      "outside_share_pct": 100.0
+    },
+    {
+      "mrc": "La Matanie",
+      "population": 21346,
+      "inside_t": 3115,
+      "outside_t": 0,
+      "total_t": 3115,
+      "per_capita_kg": 145.9,
+      "outside_share_pct": 0.0
+    },
+    {
+      "mrc": "La Mitis",
+      "population": 18542,
+      "inside_t": 0,
+      "outside_t": 3021,
+      "total_t": 3021,
+      "per_capita_kg": 162.9,
+      "outside_share_pct": 100.0
+    },
+    {
+      "mrc": "Rimouski-Neigette",
+      "population": 58404,
+      "inside_t": 9872,
+      "outside_t": 0,
+      "total_t": 9872,
+      "per_capita_kg": 169.0,
+      "outside_share_pct": 0.0
+    },
+    {
+      "mrc": "Les Basques",
+      "population": 9034,
+      "inside_t": 0,
+      "outside_t": 2095,
+      "total_t": 2095,
+      "per_capita_kg": 231.9,
+      "outside_share_pct": 100.0
+    },
+    {
+      "mrc": "Rivière-du-Loup",
+      "population": 36028,
+      "inside_t": 4788,
+      "outside_t": 0,
+      "total_t": 4788,
+      "per_capita_kg": 132.9,
+      "outside_share_pct": 0.0
+    },
+    {
+      "mrc": "Témiscouata",
+      "population": 19729,
+      "inside_t": 2642,
+      "outside_t": 0,
+      "total_t": 2642,
+      "per_capita_kg": 133.9,
+      "outside_share_pct": 0.0
+    },
+    {
+      "mrc": "Kamouraska",
+      "population": 21234,
+      "inside_t": 0,
+      "outside_t": 2212,
+      "total_t": 2212,
+      "per_capita_kg": 104.2,
+      "outside_share_pct": 100.0
+    }
+  ],
+  "audit_2000t_comparison": {
+    "budget_t": 2000,
+    "volume_policy_t": {
+      "La Mitis": 2000.0,
+      "Kamouraska": 0.0,
+      "Les Basques": 0.0,
+      "La Matapédia": 0.0
+    },
+    "equity_policy_t": {
+      "La Matapédia": 440.69,
+      "La Mitis": 642.83,
+      "Les Basques": 445.79,
+      "Kamouraska": 470.69
+    },
+    "equity_coverage_pct_each": 21.28
+  },
+  "scenarios_count": 40,
+  "methodological_limitations": [
+    "Official 2023 MELCCFP data aggregate all ICI residual streams and do not isolate PCB or electronics scrap.",
+    "Out-of-MRC disposal may still remain within the Bas-Saint-Laurent administrative region.",
+    "Shared audit scenarios are hypothetical; audits alone do not guarantee recycling or emission reductions."
+  ]
+}

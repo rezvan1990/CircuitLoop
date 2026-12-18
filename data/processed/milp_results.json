@@ -1,0 +1,326 @@
+{
+  "data_origin": "synthetic_network_with_verified_emission_factor",
+  "assumptions": {
+    "fixed_dispatch_cost_cad_per_active_route": 6.0,
+    "external_handler_distance_km": 180.0,
+    "transport_ef_kg_co2e_per_tkm": 0.10163,
+    "transport_ef_source": "UK DESNZ GHG Conversion Factors 2025 (All HGVs, average laden)"
+  },
+  "lp_vs_milp_by_radius": [
+    {
+      "radius_km": 20,
+      "lp_cost_cad": 337.24,
+      "lp_savings_cad": 49.13,
+      "lp_local_share_pct": 27.6,
+      "milp_cost_cad": 349.24,
+      "milp_fixed_cost_cad": 12.0,
+      "milp_savings_cad": 37.13,
+      "milp_local_share_pct": 27.6,
+      "milp_active_routes": 2,
+      "milp_transport_co2e_kg": 2.2077,
+      "milp_diversion_gini": 0.6667
+    },
+    {
+      "radius_km": 40,
+      "lp_cost_cad": 227.29,
+      "lp_savings_cad": 159.09,
+      "lp_local_share_pct": 93.09,
+      "milp_cost_cad": 263.29,
+      "milp_fixed_cost_cad": 36.0,
+      "milp_savings_cad": 123.09,
+      "milp_local_share_pct": 93.09,
+      "milp_active_routes": 6,
+      "milp_transport_co2e_kg": 0.521,
+      "milp_diversion_gini": 0.063
+    },
+    {
+      "radius_km": 60,
+      "lp_cost_cad": 219.0,
+      "lp_savings_cad": 167.38,
+      "lp_local_share_pct": 100.0,
+      "milp_cost_cad": 261.0,
+      "milp_fixed_cost_cad": 42.0,
+      "milp_savings_cad": 125.38,
+      "milp_local_share_pct": 100.0,
+      "milp_active_routes": 7,
+      "milp_transport_co2e_kg": 0.3777,
+      "milp_diversion_gini": 0.0
+    },
+    {
+      "radius_km": 90,
+      "lp_cost_cad": 219.0,
+      "lp_savings_cad": 167.38,
+      "lp_local_share_pct": 100.0,
+      "milp_cost_cad": 261.0,
+      "milp_fixed_cost_cad": 42.0,
+      "milp_savings_cad": 125.38,
+      "milp_local_share_pct": 100.0,
+      "milp_active_routes": 7,
+      "milp_transport_co2e_kg": 0.3777,
+      "milp_diversion_gini": 0.0
+    },
+    {
+      "radius_km": 180,
+      "lp_cost_cad": 219.0,
+      "lp_savings_cad": 167.38,
+      "lp_local_share_pct": 100.0,
+      "milp_cost_cad": 261.0,
+      "milp_fixed_cost_cad": 42.0,
+      "milp_savings_cad": 125.38,
+      "milp_local_share_pct": 100.0,
+      "milp_active_routes": 7,
+      "milp_transport_co2e_kg": 0.3777,
+      "milp_diversion_gini": 0.0
+    }
+  ],
+  "pareto_frontier_60km_100pct_fc20": [
+    {
+      "co2e_cap_kg": 0.4889,
+      "total_cost_cad": 359.0,
+      "transport_co2e_kg": 0.3777,
+      "local_share_pct": 100.0,
+      "active_routes": 7,
+      "savings_vs_external_cad": 27.38,
+      "diversion_gini": 0.0
+    },
+    {
+      "co2e_cap_kg": 0.7484,
+      "total_cost_cad": 347.29,
+      "transport_co2e_kg": 0.521,
+      "local_share_pct": 93.09,
+      "active_routes": 6,
+      "savings_vs_external_cad": 39.09,
+      "diversion_gini": 0.063
+    },
+    {
+      "co2e_cap_kg": 1.082,
+      "total_cost_cad": 341.35,
+      "transport_co2e_kg": 0.7551,
+      "local_share_pct": 83.6,
+      "active_routes": 5,
+      "savings_vs_external_cad": 45.03,
+      "diversion_gini": 0.1667
+    },
+    {
+      "co2e_cap_kg": 1.082,
+      "total_cost_cad": 339.22,
+      "transport_co2e_kg": 1.082,
+      "local_share_pct": 71.0,
+      "active_routes": 4,
+      "savings_vs_external_cad": 47.15,
+      "diversion_gini": 0.3333
+    }
+  ],
+  "fixed_cost_sensitivity_60km_100pct": [
+    {
+      "fixed_route_cost_cad": 0.0,
+      "total_cost_cad": 219.0,
+      "savings_vs_external_cad": 167.38,
+      "active_routes": 10,
+      "local_share_pct": 100.0,
+      "transport_co2e_kg": 0.3777
+    },
+    {
+      "fixed_route_cost_cad": 3.0,
+      "total_cost_cad": 240.0,
+      "savings_vs_external_cad": 146.38,
+      "active_routes": 7,
+      "local_share_pct": 100.0,
+      "transport_co2e_kg": 0.3777
+    },
+    {
+      "fixed_route_cost_cad": 6.0,
+      "total_cost_cad": 261.0,
+      "savings_vs_external_cad": 125.38,
+      "active_routes": 7,
+      "local_share_pct": 100.0,
+      "transport_co2e_kg": 0.3777
+    },
+    {
+      "fixed_route_cost_cad": 12.0,
+      "total_cost_cad": 299.29,
+      "savings_vs_external_cad": 87.09,
+      "active_routes": 6,
+      "local_share_pct": 93.09,
+      "transport_co2e_kg": 0.521
+    },
+    {
+      "fixed_route_cost_cad": 20.0,
+      "total_cost_cad": 339.22,
+      "savings_vs_external_cad": 47.15,
+      "active_routes": 4,
+      "local_share_pct": 71.0,
+      "transport_co2e_kg": 1.082
+    },
+    {
+      "fixed_route_cost_cad": 35.0,
+      "total_cost_cad": 375.85,
+      "savings_vs_external_cad": 10.53,
+      "active_routes": 1,
+      "local_share_pct": 23.7,
+      "transport_co2e_kg": 2.3292
+    }
+  ],
+  "fairness_analysis": {
+    "scenario": "radius=60km, capacity_scale=75% (binding regional capacity)",
+    "cost_only": {
+      "total_cost_cad": 277.34,
+      "local_share_pct": 80.27,
+      "transport_co2e_kg": 0.8416,
+      "fairness": {
+        "site_diversion_pct": {
+          "F01": 100.0,
+          "F02": 93.64,
+          "F03": 89.33,
+          "F04": 100.0,
+          "F05": 100.0,
+          "F06": 0.0
+        },
+        "min_diversion_pct": 0.0,
+        "max_diversion_pct": 100.0,
+        "max_min_diversion_gap_pct": 100.0,
+        "diversion_gini": 0.1858,
+        "distance_gini": 0.491,
+        "underserved_sites_lt50pct": 1,
+        "mean_weighted_distance_km": 50.77
+      }
+    },
+    "equity_floor_60pct": {
+      "feasible": true,
+      "total_cost_cad": 281.38,
+      "local_share_pct": 82.46,
+      "transport_co2e_kg": 0.7968,
+      "fairness": {
+        "site_diversion_pct": {
+          "F01": 100.0,
+          "F02": 93.64,
+          "F03": 89.33,
+          "F04": 100.0,
+          "F05": 61.17,
+          "F06": 60.0
+        },
+        "min_diversion_pct": 60.0,
+        "max_diversion_pct": 100.0,
+        "max_min_diversion_gap_pct": 40.0,
+        "diversion_gini": 0.106,
+        "distance_gini": 0.3494,
+        "underserved_sites_lt50pct": 0,
+        "mean_weighted_distance_km": 45.93
+      },
+      "cost_of_fairness_cad": 4.04
+    }
+  },
+  "baseline_60km_100pct": {
+    "feasible": true,
+    "radius_km": 60,
+    "scale_pct": 100,
+    "fixed_route_cost_cad": 6.0,
+    "carbon_price_cad_per_kg": 0.0,
+    "active_routes": 7,
+    "variable_cost_cad": 219.0,
+    "fixed_cost_cad": 42.0,
+    "total_cost_cad": 261.0,
+    "savings_vs_external_cad": 125.38,
+    "local_kg": 160.99,
+    "external_kg": 0.0,
+    "local_share_pct": 100.0,
+    "local_tonne_km": 3.716,
+    "external_tonne_km": 0.0,
+    "total_tonne_km": 3.716,
+    "transport_co2e_kg": 0.3777,
+    "baseline_external_co2e_kg": 2.9451,
+    "transport_co2e_delta_vs_external_kg": -2.5674,
+    "flows": [
+      [
+        21.52,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        20.27,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        38.16,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        22.91,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        11.13,
+        20.59,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        26.41,
+        0.0
+      ]
+    ],
+    "route_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "hub_utilization_pct": [
+      77.39,
+      95.0,
+      100.0
+    ],
+    "fairness": {
+      "site_diversion_pct": {
+        "F01": 100.0,
+        "F02": 100.0,
+        "F03": 100.0,
+        "F04": 100.0,
+        "F05": 100.0,
+        "F06": 100.0
+      },
+      "min_diversion_pct": 100.0,
+      "max_diversion_pct": 100.0,
+      "max_min_diversion_gap_pct": 0.0,
+      "diversion_gini": 0.0,
+      "distance_gini": 0.1386,
+      "underserved_sites_lt50pct": 0,
+      "mean_weighted_distance_km": 22.54
+    }
+  }
+}

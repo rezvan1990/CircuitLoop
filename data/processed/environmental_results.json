@@ -1,0 +1,116 @@
+{
+  "data_origin": "estimated_scenarios_using_verified_default_factors",
+  "integrity_notice": "All environmental figures are scenario estimates, not measured industrial reductions. US EPA 2025 Table 9 and UK DESNZ 2025 waste factors exclude avoided virgin-production emissions and therefore do not claim net life-cycle GHG savings from recycling.",
+  "scenario_evaluated": {
+    "name": "MILP Baseline (radius=60km, capacity=100%, fixed_dispatch=6 CAD/route)",
+    "total_weekly_scrap_kg": 160.99,
+    "locally_diverted_kg": 160.99,
+    "external_handler_kg": 0.0,
+    "local_tonne_km": 3.716,
+    "external_tonne_km": 0.0,
+    "total_tonne_km": 3.716
+  },
+  "circular_economy_indicators": {
+    "waste_diversion_rate_pct": 100.0,
+    "parametric_copper_recovery_kg_per_week": 25.76,
+    "parametric_other_metals_recovery_kg_per_week": 16.1,
+    "parametric_non_metallic_fraction_kg_per_week": 119.13,
+    "parametric_metallic_circularity_index": 0.26,
+    "assumptions": {
+      "copper_recovery_rate": 0.16,
+      "ferrous_and_other_metals_rate": 0.1,
+      "non_metallic_fraction_rate": 0.74
+    }
+  },
+  "transport_ghg_sensitivity": {
+    "uk_desnz_2025_all_hgv_avg": {
+      "source": "UK DESNZ GHG Conversion Factors 2025 (All HGVs, average laden)",
+      "ef_kg_co2e_per_tkm": 0.10163,
+      "optimized_one_way_kg_co2e": 0.3777,
+      "external_only_one_way_kg_co2e": 2.9451,
+      "one_way_reduction_pct": 87.18,
+      "optimized_with_50pct_backhaul_kg_co2e": 0.5665,
+      "external_only_with_50pct_backhaul_kg_co2e": 4.4176
+    },
+    "uk_desnz_2025_artic_avg": {
+      "source": "UK DESNZ GHG Conversion Factors 2025 (All articulated HGVs, average laden)",
+      "ef_kg_co2e_per_tkm": 0.078,
+      "optimized_one_way_kg_co2e": 0.2898,
+      "external_only_one_way_kg_co2e": 2.2603,
+      "one_way_reduction_pct": 87.18,
+      "optimized_with_50pct_backhaul_kg_co2e": 0.4348,
+      "external_only_with_50pct_backhaul_kg_co2e": 3.3904
+    },
+    "uk_desnz_2025_rigid_avg": {
+      "source": "UK DESNZ GHG Conversion Factors 2025 (All rigid HGVs, average laden)",
+      "ef_kg_co2e_per_tkm": 0.19748,
+      "optimized_one_way_kg_co2e": 0.7338,
+      "external_only_one_way_kg_co2e": 5.7226,
+      "one_way_reduction_pct": 87.18,
+      "optimized_with_50pct_backhaul_kg_co2e": 1.1008,
+      "external_only_with_50pct_backhaul_kg_co2e": 8.5839
+    },
+    "us_epa_2025_mhd_truck": {
+      "source": "US EPA GHG Emission Factors Hub 2025, Table 8 (0.18748 kg CO2e/short ton-mile converted)",
+      "ef_kg_co2e_per_tkm": 0.12841,
+      "optimized_one_way_kg_co2e": 0.4772,
+      "external_only_one_way_kg_co2e": 3.7211,
+      "one_way_reduction_pct": 87.18,
+      "optimized_with_50pct_backhaul_kg_co2e": 0.7158,
+      "external_only_with_50pct_backhaul_kg_co2e": 5.5816
+    }
+  },
+  "waste_treatment_factors_reference": {
+    "us_epa_2025_mixed_electronics_recycled": {
+      "kg_co2e_per_tonne": 22.05,
+      "raw_value": "0.02 MTCO2e / short ton",
+      "source": "US EPA GHG Emission Factors Hub 2025, Table 9",
+      "note": "Excludes avoided emissions; includes transport & MRF sorting."
+    },
+    "us_epa_2025_mixed_electronics_landfilled": {
+      "kg_co2e_per_tonne": 22.05,
+      "raw_value": "0.02 MTCO2e / short ton",
+      "source": "US EPA GHG Emission Factors Hub 2025, Table 9",
+      "note": "Excludes avoided emissions; equal to recycled under Scope 3 cut-off."
+    },
+    "uk_desnz_2025_weee_mixed_recycled": {
+      "kg_co2e_per_tonne": 4.68568,
+      "source": "UK DESNZ GHG Conversion Factors 2025, Waste disposal sheet",
+      "note": "Transport/handling to MRF only; cannot be used alone to claim lifecycle merit."
+    },
+    "uk_desnz_2025_weee_mixed_landfilled": {
+      "kg_co2e_per_tonne": 8.98311,
+      "source": "UK DESNZ GHG Conversion Factors 2025, Waste disposal sheet"
+    }
+  },
+  "energy_consumption_scenarios_parametric": {
+    "low_energy_manual_dismantling": {
+      "assumption_kwh_per_kg": 0.35,
+      "weekly_electricity_kwh": 56.35,
+      "est_electricity_co2e_low_carbon_grid_kg": 0.1127,
+      "est_electricity_co2e_fossil_grid_kg": 28.175
+    },
+    "baseline_mechanical_separation": {
+      "assumption_kwh_per_kg": 0.65,
+      "weekly_electricity_kwh": 104.64,
+      "est_electricity_co2e_low_carbon_grid_kg": 0.2093,
+      "est_electricity_co2e_fossil_grid_kg": 52.32
+    },
+    "high_energy_fine_milling": {
+      "assumption_kwh_per_kg": 1.1,
+      "weekly_electricity_kwh": 177.09,
+      "est_electricity_co2e_low_carbon_grid_kg": 0.3542,
+      "est_electricity_co2e_fossil_grid_kg": 88.545
+    }
+  },
+  "lca_framework": {
+    "standard_alignment": "ISO 14040 / ISO 14044 methodological structure (screening-level)",
+    "functional_unit": "Management of 1 metric tonne (1,000 kg) of regional industrial PCB/electronics scrap per planning period.",
+    "system_boundary": "Gate-to-gate / gate-to-grave: factory collection, regional freight transport, mechanical separation/sorting at hub, or external transport.",
+    "explicit_exclusions": [
+      "Upstream virgin electronics manufacturing.",
+      "Avoided-burden credits from secondary copper/precious-metal smelting (requires full process-level LCI such as Rubin et al. 2014 or Ghodrat et al. 2017).",
+      "Downstream toxic leachate or pyrometallurgical air emissions."
+    ]
+  }
+}

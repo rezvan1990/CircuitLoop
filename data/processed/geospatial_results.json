@@ -1,0 +1,103 @@
+{
+  "crs_metadata": {
+    "geographic_crs": "EPSG:4326 (WGS84)",
+    "quebec_projected_crs": "EPSG:32185 (NAD83 / MTM zone 5)",
+    "gilan_projected_crs": "EPSG:32639 (WGS84 / UTM zone 39N)",
+    "road_circuity_factor": 1.25
+  },
+  "quebec_bas_saint_laurent": {
+    "location_provenance": {
+      "mrc_seats": "actual geographic coordinates",
+      "regional_hubs": "hypothetical modeling locations"
+    },
+    "distance_to_hypothetical_hubs_km": {
+      "La Matapédia": {
+        "BSL-Hub-West": 212.93,
+        "BSL-Hub-Center": 98.7,
+        "BSL-Hub-East": 52.14
+      },
+      "La Matanie": {
+        "BSL-Hub-West": 231.73,
+        "BSL-Hub-Center": 104.68,
+        "BSL-Hub-East": 34.27
+      },
+      "La Mitis": {
+        "BSL-Hub-West": 163.21,
+        "BSL-Hub-Center": 35.54,
+        "BSL-Hub-East": 34.96
+      },
+      "Rimouski-Neigette": {
+        "BSL-Hub-West": 125.65,
+        "BSL-Hub-Center": 2.37,
+        "BSL-Hub-East": 72.74
+      },
+      "Les Basques": {
+        "BSL-Hub-West": 51.2,
+        "BSL-Hub-Center": 77.69,
+        "BSL-Hub-East": 148.02
+      },
+      "Rivière-du-Loup": {
+        "BSL-Hub-West": 1.55,
+        "BSL-Hub-Center": 129.29,
+        "BSL-Hub-East": 199.06
+      },
+      "Témiscouata": {
+        "BSL-Hub-West": 63.61,
+        "BSL-Hub-Center": 113.17,
+        "BSL-Hub-East": 173.31
+      },
+      "Kamouraska": {
+        "BSL-Hub-West": 51.05,
+        "BSL-Hub-Center": 178.65,
+        "BSL-Hub-East": 247.99
+      }
+    },
+    "nearest_hub_distance_km": {
+      "La Matapédia": 52.14,
+      "La Matanie": 34.27,
+      "La Mitis": 34.96,
+      "Rimouski-Neigette": 2.37,
+      "Les Basques": 51.2,
+      "Rivière-du-Loup": 1.55,
+      "Témiscouata": 63.61,
+      "Kamouraska": 51.05
+    },
+    "accessibility_index": {
+      "La Matapédia": 3.4,
+      "La Matanie": 4.3,
+      "La Mitis": 6.29,
+      "Rimouski-Neigette": 22.17,
+      "Les Basques": 3.92,
+      "Rivière-du-Loup": 21.28,
+      "Témiscouata": 3.03,
+      "Kamouraska": 2.92
+    },
+    "spatial_inequality": {
+      "total_disposal_gini": 0.2983,
+      "total_disposal_theil_t": 0.1722,
+      "per_capita_disposal_gini": 0.1316,
+      "per_capita_disposal_cv": 0.2483,
+      "nearest_hub_distance_gini": 0.3221,
+      "mean_nearest_hub_km_all": 36.39,
+      "mean_nearest_hub_km_exporting_mrcs": 47.34,
+      "mean_nearest_hub_km_in_mrc_disposal": 25.45
+    },
+    "map_path": "docs/maps/quebec_bsl_map.html"
+  },
+  "iran_gilan_proposed": {
+    "location_provenance": {
+      "cities": "actual WGS84 city centroids",
+      "industrial_facilities": "none fabricated — proposed empirical collection"
+    },
+    "est_road_distance_from_rasht_km": {
+      "Rasht": 0.0,
+      "Lahijan": 47.75,
+      "Roudsar": 80.66,
+      "Bandar Anzali": 29.8,
+      "Roudbar": 66.81,
+      "Talesh": 103.95
+    },
+    "corridor_span_rasht_to_roudsar_km": 80.66,
+    "map_path": "docs/maps/gilan_proposed_map.html"
+  }
+}
