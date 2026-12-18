@@ -1,1579 +1,569 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CircuitLoop · Regional Circular-Economy Scrap Planner</title>
-<style>
-:root{
-  --bg:#f4f6f2;
-  --surface:#ffffff;
-  --ink:#0f3a33;
-  --muted:#4f665f;
-  --border:#dbe3dc;
-  --accent:#117a6b;
-  --lime:#d4f58c;
-  --coral:#e66c3c;
-  --amber:#d97706;
-  --slate:#8fa3ad;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-header{background:var(--ink);color:#fff;padding:18px max(24px,calc(50% - 576px));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--lime)}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-0.6px}
-.brand span{color:var(--lime)}
-.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.badge{background:rgba(212,245,140,.14);color:var(--lime);border:1px solid rgba(212,245,140,.35);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-.lang-toggle{display:inline-flex;background:rgba(255,255,255,.1);border-radius:8px;padding:2px;border:1px solid rgba(255,255,255,.18)}
-.lang-toggle button{background:transparent;color:#d6e4df;border:0;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin:0}
-.lang-toggle button.active{background:var(--lime);color:var(--ink)}
-main{max-width:1152px;margin:0 auto;padding:24px}
-.hero{margin-bottom:18px}
-h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-1.2px;margin:0 0 6px;line-height:1.15}
-.subtitle{color:var(--muted);margin:0;max-width:820px}
-nav.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:18px 0 14px}
-.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-label{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px}
-select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid #c5d4c9;background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
-.btn{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;cursor:pointer;transition:opacity .15s}
-.btn:hover{opacity:.9}
-.presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.presets span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.preset{font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
-.preset.active{background:var(--ink);color:var(--lime);border-color:var(--ink)}
-#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-article.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;min-width:0}
-article.kpi.highlight{background:var(--lime);border-color:#b8de6f}
-article.kpi small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
-article.kpi.highlight small{color:#1b4b3d}
-article.kpi b{display:block;font-size:30px;letter-spacing:-1px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
-article.kpi .unit{font-size:13px;color:var(--muted);font-weight:600}
-.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
-.grid-equal{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
-section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0;overflow:hidden}
-section.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.3px}
-section.card .desc{font-size:13px;color:var(--muted);margin:0 0 14px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
-svg{width:100%;display:block;height:auto}
-.metrics-bar{margin-top:10px;padding-top:10px;border-top:1px solid #edf1ec;font-size:12.5px;color:var(--muted)}
-.hub-item{margin-bottom:16px}
-.hub-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
-.hub-head small{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
-.hub-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;margin-left:6px;background:#fef3c7;color:#92400e;text-transform:uppercase}
-.track{height:11px;background:#e6ede8;border-radius:999px;overflow:hidden;margin-top:6px}
-.fill{height:100%;background:var(--accent);border-radius:999px;transition:width .2s}
-.fill.full{background:var(--amber)}
-.insight{background:#f0f6f3;border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:13px;color:var(--ink);margin-top:10px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
-th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #edf1ec;white-space:nowrap}
-th{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-td:first-child,th:first-child{text-align:left;font-weight:700}
-tbody tr:last-child td{border-bottom:0}
-.matrix-table{width:100%;border-collapse:separate;border-spacing:4px;font-size:12px;font-variant-numeric:tabular-nums}
-.matrix-table th{text-align:center;padding:4px 6px;border:0;font-size:11px}
-.matrix-table td{text-align:center;padding:8px 6px;border-radius:7px;border:1px solid transparent;cursor:pointer;font-weight:700;transition:transform .1s}
-.matrix-table td:hover{transform:scale(1.03);border-color:var(--ink)}
-.matrix-table td.selected{outline:2px solid var(--ink);outline-offset:1px}
-footer{font-size:12.5px;color:var(--muted);padding:14px 4px 28px;line-height:1.55}
-footer a{color:var(--ink);font-weight:600}
-@media(max-width:860px){
-  #cards{grid-template-columns:1fr 1fr}
-  .grid,.grid-equal{grid-template-columns:1fr}
-  main{padding:14px}
-  section.card,article.kpi{padding:15px}
-  article.kpi b{font-size:24px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CircuitLoop · Sustainable Manufacturing &amp; Regional Waste Research</title>
+  <style>
+    :root{--bg:#f4f6f4;--card:#fff;--ink:#132a24;--muted:#4d645d;--accent:#0f766e;--accent2:#d97706;--border:#dbe4e0;--soft:#eef5f2}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:linear-gradient(120deg,#0f3d36,#0f766e);color:#fff;padding:18px 20px}
+    .hdr{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+    h1{margin:4px 0 6px;font-size:clamp(20px,2.8vw,30px);line-height:1.2}
+    .sub{margin:0;font-size:13.5px;opacity:.92;max-width:820px}
+    .lang{display:flex;gap:8px;align-items:center}
+    .lang button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .lang button.active{background:#fff;color:#0f3d36}
+    .banner{background:#fffbeb;border-bottom:1px solid #fde68a;color:#78350f;font-size:13px;padding:9px 20px}
+    .banner-in{max-width:1180px;margin:0 auto}
+    nav.tabs{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+    .tabs-in{max-width:1180px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
+    .tab-btn{border:1px solid var(--border);background:#f8faf9;color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13.5px;white-space:nowrap}
+    .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+    .panel{display:none}.panel.active{display:block}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+    .kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+    .kpi strong{font-size:21px;color:var(--accent)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
+    .card h2,.card h3{margin:0 0 10px;font-size:16.5px;color:#0f3d36}
+    .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    label{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+    select{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:14px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;text-decoration:none;display:inline-block}
+    .btn.secondary{background:#eef5f2;color:#0f3d36;border:1px solid var(--border)}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{padding:8px 10px;border-bottom:1px solid #e6eeea;text-align:right}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#f7faf8;color:#27443d;font-weight:700}
+    .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11.5px;font-weight:700}
+    .b-real{background:#dcfce7;color:#166534}.b-syn{background:#fef3c7;color:#92400e}.b-est{background:#e0f2fe;color:#075985}.b-prop{background:#f1f5f9;color:#334155}
+    .mat-cell{cursor:pointer;border-radius:4px;font-weight:600;text-align:center}
+    .mat-cell.sel{outline:2px solid #0f3d36}
+    iframe.map-frame{width:100%;height:430px;border:1px solid var(--border);border-radius:10px;background:#eef5f2}
+    svg{max-width:100%;height:auto;display:block}
+    footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px}
+    @media(max-width:600px){.hdr{flex-direction:column}iframe.map-frame{height:340px}}
+  </style>
 </head>
 <body>
-<header>
-  <div class="brand">◈ Circuit<span>Loop</span></div>
-  <div class="header-right">
-    <span class="badge" id="hdr-badge">SYNTHETIC DATA · WEEK 105</span>
-    <div class="lang-toggle" role="group" aria-label="Language selector">
-      <button type="button" id="btn-en" class="active">EN</button>
-      <button type="button" id="btn-fr">FR</button>
+  <header>
+    <div class="hdr">
+      <div>
+        <div style="font-size:12px;letter-spacing:.7px;text-transform:uppercase;opacity:.85">CircuitLoop · v2.0 Research Dashboard</div>
+        <h1 id="title">CircuitLoop: Regional PCB Scrap Forecasting &amp; Circular Economy Optimization</h1>
+        <p class="sub" id="subtitle">Machine learning, mixed-integer optimization, GIS spatial analysis, and environmental assessment — Eastern Quebec (real data) &amp; Northern Iran (proposed comparative case study).</p>
+      </div>
+      <div class="lang">
+        <button id="btn-en" class="active" type="button">EN</button>
+        <button id="btn-fr" type="button">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div class="banner-in" id="disclosure">
+      <strong>Data provenance disclosure:</strong> Factory weekly scrap data (630 rows) and hub network are <strong>synthetic</strong>. Bas-Saint-Laurent 8-MRC disposal totals (2023) are <strong>real Quebec government data</strong>. Northern Iran (Gilan) is a <strong>proposed case study</strong> using verified published context only. Emission figures are <strong>scenario estimates</strong>.
     </div>
   </div>
-</header>
 
-<main>
-  <div class="hero">
-    <h1 id="title">Where should regional PCB scrap go?</h1>
-    <p class="subtitle" id="subtitle">Forecast weekly printed circuit board scrap across six electronics factories and optimize allocation across three regional processing hubs versus external disposal.</p>
-  </div>
-
-  <nav class="controls" aria-label="Scenario controls">
-    <div class="row">
-      <label><span id="lbl-radius">Maximum trip</span> <select id="radius"></select></label>
-      <label><span id="lbl-scale">Hub capacity</span> <select id="scale"></select></label>
+  <nav class="tabs" aria-label="Research sections">
+    <div class="tabs-in">
+      <button class="tab-btn active" data-tab="opt" id="t-opt" type="button">1. LP &amp; MILP Optimization</button>
+      <button class="tab-btn" data-tab="ml" id="t-ml" type="button">2. ML Models &amp; SHAP</button>
+      <button class="tab-btn" data-tab="qc" id="t-qc" type="button">3. Quebec (BSL) &amp; GIS Map</button>
+      <button class="tab-btn" data-tab="ir" id="t-ir" type="button">4. Iran (Gilan) Proposed Study</button>
+      <button class="tab-btn" data-tab="env" id="t-env" type="button">5. Environmental &amp; LCA</button>
     </div>
-    <button type="button" class="btn" id="save">Download plan (CSV) ↓</button>
   </nav>
 
-  <div class="presets" id="presets"></div>
+  <main>
+    <!-- TAB 1: LP & MILP OPTIMIZATION -->
+    <section id="panel-opt" class="panel active">
+      <div class="controls">
+        <label><span id="lbl-radius">Max trip radius (km)</span>
+          <select id="radius"></select>
+        </label>
+        <label><span id="lbl-scale">Hub capacity (%)</span>
+          <select id="scale"></select>
+        </label>
+        <button class="btn" id="download-csv" type="button">Download Scenario CSV</button>
+      </div>
 
-  <div id="cards" aria-live="polite">
-    <p>Enable JavaScript to explore the interactive circular-economy planner.</p>
-  </div>
+      <div class="kpis" id="kpis"></div>
 
-  <div class="grid">
-    <section class="card">
-      <h2 id="net-title">Spatial allocation network · Week 105</h2>
-      <p class="desc" id="net-desc">Factories (F01–F06) and regional hubs (A, B, C) in synthetic km coordinates. Line thickness reflects allocated mass (kg); dashed lines show feasible links within the trip radius.</p>
-      <div class="legend" id="net-legend"></div>
-      <svg id="network" viewBox="0 0 600 250" role="img" aria-label="Regional factory-to-hub allocation network"></svg>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-network">Regional Allocation Network <span class="badge b-syn">Synthetic</span></h2>
+          <div id="network"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-chart">Held-Out Weekly Forecast (Weeks 85–104) <span class="badge b-syn">Synthetic</span></h2>
+          <div id="chart"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-matrix">5×5 Policy Sensitivity Matrix (LP Savings, CAD/week)</h2>
+          <div id="matrix"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-pareto">MILP Cost vs. Transport CO₂e Pareto Frontier <span class="badge b-est">F=20 CAD/route</span></h2>
+          <div id="pareto-table"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="h-flows">Factory-Level Allocation Table (Week 105)</h2>
+        <div id="flows-table"></div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2 id="hub-title">Hub utilization</h2>
-      <p class="desc" id="hub-desc">Allocated mass vs weekly processing limit</p>
-      <div id="hubs"></div>
-      <div class="insight" id="note"></div>
+    <!-- TAB 2: ML MODELS & SHAP -->
+    <section id="panel-ml" class="panel">
+      <div class="card">
+        <h2 id="h-ml-bench">5-Model Temporal Forecasting Benchmark (Weeks 85–104) <span class="badge b-syn">Synthetic</span></h2>
+        <p id="p-ml-note" style="font-size:13.5px;color:var(--muted);margin-top:0">Hyperparameters tuned via 4-fold expanding temporal CV strictly inside weeks 1–84 (zero leakage). Feature attribution uses permutation importance and SHAP rather than classification Gini impurity.</p>
+        <div id="ml-table"></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-shap">Explainability: SHAP &amp; Permutation Importance</h2>
+          <div id="shap-chart"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-unc">90% Split-Conformal Prediction Intervals (Week 105)</h2>
+          <div id="unc-table"></div>
+        </div>
+      </div>
     </section>
-  </div>
 
-  <div class="grid-equal">
-    <section class="card">
-      <h2 id="chart-title">Regional scrap forecast · kg / week (Weeks 85–104)</h2>
-      <div class="legend" id="chart-legend"></div>
-      <svg id="chart" viewBox="0 0 560 212" role="img" aria-label="Weekly regional scrap forecasts compared with simulated observations for weeks 85 to 104"></svg>
-      <div class="metrics-bar" id="scores"></div>
+    <!-- TAB 3: QUEBEC BAS-SAINT-LAURENT & GIS -->
+    <section id="panel-qc" class="panel">
+      <div class="kpis" id="qc-kpis"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 id="h-qc-map" style="margin:0">Interactive GIS Map: Bas-Saint-Laurent 8 MRCs <span class="badge b-real">Real Coords</span></h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="download-qc-csv" type="button">Download Quebec CSV</button>
+            <a class="btn secondary" href="maps/quebec_bsl_map.html" target="_blank" rel="noopener">Open Full Map ↗</a>
+            <a class="btn secondary" href="region.html">FR Regional Page →</a>
+          </div>
+        </div>
+        <iframe class="map-frame" src="maps/quebec_bsl_map.html" title="Bas-Saint-Laurent Interactive GIS Map"></iframe>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-qc-table">2023 MELCCFP ICI Disposal by MRC <span class="badge b-real">Real Gov Data</span></h2>
+          <div id="qc-table"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-qc-audit">Hypothetical 2,000 t/yr Shared Audit Policies &amp; Spatial Inequality</h2>
+          <div id="qc-audit"></div>
+        </div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2 id="mat-title">Policy sensitivity matrix · Weekly savings (CAD)</h2>
-      <p class="desc" id="mat-desc">Click any cell to inspect that (radius, capacity) linear program solution.</p>
-      <div class="table-wrap"><table class="matrix-table" id="matrix"></table></div>
+    <!-- TAB 4: NORTHERN IRAN (GILAN) PROPOSED CASE STUDY -->
+    <section id="panel-ir" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 id="h-ir-map" style="margin:0">Northern Iran (Gilan Province) — Proposed Comparative Study <span class="badge b-prop">Proposed / Zero Fabricated Data</span></h2>
+          <a class="btn secondary" href="maps/gilan_proposed_map.html" target="_blank" rel="noopener">Open Full Map ↗</a>
+        </div>
+        <p id="p-ir-note" style="font-size:13.5px;color:var(--muted);margin-top:0">No public weekly facility-level industrial waste dataset is available for Rasht, Lahijan, or Roudsar. This module presents verified published context and a harmonized empirical data-collection protocol.</p>
+        <iframe class="map-frame" src="maps/gilan_proposed_map.html" title="Gilan Province Proposed Comparative Study Map"></iframe>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-ir-lit">Verified Published Context (Gilan &amp; Northern Iran)</h2>
+          <div id="ir-lit"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-ir-schema">Harmonized Quebec–Iran Comparative Data Schema</h2>
+          <div id="ir-schema"></div>
+        </div>
+      </div>
     </section>
-  </div>
 
-  <section class="card">
-    <h2 id="tbl-title">Factory transfer plan · kg (Week 105)</h2>
-    <p class="desc" id="tbl-desc">Optimal continuous flow allocation computed via SciPy HiGHS linear programming.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr id="tbl-head">
-            <th>Factory</th><th>Predicted</th><th>Hub A</th><th>Hub B</th><th>Hub C</th><th>External</th><th>Regional %</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </section>
+    <!-- TAB 5: ENVIRONMENTAL IMPACT & LCA -->
+    <section id="panel-env" class="panel">
+      <div class="kpis" id="env-kpis"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-env-tr">Transport GHG Sensitivity (Verified 2025 Factors) <span class="badge b-est">Estimated</span></h2>
+          <div id="env-transport"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-env-en">Parametric Hub Energy Scenarios &amp; LCA System Boundary</h2>
+          <div id="env-energy"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <footer id="footer"></footer>
-</main>
+  <footer>
+    CircuitLoop · MIT License · <a href="https://github.com/rezvan1990/CircuitLoop" target="_blank" rel="noopener">GitHub Repository</a> · Real, synthetic, proposed, and estimated components are explicitly separated throughout.
+  </footer>
 
 <script>
-"use strict";
-const data = {
-  "supply": [
-    21.52,
-    20.27,
-    38.16,
-    22.91,
-    31.72,
-    26.41
-  ],
-  "scores": [
-    2.8594,
-    7.4854
-  ],
-  "series": [
-    [
-      219.38,
-      154.98,
-      155.96,
-      137.2,
-      175.14,
-      166.88,
-      190.4,
-      152.46,
-      179.2,
-      166.46,
-      204.54,
-      164.92,
-      143.92,
-      163.8,
-      155.12,
-      189.84,
-      144.48,
-      175.28,
-      193.9,
-      151.9
-    ],
-    [
-      207.12,
-      166.44,
-      155.56,
-      149.33,
-      175.1,
-      169.5,
-      188.98,
-      158.63,
-      184.72,
-      174.75,
-      189.56,
-      167.31,
-      154.34,
-      169.22,
-      161.46,
-      178.98,
-      158.31,
-      160.57,
-      195.36,
-      148.3
-    ],
-    [
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36,
-      170.36
-    ]
-  ],
-  "caps": [
-    54.0,
-    76.0,
-    47.0
-  ],
-  "external": 2.4,
-  "hub_base_fees": [
-    1.22,
-    0.91,
-    1.07
-  ],
-  "transport_fee_per_km": 0.014,
-  "sites": [
-    [
-      0.0,
-      12.0
-    ],
-    [
-      27.0,
-      7.0
-    ],
-    [
-      54.0,
-      25.0
-    ],
-    [
-      75.0,
-      0.0
-    ],
-    [
-      96.0,
-      34.0
-    ],
-    [
-      130.0,
-      12.0
-    ]
-  ],
-  "hubs": [
-    [
-      10.0,
-      8.0
-    ],
-    [
-      66.0,
-      13.0
-    ],
-    [
-      112.0,
-      27.0
-    ]
-  ],
-  "km": [
-    [
-      13.463,
-      82.509,
-      141.25
-    ],
-    [
-      21.287,
-      49.324,
-      109.152
-    ],
-    [
-      58.962,
-      21.213,
-      72.543
-    ],
-    [
-      81.863,
-      19.764,
-      57.255
-    ],
-    [
-      112.305,
-      45.775,
-      21.83
-    ],
-    [
-      150.083,
-      80.01,
-      29.288
-    ]
-  ],
-  "rates": [
-    [
-      1.4085,
-      2.0651,
-      3.0475
-    ],
-    [
-      1.518,
-      1.6005,
-      2.5981
-    ],
-    [
-      2.0455,
-      1.207,
-      2.0856
-    ],
-    [
-      2.3661,
-      1.1867,
-      1.8716
-    ],
-    [
-      2.7923,
-      1.5508,
-      1.3756
-    ],
-    [
-      3.3212,
-      2.0301,
-      1.48
-    ]
-  ],
-  "radii": [
-    20,
-    40,
-    60,
-    90,
-    180
-  ],
-  "scales": [
-    50,
-    75,
-    100,
-    125,
-    150
-  ],
-  "metrics": {
-    "random_forest": {
-      "mae": 2.8594,
-      "rmse": 3.6623,
-      "r2": 0.8745,
-      "mape_pct": 11.46
-    },
-    "ridge": {
-      "mae": 3.6206,
-      "rmse": 4.6905,
-      "r2": 0.7942,
-      "mape_pct": 13.92
-    },
-    "historical_mean": {
-      "mae": 7.4854,
-      "rmse": 9.3814,
-      "r2": 0.1766,
-      "mape_pct": 30.99
-    },
-    "feature_importances": {
-      "site_id": 0.0769,
-      "boards": 0.4409,
-      "complex_share": 0.1593,
-      "weeks_since_service": 0.3229
-    }
-  },
-  "plans": {
-    "20-50": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 49.13
-    },
-    "20-75": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 49.13
-    },
-    "20-100": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 49.13
-    },
-    "20-125": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 49.13
-    },
-    "20-150": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 49.13
-    },
-    "40-50": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          5.48,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          15.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          23.5
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 96.04
-    },
-    "40-75": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          18.98,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          34.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          3.53
-        ]
-      ],
-      "savings": 142.28
-    },
-    "40-100": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          15.28
-        ]
-      ],
-      "savings": 159.09
-    },
-    "40-125": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "40-150": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "60-50": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          5.48,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          15.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          23.5
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 96.04
-    },
-    "60-75": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          18.98,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          34.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          3.53
-        ]
-      ],
-      "savings": 142.28
-    },
-    "60-100": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          11.13,
-          20.59
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 167.38
-    },
-    "60-125": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "60-150": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "90-50": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          5.48,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          15.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          23.5
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 96.04
-    },
-    "90-75": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          18.98,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          34.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          3.53
-        ]
-      ],
-      "savings": 142.28
-    },
-    "90-100": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          11.13,
-          20.59
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 167.38
-    },
-    "90-125": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "90-150": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "180-50": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          5.48,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          15.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          23.5
-        ],
-        [
-          0.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "savings": 96.04
-    },
-    "180-75": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          18.98,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          34.09,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          3.53
-        ]
-      ],
-      "savings": 142.28
-    },
-    "180-100": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          11.13,
-          20.59
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 167.38
-    },
-    "180-125": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    },
-    "180-150": {
-      "flow": [
-        [
-          21.52,
-          0.0,
-          0.0
-        ],
-        [
-          20.27,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          38.16,
-          0.0
-        ],
-        [
-          0.0,
-          22.91,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          31.72
-        ],
-        [
-          0.0,
-          0.0,
-          26.41
-        ]
-      ],
-      "savings": 169.33
-    }
-  }
-};
-const el = id => document.getElementById(id);
-const sum = a => a.reduce((s, x) => s + x, 0);
-const fmt = x => Math.max(0, Math.abs(x) < 1e-9 ? 0 : x).toFixed(2);
+const data = {"supply": [21.52, 20.27, 38.16, 22.91, 31.72, 26.41], "scores": [2.8594, 7.4854], "series": [[219.38, 154.98, 155.96, 137.2, 175.14, 166.88, 190.4, 152.46, 179.2, 166.46, 204.54, 164.92, 143.92, 163.8, 155.12, 189.84, 144.48, 175.28, 193.9, 151.9], [207.12, 166.44, 155.56, 149.33, 175.1, 169.5, 188.98, 158.63, 184.72, 174.75, 189.56, 167.31, 154.34, 169.22, 161.46, 178.98, 158.31, 160.57, 195.36, 148.3], [170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36]], "caps": [54.0, 76.0, 47.0], "external": 2.4, "hub_base_fees": [1.22, 0.91, 1.07], "transport_fee_per_km": 0.014, "sites": [[0.0, 12.0], [27.0, 7.0], [54.0, 25.0], [75.0, 0.0], [96.0, 34.0], [130.0, 12.0]], "hubs": [[10.0, 8.0], [66.0, 13.0], [112.0, 27.0]], "km": [[13.463, 82.509, 141.25], [21.287, 49.324, 109.152], [58.962, 21.213, 72.543], [81.863, 19.764, 57.255], [112.305, 45.775, 21.83], [150.083, 80.01, 29.288]], "rates": [[1.4085, 2.0651, 3.0475], [1.518, 1.6005, 2.5981], [2.0455, 1.207, 2.0856], [2.3661, 1.1867, 1.8716], [2.7923, 1.5508, 1.3756], [3.3212, 2.0301, 1.48]], "radii": [20, 40, 60, 90, 180], "scales": [50, 75, 100, 125, 150], "metrics": {"random_forest": {"mae": 2.8594, "rmse": 3.6623, "r2": 0.8745, "mape_pct": 11.46}, "ridge": {"mae": 3.6206, "rmse": 4.6905, "r2": 0.7942, "mape_pct": 13.92}, "historical_mean": {"mae": 7.4854, "rmse": 9.3814, "r2": 0.1766, "mape_pct": 30.99}, "feature_importances": {"site_id": 0.0769, "boards": 0.4409, "complex_share": 0.1593, "weeks_since_service": 0.3229}}, "plans": {"20-50": {"flow": [[21.52, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "savings": 49.13}, "20-75": {"flow": [[21.52, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "savings": 49.13}, "20-100": {"flow": [[21.52, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "savings": 49.13}, "20-125": {"flow": [[21.52, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "savings": 49.13}, "20-150": {"flow": [[21.52, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], "savings": 49.13}, "40-50": {"flow": [[21.52, 0.0, 0.0], [5.48, 0.0, 0.0], [0.0, 15.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 23.5], [0.0, 0.0, 0.0]], "savings": 96.04}, "40-75": {"flow": [[21.52, 0.0, 0.0], [18.98, 0.0, 0.0], [0.0, 34.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 3.53]], "savings": 142.28}, "40-100": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 15.28]], "savings": 159.09}, "40-125": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "40-150": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "60-50": {"flow": [[21.52, 0.0, 0.0], [5.48, 0.0, 0.0], [0.0, 15.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 23.5], [0.0, 0.0, 0.0]], "savings": 96.04}, "60-75": {"flow": [[21.52, 0.0, 0.0], [18.98, 0.0, 0.0], [0.0, 34.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 3.53]], "savings": 142.28}, "60-100": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 11.13, 20.59], [0.0, 0.0, 26.41]], "savings": 167.38}, "60-125": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "60-150": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "90-50": {"flow": [[21.52, 0.0, 0.0], [5.48, 0.0, 0.0], [0.0, 15.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 23.5], [0.0, 0.0, 0.0]], "savings": 96.04}, "90-75": {"flow": [[21.52, 0.0, 0.0], [18.98, 0.0, 0.0], [0.0, 34.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 3.53]], "savings": 142.28}, "90-100": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 11.13, 20.59], [0.0, 0.0, 26.41]], "savings": 167.38}, "90-125": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "90-150": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "180-50": {"flow": [[21.52, 0.0, 0.0], [5.48, 0.0, 0.0], [0.0, 15.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 23.5], [0.0, 0.0, 0.0]], "savings": 96.04}, "180-75": {"flow": [[21.52, 0.0, 0.0], [18.98, 0.0, 0.0], [0.0, 34.09, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 3.53]], "savings": 142.28}, "180-100": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 11.13, 20.59], [0.0, 0.0, 26.41]], "savings": 167.38}, "180-125": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}, "180-150": {"flow": [[21.52, 0.0, 0.0], [20.27, 0.0, 0.0], [0.0, 38.16, 0.0], [0.0, 22.91, 0.0], [0.0, 0.0, 31.72], [0.0, 0.0, 26.41]], "savings": 169.33}}, "forecasting": {"data_origin": "synthetic", "validation_protocol": {"method": "expanding_rolling_temporal_cv", "train_weeks": "1-84 (504 factory-week rows)", "cv_folds": ["train 1-44, val 45-54", "train 1-54, val 55-64", "train 1-64, val 65-74", "train 1-74, val 75-84"], "test_weeks": "85-104 (120 factory-week rows)", "forecast_horizon": "Week 105 (6 factories)", "leakage_control": "All preprocessing (scaling, encoding) and hyperparameter selection occur strictly inside training folds; test weeks 85-104 are held out."}, "best_model": "xgboost", "best_tree_model": "xgboost", "model_ranking_by_test_mae": ["xgboost", "gradient_boosting", "random_forest", "ridge", "historical_mean"], "models": {"historical_mean": {"display_name": "Historical Mean Baseline", "best_params": {"strategy": "per_site_training_mean"}, "cv_mae_kg": 7.1795, "cv_fold_maes_kg": [6.0153, 6.2403, 8.6761, 7.7863], "test_metrics": {"mae_kg": 7.4854, "rmse_kg": 9.3814, "r2": 0.1766, "mape_pct": 30.99}}, "random_forest": {"display_name": "Random Forest", "best_params": {"n_estimators": 200, "max_depth": 8, "min_samples_leaf": 2}, "cv_mae_kg": 2.6591, "cv_fold_maes_kg": [2.7068, 2.3119, 3.1335, 2.4839], "test_metrics": {"mae_kg": 2.8042, "rmse_kg": 3.6033, "r2": 0.8785, "mape_pct": 11.28}}, "xgboost": {"display_name": "XGBoost", "best_params": {"n_estimators": 150, "max_depth": 3, "learning_rate": 0.05, "subsample": 0.9}, "cv_mae_kg": 2.4614, "cv_fold_maes_kg": [2.5528, 2.115, 2.9328, 2.2449], "test_metrics": {"mae_kg": 2.5611, "rmse_kg": 3.3581, "r2": 0.8945, "mape_pct": 10.13}}, "gradient_boosting": {"display_name": "Gradient Boosting", "best_params": {"n_estimators": 150, "max_depth": 3, "learning_rate": 0.05, "min_samples_leaf": 2}, "cv_mae_kg": 2.4679, "cv_fold_maes_kg": [2.4773, 2.188, 2.8718, 2.3346], "test_metrics": {"mae_kg": 2.6563, "rmse_kg": 3.5447, "r2": 0.8824, "mape_pct": 10.37}}, "ridge": {"display_name": "Ridge Regression", "best_params": {"alpha": 1.0}, "cv_mae_kg": 3.6847, "cv_fold_maes_kg": [3.8778, 3.5111, 4.1009, 3.2489], "test_metrics": {"mae_kg": 3.5877, "rmse_kg": 4.699, "r2": 0.7934, "mape_pct": 13.9}}}, "feature_importance": {"method": "permutation_importance_neg_mae_on_held_out_test", "terminology_note": "Regression trees reduce variance (MSE), not Gini impurity (which applies to classification). Permutation importance and SHAP values are reported here.", "best_model": {"site_id": {"mean_mae_increase_kg": 1.57, "std_kg": 0.1993}, "boards": {"mean_mae_increase_kg": 4.2462, "std_kg": 0.3812}, "complex_share": {"mean_mae_increase_kg": 2.5306, "std_kg": 0.2612}, "weeks_since_service": {"mean_mae_increase_kg": 3.3059, "std_kg": 0.4119}}, "random_forest": {"site_id": {"mean_mae_increase_kg": 1.3443, "std_kg": 0.1647}, "boards": {"mean_mae_increase_kg": 4.1981, "std_kg": 0.3833}, "complex_share": {"mean_mae_increase_kg": 2.2644, "std_kg": 0.2612}, "weeks_since_service": {"mean_mae_increase_kg": 3.3142, "std_kg": 0.4195}}}, "shap": {"model": "xgboost", "display_name": "XGBoost", "mean_abs_shap_kg": {"site_id": 2.0914, "boards": 4.7261, "complex_share": 3.042, "weeks_since_service": 4.3221}, "expected_value_kg": 28.3713, "test_shap_values": [[-3.5212, -7.2232, -1.3145, -2.589], [-2.2106, 4.8355, 1.1659, -3.5614], [-1.113, 8.5935, 4.9004, -3.4627], [0.6865, 6.6708, 3.965, -3.3937], [2.5198, 6.3367, 4.1202, 8.1092], [3.4109, 9.2594, 5.6165, -3.0932], [-3.8792, 2.6056, -4.268, -3.2187], [-1.9855, -1.5085, -3.8207, -2.9942], [-0.7705, -2.1674, 1.6441, -3.1023], [0.7057, -7.6561, 3.6251, 6.4784], [2.5475, 4.2327, 2.5617, 8.3578], [3.3818, 2.9307, -5.4034, -3.0721], [-3.8965, -0.6504, -3.2825, -3.2134], [-1.9365, -2.5432, -3.5421, -2.9129], [-0.8791, -5.0545, 1.6075, -2.9636], [1.1136, 0.0501, -5.2165, 8.408], [2.868, 5.4108, 1.9465, -3.3005], [3.379, 2.8304, -0.9283, -3.1681], [-3.14, -6.5751, -5.3783, -2.464], [-1.5812, 11.9999, -5.6382, -3.6054], [-0.7317, -2.1999, -0.2043, -3.2245], [0.9259, -9.2105, -0.7471, 6.6346], [2.5984, 4.7059, -4.367, -3.1342], [3.6133, 5.9871, -0.7291, -3.244], [-3.6887, -1.1331, -3.579, -3.3076], [-1.9849, 2.8973, 4.1601, -3.5057], [-0.5441, -2.8834, 3.4304, 7.6611], [0.8471, 7.3066, 1.3058, 8.3625], [2.3496, -7.0651, -2.9146, -2.5147], [2.9149, -4.5576, 1.5701, -2.7948], [-3.3764, 2.9246, 4.4799, -3.3385], [-1.718, -4.4919, -1.8009, -3.0428], [-0.4641, -5.9573, 1.1641, 7.4756], [0.8388, -1.8459, -0.8564, -2.9407], [2.4653, 1.4678, 4.5379, -3.1853], [3.5282, 5.6336, 1.2051, -3.4109], [-3.2906, -4.0186, 0.5114, -2.9778], [-1.9345, 2.9204, 4.3491, -3.5498], [-0.2666, 5.651, -3.3992, 8.6859], [0.7707, 5.3753, 5.3804, -3.2865], [2.6531, 5.3993, -5.4749, -3.3403], [3.4771, 6.1313, 4.269, -3.3601], [-3.4264, -3.6616, -3.4369, -2.8429], [-1.6982, -6.0727, 3.7051, 7.2116], [-0.3085, -1.3967, 1.4967, 7.8148], [0.8902, -7.5166, -1.0326, -2.5978], [2.5121, -0.4846, -4.9232, -3.2134], [3.5127, 6.7974, -3.2039, -3.2795], [-3.3277, -4.5473, 1.3881, -2.8653], [-1.9271, 4.2416, 3.3382, 8.9477], [-0.8877, 5.1719, 0.7936, -3.3768], [0.612, -5.6063, 3.4202, -2.8543], [2.2064, -2.0705, 4.3682, -3.0099], [2.953, 3.1424, 5.3744, -3.3974], [-3.844, 2.5474, 1.4153, -3.4927], [-1.8012, -2.1716, -4.2855, 7.6085], [-0.8338, -4.2802, 1.9778, -2.8858], [0.9158, -4.9189, -0.9229, -2.9663], [2.5113, -5.5071, 3.694, -2.8577], [2.8707, 11.3697, 2.4638, 7.802], [-4.2401, 3.0821, -3.5736, 8.034], [-1.7148, -8.0391, -3.5434, 6.2305], [-0.6657, -0.9513, -3.0319, -3.2515], [1.1357, 1.1545, -2.8438, -3.4437], [2.5603, 7.9861, 2.5862, -3.5397], [3.185, 9.9762, 3.2175, 8.3235], [-3.3687, -5.432, 1.3597, 7.3292], [-2.3247, 5.4354, -1.5608, -3.2701], [-0.8745, 4.6636, 1.2472, -3.568], [0.8971, -4.9976, -0.9278, -2.9852], [2.5466, -1.8084, 3.1886, -2.9886], [2.7263, -4.4537, 2.5513, 6.8236], [-3.1075, -4.4999, -3.8518, 7.2233], [-1.6729, -3.9061, 1.5694, -2.8067], [-1.0194, 6.5202, -5.8928, -3.6111], [0.842, -0.9226, -0.8338, -3.235], [2.132, -6.0048, 0.9604, 7.0438], [2.32, -9.3223, -5.4488, 6.1814], [-2.7099, -5.7967, 5.5877, 7.3661], [-1.7286, -5.5423, -3.6823, -2.4822], [-0.7309, 1.4146, -1.259, -3.4405], [0.8704, -1.4777, -0.9134, -3.1263], [2.2955, 3.4256, -4.4163, 7.829], [3.1791, 3.2034, 4.2582, -3.3769], [-3.0951, -5.9591, -3.9668, -2.4307], [-2.0093, 2.6645, 1.3048, -3.5179], [-0.821, 5.7449, -0.407, -3.6807], [1.0824, 3.0283, -5.7391, -3.5769], [2.0142, 10.5657, -3.1515, 7.652], [2.7843, -6.5276, 4.4198, -2.4425], [-2.8467, -5.5614, 4.6454, -2.8527], [-1.8639, -5.7304, -5.7439, -2.6135], [-0.7841, 5.9269, -2.3497, -3.6358], [0.8556, 1.7156, -0.1468, 8.3678], [2.182, 9.3226, 4.4455, 8.0527], [3.2164, -0.4597, -2.9026, -3.0615], [-4.2407, 4.1782, -4.5426, -3.0279], [-1.7276, -5.0582, 3.2469, -2.8812], [-0.8739, 6.2463, -0.0961, -3.5307], [1.1728, 1.9246, -4.4651, 8.0851], [2.3237, -4.368, -3.8882, -2.6497], [3.4569, 5.0884, -4.2352, -3.1097], [-3.6867, -0.6875, 2.0231, -3.0987], [-2.4973, 4.1171, -3.7605, -3.4805], [-0.6648, -1.4804, -3.0524, -3.2046], [0.6759, -8.8916, 2.985, 6.2219], [2.6199, -6.4131, 2.0425, -2.3698], [3.1597, 10.7377, 1.5579, -3.3152], [-3.3952, -1.049, 3.0344, -3.216], [-1.6468, -1.4298, 4.7339, -3.2183], [-0.4428, 7.2983, 3.8503, 8.6652], [1.3114, 3.3537, -4.1831, 7.9839], [2.6716, 5.3624, -3.5375, -3.2561], [2.9743, -1.6998, -0.8416, -3.0171], [-2.7963, -4.4487, 5.3139, -2.882], [-1.6074, -7.4334, 1.2656, -2.3322], [-0.4905, -6.0187, 1.3128, 7.536], [0.9909, -6.4836, -2.7869, -2.61], [2.2552, -2.9415, 4.401, -2.8653], [3.3324, 6.8021, -4.7352, -3.232]], "test_feature_values": [[0.0, 8296.0, 0.407, 0.0], [1.0, 14526.0, 0.587, 3.0], [2.0, 15732.0, 0.807, 6.0], [3.0, 15387.0, 0.756, 9.0], [4.0, 14181.0, 0.763, 12.0], [5.0, 15604.0, 0.85, 1.0], [0.0, 13461.0, 0.196, 1.0], [1.0, 11358.0, 0.217, 4.0], [2.0, 10812.0, 0.551, 7.0], [3.0, 9305.0, 0.822, 10.0], [4.0, 12932.0, 0.652, 13.0], [5.0, 13114.0, 0.11, 2.0], [0.0, 12157.0, 0.3, 2.0], [1.0, 10718.0, 0.238, 5.0], [2.0, 9939.0, 0.615, 8.0], [3.0, 11994.0, 0.12, 11.0], [4.0, 14527.0, 0.643, 0.0], [5.0, 12941.0, 0.417, 3.0], [0.0, 8643.0, 0.113, 3.0], [1.0, 15965.0, 0.121, 6.0], [2.0, 10822.0, 0.456, 9.0], [3.0, 8031.0, 0.422, 12.0], [4.0, 13865.0, 0.171, 1.0], [5.0, 15307.0, 0.465, 4.0], [0.0, 11697.0, 0.286, 4.0], [1.0, 12914.0, 0.755, 7.0], [2.0, 11011.0, 0.758, 10.0], [3.0, 14887.0, 0.557, 13.0], [4.0, 8478.0, 0.293, 2.0], [5.0, 10308.0, 0.604, 5.0], [0.0, 12921.0, 0.758, 5.0], [1.0, 9674.0, 0.333, 8.0], [2.0, 9669.0, 0.552, 11.0], [3.0, 11155.0, 0.417, 0.0], [4.0, 12504.0, 0.816, 3.0], [5.0, 14447.0, 0.591, 6.0], [0.0, 10474.0, 0.501, 6.0], [1.0, 12656.0, 0.783, 9.0], [2.0, 14270.0, 0.291, 12.0], [3.0, 13914.0, 0.859, 1.0], [4.0, 14409.0, 0.126, 4.0], [5.0, 14558.0, 0.75, 7.0], [0.0, 10488.0, 0.236, 7.0], [1.0, 9839.0, 0.788, 10.0], [2.0, 11233.0, 0.545, 13.0], [3.0, 8097.0, 0.428, 2.0], [4.0, 12142.0, 0.102, 5.0], [5.0, 15144.0, 0.318, 8.0], [0.0, 10055.0, 0.56, 8.0], [1.0, 13654.0, 0.712, 11.0], [2.0, 14196.0, 0.498, 0.0], [3.0, 9493.0, 0.77, 3.0], [4.0, 11494.0, 0.835, 6.0], [5.0, 13222.0, 0.856, 9.0], [0.0, 12818.0, 0.619, 9.0], [1.0, 10838.0, 0.194, 12.0], [2.0, 10514.0, 0.654, 1.0], [3.0, 9733.0, 0.408, 4.0], [4.0, 9791.0, 0.777, 7.0], [5.0, 15908.0, 0.644, 10.0], [0.0, 12861.0, 0.296, 10.0], [1.0, 8952.0, 0.233, 13.0], [2.0, 11809.0, 0.326, 2.0], [3.0, 12469.0, 0.33, 5.0], [4.0, 15794.0, 0.691, 8.0], [5.0, 15847.0, 0.689, 11.0], [0.0, 9617.0, 0.647, 11.0], [1.0, 14612.0, 0.397, 0.0], [2.0, 14068.0, 0.57, 3.0], [3.0, 9675.0, 0.401, 6.0], [4.0, 11293.0, 0.706, 9.0], [5.0, 10567.0, 0.698, 12.0], [0.0, 9717.0, 0.183, 12.0], [1.0, 10542.0, 0.546, 1.0], [2.0, 15125.0, 0.116, 4.0], [3.0, 11662.0, 0.421, 7.0], [4.0, 9557.0, 0.54, 10.0], [5.0, 8748.0, 0.119, 13.0], [0.0, 9549.0, 0.885, 13.0], [1.0, 9172.0, 0.171, 2.0], [2.0, 12501.0, 0.407, 5.0], [3.0, 11361.0, 0.403, 8.0], [4.0, 12901.0, 0.219, 11.0], [5.0, 13635.0, 0.784, 0.0], [0.0, 8966.0, 0.148, 0.0], [1.0, 13393.0, 0.575, 3.0], [2.0, 15398.0, 0.477, 6.0], [3.0, 13335.0, 0.109, 9.0], [4.0, 15922.0, 0.327, 12.0], [5.0, 9349.0, 0.866, 1.0], [0.0, 9503.0, 0.831, 1.0], [1.0, 9183.0, 0.109, 4.0], [2.0, 15416.0, 0.356, 7.0], [3.0, 12344.0, 0.475, 10.0], [4.0, 15480.0, 0.756, 13.0], [5.0, 12046.0, 0.323, 2.0], [0.0, 13964.0, 0.149, 2.0], [1.0, 9930.0, 0.733, 5.0], [2.0, 14936.0, 0.478, 8.0], [3.0, 12504.0, 0.178, 11.0], [4.0, 10246.0, 0.168, 0.0], [5.0, 13966.0, 0.164, 3.0], [0.0, 11908.0, 0.659, 3.0], [1.0, 14097.0, 0.288, 6.0], [2.0, 11319.0, 0.314, 9.0], [3.0, 9130.0, 0.732, 12.0], [4.0, 9199.0, 0.665, 1.0], [5.0, 15883.0, 0.608, 4.0], [0.0, 11560.0, 0.7, 4.0], [1.0, 11579.0, 0.835, 7.0], [2.0, 14600.0, 0.726, 10.0], [3.0, 13188.0, 0.221, 13.0], [4.0, 14419.0, 0.296, 2.0], [5.0, 11535.0, 0.428, 5.0], [0.0, 10533.0, 0.871, 5.0], [1.0, 8130.0, 0.589, 8.0], [2.0, 9798.0, 0.627, 11.0], [3.0, 8911.0, 0.264, 0.0], [4.0, 11125.0, 0.833, 3.0], [5.0, 14999.0, 0.138, 6.0]]}, "error_analysis": {"model": "xgboost", "overall_bias_kg": 0.1296, "per_site": {"F01": {"mae_kg": 2.1518, "rmse_kg": 2.8146, "bias_kg": 1.1721, "max_abs_error_kg": 6.5909}, "F02": {"mae_kg": 2.5143, "rmse_kg": 3.8064, "bias_kg": 0.9281, "max_abs_error_kg": 12.0463}, "F03": {"mae_kg": 2.2907, "rmse_kg": 2.7726, "bias_kg": 0.6676, "max_abs_error_kg": 6.071}, "F04": {"mae_kg": 2.7923, "rmse_kg": 3.3108, "bias_kg": 0.2365, "max_abs_error_kg": 7.0658}, "F05": {"mae_kg": 2.6978, "rmse_kg": 3.3702, "bias_kg": -0.6146, "max_abs_error_kg": 7.6859}, "F06": {"mae_kg": 2.9198, "rmse_kg": 3.9045, "bias_kg": -1.6119, "max_abs_error_kg": 10.7666}}, "largest_errors": [{"week": 88, "site": "F02", "observed_kg": 17.5, "predicted_kg": 29.55, "residual_kg": 12.05}, {"week": 95, "site": "F06", "observed_kg": 63.84, "predicted_kg": 53.07, "residual_kg": -10.77}, {"week": 100, "site": "F06", "observed_kg": 34.02, "predicted_kg": 25.16, "residual_kg": -8.86}, {"week": 100, "site": "F05", "observed_kg": 60.06, "predicted_kg": 52.37, "residual_kg": -7.69}, {"week": 103, "site": "F02", "observed_kg": 34.16, "predicted_kg": 26.81, "residual_kg": -7.35}]}, "uncertainty": {"method": "split_conformal_90pct_from_rolling_cv_residuals", "model": "xgboost", "nominal_coverage_pct": 90.0, "half_width_q90_kg": 4.9995, "empirical_test_coverage_pct": 90.0, "mean_interval_width_kg": 10.0, "week_105_forecasts": [{"site": "F01", "point_forecast_kg": 23.0, "lower_90_kg": 18.0, "upper_90_kg": 28.0}, {"site": "F02", "point_forecast_kg": 20.3, "lower_90_kg": 15.3, "upper_90_kg": 25.3}, {"site": "F03", "point_forecast_kg": 38.89, "lower_90_kg": 33.89, "upper_90_kg": 43.89}, {"site": "F04", "point_forecast_kg": 22.05, "lower_90_kg": 17.05, "upper_90_kg": 27.05}, {"site": "F05", "point_forecast_kg": 29.54, "lower_90_kg": 24.54, "upper_90_kg": 34.54}, {"site": "F06", "point_forecast_kg": 28.6, "lower_90_kg": 23.6, "upper_90_kg": 33.6}]}, "weekly_series": {"weeks": [85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104], "observed_kg": [219.38, 154.98, 155.96, 137.2, 175.14, 166.88, 190.4, 152.46, 179.2, 166.46, 204.54, 164.92, 143.92, 163.8, 155.12, 189.84, 144.48, 175.28, 193.9, 151.9], "best_model_kg": [208.94, 165.45, 154.35, 150.52, 172.56, 169.52, 190.9, 155.07, 182.32, 174.64, 188.86, 170.44, 148.88, 168.97, 164.16, 178.41, 157.26, 159.77, 190.53, 149.77], "random_forest_kg": [206.14, 166.33, 155.95, 149.5, 174.69, 169.49, 188.26, 157.6, 184.44, 175.18, 189.87, 166.51, 152.43, 170.55, 161.32, 178.22, 158.89, 160.31, 195.3, 148.37], "xgboost_kg": [208.94, 165.45, 154.35, 150.52, 172.56, 169.52, 190.9, 155.07, 182.32, 174.64, 188.86, 170.44, 148.88, 168.97, 164.16, 178.41, 157.26, 159.77, 190.53, 149.77], "ridge_kg": [207.3, 160.1, 152.37, 150.27, 170.34, 168.39, 194.37, 156.49, 187.33, 173.55, 187.06, 174.0, 147.54, 162.43, 166.06, 171.35, 153.06, 169.99, 186.97, 150.57], "historical_mean_kg": [170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36, 170.36], "regional_lower_90_kg": [196.69, 153.21, 142.11, 138.27, 160.31, 157.27, 178.66, 142.83, 170.07, 162.39, 176.61, 158.19, 136.64, 156.73, 151.92, 166.16, 145.01, 147.52, 178.29, 137.53], "regional_upper_90_kg": [221.18, 177.7, 166.6, 162.76, 184.81, 181.77, 203.15, 167.32, 194.56, 186.88, 201.11, 182.68, 161.13, 181.22, 176.41, 190.65, 169.5, 172.01, 202.78, 162.02]}}, "milp": {"data_origin": "synthetic_network_with_verified_emission_factor", "assumptions": {"fixed_dispatch_cost_cad_per_active_route": 6.0, "external_handler_distance_km": 180.0, "transport_ef_kg_co2e_per_tkm": 0.10163, "transport_ef_source": "UK DESNZ GHG Conversion Factors 2025 (All HGVs, average laden)"}, "lp_vs_milp_by_radius": [{"radius_km": 20, "lp_cost_cad": 337.24, "lp_savings_cad": 49.13, "lp_local_share_pct": 27.6, "milp_cost_cad": 349.24, "milp_fixed_cost_cad": 12.0, "milp_savings_cad": 37.13, "milp_local_share_pct": 27.6, "milp_active_routes": 2, "milp_transport_co2e_kg": 2.2077, "milp_diversion_gini": 0.6667}, {"radius_km": 40, "lp_cost_cad": 227.29, "lp_savings_cad": 159.09, "lp_local_share_pct": 93.09, "milp_cost_cad": 263.29, "milp_fixed_cost_cad": 36.0, "milp_savings_cad": 123.09, "milp_local_share_pct": 93.09, "milp_active_routes": 6, "milp_transport_co2e_kg": 0.521, "milp_diversion_gini": 0.063}, {"radius_km": 60, "lp_cost_cad": 219.0, "lp_savings_cad": 167.38, "lp_local_share_pct": 100.0, "milp_cost_cad": 261.0, "milp_fixed_cost_cad": 42.0, "milp_savings_cad": 125.38, "milp_local_share_pct": 100.0, "milp_active_routes": 7, "milp_transport_co2e_kg": 0.3777, "milp_diversion_gini": 0.0}, {"radius_km": 90, "lp_cost_cad": 219.0, "lp_savings_cad": 167.38, "lp_local_share_pct": 100.0, "milp_cost_cad": 261.0, "milp_fixed_cost_cad": 42.0, "milp_savings_cad": 125.38, "milp_local_share_pct": 100.0, "milp_active_routes": 7, "milp_transport_co2e_kg": 0.3777, "milp_diversion_gini": 0.0}, {"radius_km": 180, "lp_cost_cad": 219.0, "lp_savings_cad": 167.38, "lp_local_share_pct": 100.0, "milp_cost_cad": 261.0, "milp_fixed_cost_cad": 42.0, "milp_savings_cad": 125.38, "milp_local_share_pct": 100.0, "milp_active_routes": 7, "milp_transport_co2e_kg": 0.3777, "milp_diversion_gini": 0.0}], "pareto_frontier_60km_100pct_fc20": [{"co2e_cap_kg": 0.4889, "total_cost_cad": 359.0, "transport_co2e_kg": 0.3777, "local_share_pct": 100.0, "active_routes": 7, "savings_vs_external_cad": 27.38, "diversion_gini": 0.0}, {"co2e_cap_kg": 0.7484, "total_cost_cad": 347.29, "transport_co2e_kg": 0.521, "local_share_pct": 93.09, "active_routes": 6, "savings_vs_external_cad": 39.09, "diversion_gini": 0.063}, {"co2e_cap_kg": 1.082, "total_cost_cad": 341.35, "transport_co2e_kg": 0.7551, "local_share_pct": 83.6, "active_routes": 5, "savings_vs_external_cad": 45.03, "diversion_gini": 0.1667}, {"co2e_cap_kg": 1.082, "total_cost_cad": 339.22, "transport_co2e_kg": 1.082, "local_share_pct": 71.0, "active_routes": 4, "savings_vs_external_cad": 47.15, "diversion_gini": 0.3333}], "fixed_cost_sensitivity_60km_100pct": [{"fixed_route_cost_cad": 0.0, "total_cost_cad": 219.0, "savings_vs_external_cad": 167.38, "active_routes": 10, "local_share_pct": 100.0, "transport_co2e_kg": 0.3777}, {"fixed_route_cost_cad": 3.0, "total_cost_cad": 240.0, "savings_vs_external_cad": 146.38, "active_routes": 7, "local_share_pct": 100.0, "transport_co2e_kg": 0.3777}, {"fixed_route_cost_cad": 6.0, "total_cost_cad": 261.0, "savings_vs_external_cad": 125.38, "active_routes": 7, "local_share_pct": 100.0, "transport_co2e_kg": 0.3777}, {"fixed_route_cost_cad": 12.0, "total_cost_cad": 299.29, "savings_vs_external_cad": 87.09, "active_routes": 6, "local_share_pct": 93.09, "transport_co2e_kg": 0.521}, {"fixed_route_cost_cad": 20.0, "total_cost_cad": 339.22, "savings_vs_external_cad": 47.15, "active_routes": 4, "local_share_pct": 71.0, "transport_co2e_kg": 1.082}, {"fixed_route_cost_cad": 35.0, "total_cost_cad": 375.85, "savings_vs_external_cad": 10.53, "active_routes": 1, "local_share_pct": 23.7, "transport_co2e_kg": 2.3292}], "fairness_analysis": {"scenario": "radius=60km, capacity_scale=75% (binding regional capacity)", "cost_only": {"total_cost_cad": 277.34, "local_share_pct": 80.27, "transport_co2e_kg": 0.8416, "fairness": {"site_diversion_pct": {"F01": 100.0, "F02": 93.64, "F03": 89.33, "F04": 100.0, "F05": 100.0, "F06": 0.0}, "min_diversion_pct": 0.0, "max_diversion_pct": 100.0, "max_min_diversion_gap_pct": 100.0, "diversion_gini": 0.1858, "distance_gini": 0.491, "underserved_sites_lt50pct": 1, "mean_weighted_distance_km": 50.77}}, "equity_floor_60pct": {"feasible": true, "total_cost_cad": 281.38, "local_share_pct": 82.46, "transport_co2e_kg": 0.7968, "fairness": {"site_diversion_pct": {"F01": 100.0, "F02": 93.64, "F03": 89.33, "F04": 100.0, "F05": 61.17, "F06": 60.0}, "min_diversion_pct": 60.0, "max_diversion_pct": 100.0, "max_min_diversion_gap_pct": 40.0, "diversion_gini": 0.106, "distance_gini": 0.3494, "underserved_sites_lt50pct": 0, "mean_weighted_distance_km": 45.93}, "cost_of_fairness_cad": 4.04}}, "baseline_60km_100pct": {"feasible": true, "radius_km": 60, "scale_pct": 100, "fixed_route_cost_cad": 6.0, "carbon_price_cad_per_kg": 0.0, "active_routes": 7, "variable_cost_cad": 219.0, "fixed_cost_cad": 42.0, "total_cost_cad": 261.0, "savings_vs_external_cad": 125.38, "local_kg": 160.99, "external_kg": 0.0, "local_share_pct": 100.0, "local_tonne_km": 3.716, "external_tonne_km": 0.0, "total_tonne_km": 3.716, "transport_co2e_kg": 0.3777, "baseline_external_co2e_kg": 2.9451, "transport_co2e_delta_vs_external_kg": -2.5674, "flows": [[21.52, 0.0, 0.0, 0.0], [20.27, 0.0, 0.0, 0.0], [0.0, 38.16, 0.0, 0.0], [0.0, 22.91, 0.0, 0.0], [0.0, 11.13, 20.59, 0.0], [0.0, 0.0, 26.41, 0.0]], "route_matrix": [[1, 0, 0], [1, 0, 0], [0, 1, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]], "hub_utilization_pct": [77.39, 95.0, 100.0], "fairness": {"site_diversion_pct": {"F01": 100.0, "F02": 100.0, "F03": 100.0, "F04": 100.0, "F05": 100.0, "F06": 100.0}, "min_diversion_pct": 100.0, "max_diversion_pct": 100.0, "max_min_diversion_gap_pct": 0.0, "diversion_gini": 0.0, "distance_gini": 0.1386, "underserved_sites_lt50pct": 0, "mean_weighted_distance_km": 22.54}}}, "quebec": {"data_origin": "real_government_data_with_hypothetical_audit_scenarios", "source_name": "Gouvernement du Québec (MELCCFP) — Tonnages éliminés par MRC, 2023", "source_url": "https://www.environnement.gouv.qc.ca/matieres/donnees-elimination/tonnages-2023-MRC.pdf", "region": "Bas-Saint-Laurent (Administrative Region 01), Eastern Quebec, Canada", "year": 2023, "mrc_count": 8, "mrcs_exporting_outside": 4, "total_population": 202147, "total_ici_disposed_t": 29816, "inside_mrc_t": 20417, "outside_mrc_t": 9399, "outside_share_pct": 31.52, "regional_per_capita_kg": 147.5, "mrcs": [{"mrc": "La Matapédia", "population": 17830, "inside_t": 0, "outside_t": 2071, "total_t": 2071, "per_capita_kg": 116.2, "outside_share_pct": 100.0}, {"mrc": "La Matanie", "population": 21346, "inside_t": 3115, "outside_t": 0, "total_t": 3115, "per_capita_kg": 145.9, "outside_share_pct": 0.0}, {"mrc": "La Mitis", "population": 18542, "inside_t": 0, "outside_t": 3021, "total_t": 3021, "per_capita_kg": 162.9, "outside_share_pct": 100.0}, {"mrc": "Rimouski-Neigette", "population": 58404, "inside_t": 9872, "outside_t": 0, "total_t": 9872, "per_capita_kg": 169.0, "outside_share_pct": 0.0}, {"mrc": "Les Basques", "population": 9034, "inside_t": 0, "outside_t": 2095, "total_t": 2095, "per_capita_kg": 231.9, "outside_share_pct": 100.0}, {"mrc": "Rivière-du-Loup", "population": 36028, "inside_t": 4788, "outside_t": 0, "total_t": 4788, "per_capita_kg": 132.9, "outside_share_pct": 0.0}, {"mrc": "Témiscouata", "population": 19729, "inside_t": 2642, "outside_t": 0, "total_t": 2642, "per_capita_kg": 133.9, "outside_share_pct": 0.0}, {"mrc": "Kamouraska", "population": 21234, "inside_t": 0, "outside_t": 2212, "total_t": 2212, "per_capita_kg": 104.2, "outside_share_pct": 100.0}], "audit_2000t_comparison": {"budget_t": 2000, "volume_policy_t": {"La Mitis": 2000.0, "Kamouraska": 0.0, "Les Basques": 0.0, "La Matapédia": 0.0}, "equity_policy_t": {"La Matapédia": 440.69, "La Mitis": 642.83, "Les Basques": 445.79, "Kamouraska": 470.69}, "equity_coverage_pct_each": 21.28}, "scenarios_count": 40, "methodological_limitations": ["Official 2023 MELCCFP data aggregate all ICI residual streams and do not isolate PCB or electronics scrap.", "Out-of-MRC disposal may still remain within the Bas-Saint-Laurent administrative region.", "Shared audit scenarios are hypothetical; audits alone do not guarantee recycling or emission reductions."]}, "iran": {"case_study_status": "proposed_comparative_case_study_no_public_facility_timeseries", "data_origin": "verified_published_literature_only_zero_fabricated_records", "region": "Gilan Province (Rasht, Lahijan, Roudsar, Bandar Anzali, Roudbar, Talesh), Northern Iran", "research_motivation": "Grounded in practical industrial experience in electronics manufacturing, quality control, production planning, and AI-based industrial inspection in Iran, examining how regional circular-economy frameworks transfer between emerging industrial corridors (Northern Iran) and rural/peri-urban regions with public municipal reporting (Eastern Quebec).", "verified_literature_context": [{"citation": "Mohammadnejad, S. (2009). Asian Journal of Chemistry, 21(2), 1581-1588.", "url": "https://asianpubs.org/index.php/ajchem/article/download/18868/18817", "scope": "Questionnaire survey of 142 industrial establishments across Rasht, Bandar Anzali, Lahijan, Roudbar, and Talesh (approx. 1,976 industrial units province-wide at survey time).", "verified_findings": {"food_industry_waste_t_per_yr": 83338, "plastics_and_chemicals_t_per_yr": 24246, "non_metallic_minerals_t_per_yr": 27455, "paper_and_pulp_t_per_yr": 6542, "metal_industry_t_per_yr": 4258, "wood_industry_t_per_yr": 1644, "car_industry_t_per_yr": 1243, "textile_industry_t_per_yr": 330, "food_putrescible_share_pct": 73.7, "non_organic_packaging_share_pct": 71.4}, "limitation": "Historical cross-sectional survey (~2009), not official time-series reporting."}, {"citation": "Bakhshipour et al. (2021). Caspian Journal of Environmental Sciences.", "doi": "10.22124/cjes.2021.4506", "scope": "Municipal solid waste (MSW) in Rasht City, Gilan Province.", "verified_findings": {"rasht_msw_t_per_day": 800, "organic_share_pct_min": 75.0, "saravan_landfill_t_per_day": 500, "saravan_landfill_area_ha": 30}, "limitation": "Municipal solid waste (MSW), not industrial PCB/manufacturing waste."}, {"citation": "Avarand, Tavakoli, & Mahdiany Bora (2023). Integrated Environmental Assessment and Management, 19(5), 1385-1393.", "doi": "10.1002/ieam.4751", "scope": "LCA of urban waste management scenarios in Rasht (IWM-1, Eco-Indicator 99).", "verified_findings": {"best_scenario_split": "40% compost, 25% recycling, 20% sanitary landfill, 15% incineration"}}, {"citation": "Javahershenas et al. (2020). International Journal of Environmental Analytical Chemistry, 102(2), 558-574.", "doi": "10.1080/03067319.2020.1724984", "scope": "Lahijan dumping site (Tamoshal) leachate impact on surface and groundwater.", "verified_findings": {"leachate_treatment_present": false, "exceeded_parameters_seasonal_river": ["turbidity", "BOD5", "COD", "EC", "TDS", "Mn", "Ni"]}}, {"citation": "Abedinzadeh & Feyzi (2026). Journal of Environmental Research and Technology, 11(19), 153-173.", "doi": "10.66224/jert.51739.11.19.153", "scope": "Linear programming allocation of MSW across Gilan Province using regional hubs."}, {"citation": "Golhosseini & Ghazizade (2024). Environmental Protection Research, 16-29.", "doi": "10.37256/epr.4120243553", "scope": "National MSW status across all 31 Iranian provinces.", "verified_findings": {"national_msw_kg_per_capita_day": 0.63, "organic_share_pct": 70.0, "open_dumping_share_pct_min": 90.0}}, {"citation": "Mehr News Agency (21 April 2025 / 1 Ordibehesht 1404), quoting Gilan Director General of Industry, Mine and Trade.", "url": "https://www.mehrnews.com/news/6442134", "scope": "Industrial licensing context in Roudsar County.", "verified_findings": {"roudsar_active_licensed_industrial_units": 92, "roudsar_direct_industrial_jobs": 2840, "roudsar_new_projects_under_construction": 15}, "limitation": "Licensing/employment count only; no waste tonnage reported."}], "data_gaps_explicitly_documented": ["No publicly available weekly or monthly facility-level industrial waste time series in Rasht, Lahijan, or Roudsar.", "No public electronics manufacturing or PCB scrap generation dataset for Gilan Province.", "No public county-level (shahrestan) industrial waste inventory from the Department of Environment.", "No machine-readable transport distance/routing logs between Gilan industrial estates and licensed recyclers."], "harmonized_comparison_schema": [{"field": "region_id", "quebec_unit": "MRC (8 Bas-Saint-Laurent MRCs)", "iran_unit": "Shahrestan (Rasht, Lahijan, Roudsar, etc.)"}, {"field": "facility_id", "quebec_unit": "Aggregated MRC / anonymized SME", "iran_unit": "Anonymized licensed unit (ISIPO / MIMT)"}, {"field": "waste_stream", "quebec_unit": "ICI residual / electronics scrap", "iran_unit": "ISIC industrial group & stream (metals, plastics, organics, e-waste/PCB)"}, {"field": "mass_kg_per_week", "quebec_unit": "Weighbridge / annual MELCCFP tonnage", "iran_unit": "On-site audit weighing + collector logs (52-week target)"}, {"field": "location_status", "quebec_unit": "actual (MRC seats) vs hypothetical (hubs)", "iran_unit": "actual (city/estate coords) vs hypothetical (proposed hubs)"}, {"field": "diversion_and_ghg", "quebec_unit": "Diversion %, tonne-km, kg CO2e", "iran_unit": "Harmonized diversion %, tonne-km, kg CO2e"}]}, "geospatial": {"crs_metadata": {"geographic_crs": "EPSG:4326 (WGS84)", "quebec_projected_crs": "EPSG:32185 (NAD83 / MTM zone 5)", "gilan_projected_crs": "EPSG:32639 (WGS84 / UTM zone 39N)", "road_circuity_factor": 1.25}, "quebec_bas_saint_laurent": {"location_provenance": {"mrc_seats": "actual geographic coordinates", "regional_hubs": "hypothetical modeling locations"}, "distance_to_hypothetical_hubs_km": {"La Matapédia": {"BSL-Hub-West": 212.93, "BSL-Hub-Center": 98.7, "BSL-Hub-East": 52.14}, "La Matanie": {"BSL-Hub-West": 231.73, "BSL-Hub-Center": 104.68, "BSL-Hub-East": 34.27}, "La Mitis": {"BSL-Hub-West": 163.21, "BSL-Hub-Center": 35.54, "BSL-Hub-East": 34.96}, "Rimouski-Neigette": {"BSL-Hub-West": 125.65, "BSL-Hub-Center": 2.37, "BSL-Hub-East": 72.74}, "Les Basques": {"BSL-Hub-West": 51.2, "BSL-Hub-Center": 77.69, "BSL-Hub-East": 148.02}, "Rivière-du-Loup": {"BSL-Hub-West": 1.55, "BSL-Hub-Center": 129.29, "BSL-Hub-East": 199.06}, "Témiscouata": {"BSL-Hub-West": 63.61, "BSL-Hub-Center": 113.17, "BSL-Hub-East": 173.31}, "Kamouraska": {"BSL-Hub-West": 51.05, "BSL-Hub-Center": 178.65, "BSL-Hub-East": 247.99}}, "nearest_hub_distance_km": {"La Matapédia": 52.14, "La Matanie": 34.27, "La Mitis": 34.96, "Rimouski-Neigette": 2.37, "Les Basques": 51.2, "Rivière-du-Loup": 1.55, "Témiscouata": 63.61, "Kamouraska": 51.05}, "accessibility_index": {"La Matapédia": 3.4, "La Matanie": 4.3, "La Mitis": 6.29, "Rimouski-Neigette": 22.17, "Les Basques": 3.92, "Rivière-du-Loup": 21.28, "Témiscouata": 3.03, "Kamouraska": 2.92}, "spatial_inequality": {"total_disposal_gini": 0.2983, "total_disposal_theil_t": 0.1722, "per_capita_disposal_gini": 0.1316, "per_capita_disposal_cv": 0.2483, "nearest_hub_distance_gini": 0.3221, "mean_nearest_hub_km_all": 36.39, "mean_nearest_hub_km_exporting_mrcs": 47.34, "mean_nearest_hub_km_in_mrc_disposal": 25.45}, "map_path": "docs/maps/quebec_bsl_map.html"}, "iran_gilan_proposed": {"location_provenance": {"cities": "actual WGS84 city centroids", "industrial_facilities": "none fabricated — proposed empirical collection"}, "est_road_distance_from_rasht_km": {"Rasht": 0.0, "Lahijan": 47.75, "Roudsar": 80.66, "Bandar Anzali": 29.8, "Roudbar": 66.81, "Talesh": 103.95}, "corridor_span_rasht_to_roudsar_km": 80.66, "map_path": "docs/maps/gilan_proposed_map.html"}}, "environmental": {"data_origin": "estimated_scenarios_using_verified_default_factors", "integrity_notice": "All environmental figures are scenario estimates, not measured industrial reductions. US EPA 2025 Table 9 and UK DESNZ 2025 waste factors exclude avoided virgin-production emissions and therefore do not claim net life-cycle GHG savings from recycling.", "scenario_evaluated": {"name": "MILP Baseline (radius=60km, capacity=100%, fixed_dispatch=6 CAD/route)", "total_weekly_scrap_kg": 160.99, "locally_diverted_kg": 160.99, "external_handler_kg": 0.0, "local_tonne_km": 3.716, "external_tonne_km": 0.0, "total_tonne_km": 3.716}, "circular_economy_indicators": {"waste_diversion_rate_pct": 100.0, "parametric_copper_recovery_kg_per_week": 25.76, "parametric_other_metals_recovery_kg_per_week": 16.1, "parametric_non_metallic_fraction_kg_per_week": 119.13, "parametric_metallic_circularity_index": 0.26, "assumptions": {"copper_recovery_rate": 0.16, "ferrous_and_other_metals_rate": 0.1, "non_metallic_fraction_rate": 0.74}}, "transport_ghg_sensitivity": {"uk_desnz_2025_all_hgv_avg": {"source": "UK DESNZ GHG Conversion Factors 2025 (All HGVs, average laden)", "ef_kg_co2e_per_tkm": 0.10163, "optimized_one_way_kg_co2e": 0.3777, "external_only_one_way_kg_co2e": 2.9451, "one_way_reduction_pct": 87.18, "optimized_with_50pct_backhaul_kg_co2e": 0.5665, "external_only_with_50pct_backhaul_kg_co2e": 4.4176}, "uk_desnz_2025_artic_avg": {"source": "UK DESNZ GHG Conversion Factors 2025 (All articulated HGVs, average laden)", "ef_kg_co2e_per_tkm": 0.078, "optimized_one_way_kg_co2e": 0.2898, "external_only_one_way_kg_co2e": 2.2603, "one_way_reduction_pct": 87.18, "optimized_with_50pct_backhaul_kg_co2e": 0.4348, "external_only_with_50pct_backhaul_kg_co2e": 3.3904}, "uk_desnz_2025_rigid_avg": {"source": "UK DESNZ GHG Conversion Factors 2025 (All rigid HGVs, average laden)", "ef_kg_co2e_per_tkm": 0.19748, "optimized_one_way_kg_co2e": 0.7338, "external_only_one_way_kg_co2e": 5.7226, "one_way_reduction_pct": 87.18, "optimized_with_50pct_backhaul_kg_co2e": 1.1008, "external_only_with_50pct_backhaul_kg_co2e": 8.5839}, "us_epa_2025_mhd_truck": {"source": "US EPA GHG Emission Factors Hub 2025, Table 8 (0.18748 kg CO2e/short ton-mile converted)", "ef_kg_co2e_per_tkm": 0.12841, "optimized_one_way_kg_co2e": 0.4772, "external_only_one_way_kg_co2e": 3.7211, "one_way_reduction_pct": 87.18, "optimized_with_50pct_backhaul_kg_co2e": 0.7158, "external_only_with_50pct_backhaul_kg_co2e": 5.5816}}, "waste_treatment_factors_reference": {"us_epa_2025_mixed_electronics_recycled": {"kg_co2e_per_tonne": 22.05, "raw_value": "0.02 MTCO2e / short ton", "source": "US EPA GHG Emission Factors Hub 2025, Table 9", "note": "Excludes avoided emissions; includes transport & MRF sorting."}, "us_epa_2025_mixed_electronics_landfilled": {"kg_co2e_per_tonne": 22.05, "raw_value": "0.02 MTCO2e / short ton", "source": "US EPA GHG Emission Factors Hub 2025, Table 9", "note": "Excludes avoided emissions; equal to recycled under Scope 3 cut-off."}, "uk_desnz_2025_weee_mixed_recycled": {"kg_co2e_per_tonne": 4.68568, "source": "UK DESNZ GHG Conversion Factors 2025, Waste disposal sheet", "note": "Transport/handling to MRF only; cannot be used alone to claim lifecycle merit."}, "uk_desnz_2025_weee_mixed_landfilled": {"kg_co2e_per_tonne": 8.98311, "source": "UK DESNZ GHG Conversion Factors 2025, Waste disposal sheet"}}, "energy_consumption_scenarios_parametric": {"low_energy_manual_dismantling": {"assumption_kwh_per_kg": 0.35, "weekly_electricity_kwh": 56.35, "est_electricity_co2e_low_carbon_grid_kg": 0.1127, "est_electricity_co2e_fossil_grid_kg": 28.175}, "baseline_mechanical_separation": {"assumption_kwh_per_kg": 0.65, "weekly_electricity_kwh": 104.64, "est_electricity_co2e_low_carbon_grid_kg": 0.2093, "est_electricity_co2e_fossil_grid_kg": 52.32}, "high_energy_fine_milling": {"assumption_kwh_per_kg": 1.1, "weekly_electricity_kwh": 177.09, "est_electricity_co2e_low_carbon_grid_kg": 0.3542, "est_electricity_co2e_fossil_grid_kg": 88.545}}, "lca_framework": {"standard_alignment": "ISO 14040 / ISO 14044 methodological structure (screening-level)", "functional_unit": "Management of 1 metric tonne (1,000 kg) of regional industrial PCB/electronics scrap per planning period.", "system_boundary": "Gate-to-gate / gate-to-grave: factory collection, regional freight transport, mechanical separation/sorting at hub, or external transport.", "explicit_exclusions": ["Upstream virgin electronics manufacturing.", "Avoided-burden credits from secondary copper/precious-metal smelting (requires full process-level LCI such as Rubin et al. 2014 or Ghodrat et al. 2017).", "Downstream toxic leachate or pyrometallurgical air emissions."]}}};
+let lang = "en";
+let csv = "";
+let qcCsv = "";
 
 const I18N = {
   en: {
-    badge: "SYNTHETIC DATA · WEEK 105",
-    title: "Where should regional PCB scrap go?",
-    subtitle: "Forecast weekly printed circuit board scrap across six electronics factories and optimize allocation across three regional processing hubs versus external disposal.",
-    lblRadius: "Maximum trip",
-    lblScale: "Hub capacity",
-    save: "Download plan (CSV) ↓",
-    presetLabel: "Key scenarios:",
-    presets: [
-      { r: 20, s: 100, label: "20 km · 100% (Tight)" },
-      { r: 40, s: 100, label: "40 km · 100% (Baseline)" },
-      { r: 60, s: 100, label: "60 km · 100% (Extended reach)" },
-      { r: 40, s: 125, label: "40 km · 125% (+25% capacity)" }
-    ],
-    cards: ["Forecast scrap", "Regional intake", "External handling", "Estimated savings"],
-    netTitle: "Spatial allocation network · Week 105",
-    netDesc: "Factories (F01–F06) and regional hubs (A, B, C) in synthetic km coordinates. Solid arcs show optimal LP flows (kg); dashed lines show feasible links within the trip radius.",
-    netLegend: ["Factory", "Regional hub", "Saturated hub (≥99%)", "Active LP flow"],
-    hubTitle: "Hub utilization",
-    hubDesc: "Allocated mass vs weekly processing limit",
-    saturated: "Full",
-    chartTitle: "Regional scrap forecast · kg / week (Weeks 85–104)",
-    chartLegend: ["Observed (synthetic)", "Random Forest", "Historical mean"],
-    matTitle: "Policy sensitivity matrix · Weekly savings (CAD)",
-    matDesc: "Click any cell to inspect that (radius, capacity) linear program solution.",
-    tblTitle: "Factory transfer plan · kg (Week 105)",
-    tblDesc: "Optimal continuous flow allocation computed via SciPy HiGHS linear programming.",
-    tblHead: ["Factory", "Predicted", "Hub A", "Hub B", "Hub C", "External", "Regional %"],
-    note: (pct, local, total) => pct + "% of predicted scrap (" + fmt(local) + " / " + fmt(total) + " kg) stays in the regional circular network.",
-    scores: m => "Held-out test (120 factory-weeks): Random Forest MAE " + m.random_forest.mae.toFixed(2) + " kg (R² " + m.random_forest.r2.toFixed(3) + ") · Ridge MAE " + m.ridge.mae.toFixed(2) + " kg · Historical mean MAE " + m.historical_mean.mae.toFixed(2) + " kg.",
-    footer: "Methodological notice: All factory coordinates, capacities, fees, and weekly scrap records are synthetic. Savings compare regional hub + transport fees against external handling at CAD 2.40/kg. Regional intake measures mass routed to regional hubs; real-world recovery yields and transport emissions are not modeled. Controls select among 25 precomputed HiGHS LP optima."
+    title: "CircuitLoop: Regional PCB Scrap Forecasting & Circular Economy Optimization",
+    subtitle: "Machine learning, mixed-integer optimization, GIS spatial analysis, and environmental assessment — Eastern Quebec (real data) & Northern Iran (proposed comparative case study).",
+    disclosure: "<strong>Data provenance disclosure:</strong> Factory weekly scrap data (630 rows) and hub network are <strong>synthetic</strong>. Bas-Saint-Laurent 8-MRC disposal totals (2023) are <strong>real Quebec government data</strong>. Northern Iran (Gilan) is a <strong>proposed case study</strong> using verified published context only. Emission figures are <strong>scenario estimates</strong>.",
+    tOpt: "1. LP & MILP Optimization",
+    tMl: "2. ML Models & SHAP",
+    tQc: "3. Quebec (BSL) & GIS Map",
+    tIr: "4. Iran (Gilan) Proposed Study",
+    tEnv: "5. Environmental & LCA",
+    lblRadius: "Max trip radius (km)",
+    lblScale: "Hub capacity (%)",
+    dlCsv: "Download Scenario CSV",
+    dlQcCsv: "Download Quebec CSV",
+    kpiCost: "LP Weekly Cost",
+    kpiSave: "LP Weekly Savings",
+    kpiShare: "Regional Diversion",
+    kpiKm: "Avg Regional Haul",
+    kpiBest: "Best ML Test MAE"
   },
   fr: {
-    badge: "DONNÉES SYNTHÉTIQUES · SEMAINE 105",
-    title: "Où orienter les rebuts régionaux de cartes électroniques ?",
-    subtitle: "Prévoir les rebuts hebdomadaires de six usines électroniques et optimiser leur répartition entre trois centres régionaux de valorisation et un prestataire externe.",
-    lblRadius: "Distance max.",
-    lblScale: "Capacité centres",
-    save: "Télécharger le plan (CSV) ↓",
-    presetLabel: "Scénarios clés :",
-    presets: [
-      { r: 20, s: 100, label: "20 km · 100 % (Strict)" },
-      { r: 40, s: 100, label: "40 km · 100 % (Référence)" },
-      { r: 60, s: 100, label: "60 km · 100 % (Portée élargie)" },
-      { r: 40, s: 125, label: "40 km · 125 % (+25 % capacité)" }
-    ],
-    cards: ["Rebuts prévus", "Apport régional", "Traitement externe", "Économies estimées"],
-    netTitle: "Réseau spatial d'affectation · Semaine 105",
-    netDesc: "Usines (F01–F06) et centres régionaux (A, B, C) en coordonnées synthétiques (km). Les arcs pleins indiquent les flux optimaux (kg) ; les pointillés montrent les liaisons admissibles.",
-    netLegend: ["Usine", "Centre régional", "Centre saturé (≥99 %)", "Flux PL actif"],
-    hubTitle: "Utilisation des centres",
-    hubDesc: "Masse affectée / limite hebdomadaire",
-    saturated: "Saturé",
-    chartTitle: "Prévision régionale des rebuts · kg / semaine (Sem. 85–104)",
-    chartLegend: ["Observé (synthétique)", "Forêt aléatoire", "Moyenne historique"],
-    matTitle: "Matrice de sensibilité · Économies hebdo. (CAD)",
-    matDesc: "Cliquez sur une cellule pour explorer la solution optimale correspondante.",
-    tblTitle: "Plan de transfert par usine · kg (Semaine 105)",
-    tblDesc: "Répartition optimale continue résolue par programmation linéaire (SciPy HiGHS).",
-    tblHead: ["Usine", "Prévu", "Centre A", "Centre B", "Centre C", "Externe", "Part rég. %"],
-    note: (pct, local, total) => pct + " % des rebuts prévus (" + fmt(local) + " / " + fmt(total) + " kg) restent dans le réseau circulaire régional.",
-    scores: m => "Test hors échantillon (120 usines-semaines) : Forêt aléatoire EAM " + m.random_forest.mae.toFixed(2) + " kg (R² " + m.random_forest.r2.toFixed(3) + ") · Ridge EAM " + m.ridge.mae.toFixed(2) + " kg · Moyenne hist. EAM " + m.historical_mean.mae.toFixed(2) + " kg.",
-    footer: "Avertissement méthodologique : Toutes les coordonnées, capacités, tarifs et séries hebdomadaires sont synthétiques. Les économies comparent les frais régionaux et de transport à un traitement externe à 2,40 CAD/kg. L'apport régional mesure la masse orientée vers les centres ; les taux réels de récupération et les émissions de transport ne sont pas mesurés."
+    title: "CircuitLoop : Prévision des rebuts de cartes électroniques et optimisation circulaire",
+    subtitle: "Apprentissage automatique, optimisation MILP, analyse géospatiale SIG et évaluation environnementale — Est du Québec (données réelles) et Nord de l’Iran (étude comparative proposée).",
+    disclosure: "<strong>Transparence des données :</strong> Les séries hebdomadaires d’usines (630 lignes) et le réseau de pôles sont <strong>synthétiques</strong>. Les tonnages 2023 des 8 MRC du Bas-Saint-Laurent sont des <strong>données gouvernementales réelles</strong>. Le Nord de l’Iran (Gilan) est une <strong>étude de cas proposée</strong> basée uniquement sur la littérature vérifiée. Les émissions sont des <strong>estimations de scénario</strong>.",
+    tOpt: "1. Optimisation LP & MILP",
+    tMl: "2. Modèles ML & SHAP",
+    tQc: "3. Québec (BSL) & Carte SIG",
+    tIr: "4. Iran (Gilan) Étude proposée",
+    tEnv: "5. Impact environnemental & ACV",
+    lblRadius: "Rayon maximal (km)",
+    lblScale: "Capacité des pôles (%)",
+    dlCsv: "Télécharger CSV (scénario)",
+    dlQcCsv: "Télécharger CSV Québec",
+    kpiCost: "Coût hebdo LP",
+    kpiSave: "Économie hebdo LP",
+    kpiShare: "Détournement régional",
+    kpiKm: "Distance moyenne",
+    kpiBest: "Meilleur MAE ML (test)"
   }
 };
 
-let lang = "en";
-let csv = "";
-
-const radius = el("radius");
-const scale = el("scale");
-radius.innerHTML = data.radii.map(r => '<option value="' + r + '">' + r + " km</option>").join("");
-scale.innerHTML = data.scales.map(s => '<option value="' + s + '">' + s + "%</option>").join("");
-radius.value = 40;
-scale.value = 100;
-
-function drawForecastChart() {
-  const x = i => 44 + i * 26.2;
-  const topKg = Math.ceil(Math.max(...data.series.flat()) / 40) * 40;
-  const y = v => 180 - (v * 156) / topKg;
-  let svg = "";
-  for (let j = 0; j <= 4; j++) {
-    const v = (j * topKg) / 4;
-    svg += '<path stroke="#e2eae4" d="M44 ' + y(v) + 'H546"/><text x="6" y="' + (y(v) + 4) + '">' + v + "</text>";
-  }
-  for (const i of [0, 4, 8, 12, 16, 19]) {
-    svg += '<text text-anchor="middle" x="' + x(i) + '" y="202">W' + (85 + i) + "</text>";
-  }
-  const colors = ["#0f3a33", "#e66c3c", "#8fa3ad"];
-  data.series.forEach((arr, j) => {
-    svg += '<polyline fill="none" stroke-width="' + (j === 2 ? 2.2 : 2.8) + '" stroke="' + colors[j] + '" stroke-dasharray="' + (j === 2 ? "5 5" : "none") + '" points="' + arr.map((v, i) => x(i) + "," + y(v)).join(" ") + '"/>';
-  });
-  el("chart").innerHTML = '<g font-size="12" fill="#4f665f">' + svg + "</g>";
+function populateSelects() {
+  const rSel = document.getElementById("radius");
+  const sSel = document.getElementById("scale");
+  rSel.innerHTML = data.radii.map(r => '<option value="' + r + '">' + r + ' km</option>').join("");
+  sSel.innerHTML = data.scales.map(s => '<option value="' + s + '">' + s + '%</option>').join("");
+  rSel.value = "40";
+  sSel.value = "100";
 }
 
-function drawNetwork(flow, rVal, sVal) {
-  const sx = x => 52 + (x / 130) * 496;
-  const sy = y => 205 - (y / 38) * 165;
-  let svg = '<rect x="0" y="0" width="600" height="250" rx="10" fill="#f8faf7"/>';
-  // Feasible links
-  data.sites.forEach((pt, i) => {
-    data.hubs.forEach((hb, j) => {
-      if (data.km[i][j] <= rVal) {
-        svg += '<line x1="' + sx(pt[0]) + '" y1="' + sy(pt[1]) + '" x2="' + sx(hb[0]) + '" y2="' + sy(hb[1]) + '" stroke="#cfdcd4" stroke-width="1.2" stroke-dasharray="4 4"/>';
-      }
-    });
-  });
-  // Active flows
-  data.sites.forEach((pt, i) => {
-    data.hubs.forEach((hb, j) => {
-      const kg = flow[i][j];
-      if (kg > 0.01) {
-        const w = Math.max(2, Math.min(8, 1.5 + kg / 6));
-        const x1 = sx(pt[0]), y1 = sy(pt[1]), x2 = sx(hb[0]), y2 = sy(hb[1]);
-        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 5;
-        svg += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#117a6b" stroke-opacity="0.85" stroke-width="' + w.toFixed(1) + '" stroke-linecap="round"/>';
-        svg += '<rect x="' + (mx - 20) + '" y="' + (my - 10) + '" width="40" height="14" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#dbe3dc" stroke-width="0.7"/>';
-        svg += '<text x="' + mx + '" y="' + (my + 1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3a33">' + kg.toFixed(1) + "</text>";
-      }
-    });
-  });
-  // Hubs
-  data.hubs.forEach((hb, j) => {
-    const used = sum(flow.map(a => a[j]));
-    const max = (data.caps[j] * sVal) / 100;
-    const isFull = max > 0 && used / max >= 0.99;
-    const cx = sx(hb[0]), cy = sy(hb[1]);
-    if (isFull) {
-      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="3 2"/>';
+function planSummary(plan) {
+  let totalSup = 0, localKg = 0, kmMass = 0;
+  for (let i = 0; i < data.supply.length; i++) {
+    totalSup += data.supply[i];
+    for (let j = 0; j < data.hubs.length; j++) {
+      const f = plan.flow[i][j];
+      localKg += f;
+      kmMass += f * data.km[i][j];
     }
-    svg += '<rect x="' + (cx - 12) + '" y="' + (cy - 12) + '" width="24" height="24" rx="6" fill="' + (isFull ? "#d97706" : "#0f3a33") + '"/>';
-    svg += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#d4f58c">' + "ABC"[j] + "</text>";
-  });
-  // Factories
-  data.sites.forEach((pt, i) => {
-    const cx = sx(pt[0]), cy = sy(pt[1]);
-    const ext = Math.max(0, data.supply[i] - sum(flow[i]));
-    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="12" fill="#ffffff" stroke="' + (ext > 0.05 ? "#e66c3c" : "#117a6b") + '" stroke-width="2.5"/>';
-    svg += '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f3a33">F' + (i + 1) + "</text>";
-  });
-  // Scale bar
-  svg += '<line x1="20" y1="234" x2="115" y2="234" stroke="#4f665f" stroke-width="2"/><text x="67" y="229" text-anchor="middle" font-size="10" fill="#4f665f">25 km (Euclidean)</text>';
-  el("network").innerHTML = svg;
-}
-
-function drawMatrix(rVal, sVal) {
-  const maxSav = Math.max(...Object.values(data.plans).map(p => p.savings), 1);
-  let html = "<thead><tr><th>R \ Cap</th>" + data.scales.map(s => "<th>" + s + "%</th>").join("") + "</tr></thead><tbody>";
-  for (const r of data.radii) {
-    html += "<tr><th>" + r + " km</th>";
-    for (const s of data.scales) {
-      const sav = data.plans[r + "-" + s].savings;
-      const ratio = sav / maxSav;
-      const bg = "rgba(17,122,107," + (0.08 + ratio * 0.42).toFixed(2) + ")";
-      const color = ratio > 0.65 ? "#0b2e28" : "#123b34";
-      const sel = (r === Number(rVal) && s === Number(sVal)) ? ' class="selected"' : "";
-      html += '<td data-r="' + r + '" data-s="' + s + '"' + sel + ' style="background:' + bg + ";color:" + color + '">' + sav.toFixed(1) + "</td>";
-    }
-    html += "</tr>";
   }
-  html += "</tbody>";
-  const mat = el("matrix");
-  mat.innerHTML = html;
-  mat.onclick = ev => {
-    const td = ev.target && ev.target.closest ? ev.target.closest("td[data-r]") : null;
-    if (!td) return;
-    radius.value = td.getAttribute("data-r");
-    scale.value = td.getAttribute("data-s");
-    render();
-  };
+  const cost = totalSup * data.external - plan.savings;
+  const share = totalSup > 0 ? localKg / totalSup : 0;
+  const km = localKg > 1e-9 ? kmMass / localKg : 0;
+  return { cost, save: plan.savings, local: localKg, share, km };
 }
 
-function renderStaticText() {
+function renderOptimization() {
+  const r = Number(document.getElementById("radius").value || 40);
+  const s = Number(document.getElementById("scale").value || 100);
+  const key = r + "-" + s;
+  const plan = data.plans[key];
+  const st = planSummary(plan);
   const t = I18N[lang];
-  if (document.documentElement) document.documentElement.lang = lang;
-  el("hdr-badge").textContent = t.badge;
-  el("title").textContent = t.title;
-  el("subtitle").textContent = t.subtitle;
-  el("lbl-radius").textContent = t.lblRadius;
-  el("lbl-scale").textContent = t.lblScale;
-  el("save").textContent = t.save;
-  el("net-title").textContent = t.netTitle;
-  el("net-desc").textContent = t.netDesc;
-  el("net-legend").innerHTML = [
-    ["#117a6b", t.netLegend[0]],
-    ["#0f3a33", t.netLegend[1]],
-    ["#d97706", t.netLegend[2]],
-    ["#117a6b", t.netLegend[3]]
-  ].map(([c, lbl]) => '<span><span class="dot" style="background:' + c + '"></span>' + lbl + "</span>").join("");
-  el("hub-title").textContent = t.hubTitle;
-  el("hub-desc").textContent = t.hubDesc;
-  el("chart-title").textContent = t.chartTitle;
-  el("chart-legend").innerHTML = [
-    ["#0f3a33", t.chartLegend[0]],
-    ["#e66c3c", t.chartLegend[1]],
-    ["#8fa3ad", t.chartLegend[2]]
-  ].map(([c, lbl]) => '<span><span class="dot" style="background:' + c + '"></span>' + lbl + "</span>").join("");
-  el("mat-title").textContent = t.matTitle;
-  el("mat-desc").textContent = t.matDesc;
-  el("tbl-title").textContent = t.tblTitle;
-  el("tbl-desc").textContent = t.tblDesc;
-  el("tbl-head").innerHTML = t.tblHead.map(h => "<th>" + h + "</th>").join("");
-  el("scores").textContent = t.scores(data.metrics);
-  el("footer").textContent = t.footer;
-  el("btn-en").className = lang === "en" ? "active" : "";
-  el("btn-fr").className = lang === "fr" ? "active" : "";
-}
+  const bestMl = data.forecasting ? data.forecasting.models[data.forecasting.best_model].test_metrics.mae_kg : data.scores[0];
 
-function renderPresets(rVal, sVal) {
-  const t = I18N[lang];
-  el("presets").innerHTML = "<span>" + t.presetLabel + "</span>" + t.presets.map(p => {
-    const active = (p.r === Number(rVal) && p.s === Number(sVal)) ? " active" : "";
-    return '<button type="button" class="preset' + active + '" data-r="' + p.r + '" data-s="' + p.s + '">' + p.label + "</button>";
-  }).join("");
-  el("presets").onclick = ev => {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("button[data-r]") : null;
-    if (!btn) return;
-    radius.value = btn.getAttribute("data-r");
-    scale.value = btn.getAttribute("data-s");
-    render();
-  };
-}
+  document.getElementById("kpis").innerHTML =
+    '<div class="kpi"><small>' + t.kpiCost + '</small><strong>' + st.cost.toFixed(2) + ' CAD</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiSave + '</small><strong>' + st.save.toFixed(2) + ' CAD</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiShare + '</small><strong>' + (st.share * 100).toFixed(1) + '%</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiKm + '</small><strong>' + st.km.toFixed(1) + ' km</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiBest + '</small><strong>' + bestMl.toFixed(2) + ' kg</strong></div>';
 
-function render() {
-  const t = I18N[lang];
-  const rVal = Number(radius.value);
-  const sVal = Number(scale.value);
-  const { flow, savings } = data.plans[rVal + "-" + sVal];
-  const total = sum(data.supply);
-  const local = sum(flow.flat());
-  const pct = total > 0 ? ((100 * local) / total).toFixed(1) : "0.0";
+  // CSV with strict mass conservation
+  const csvLines = ["site,supply_kg,hub_a_kg,hub_b_kg,hub_c_kg,external_kg,radius_km,scale_pct"];
+  const flowRows = [];
+  for (let i = 0; i < data.supply.length; i++) {
+    const fl = plan.flow[i];
+    const sup = data.supply[i];
+    const ext = Math.max(0, Number((sup - fl[0] - fl[1] - fl[2]).toFixed(4)));
+    csvLines.push([i + 1, sup, fl[0], fl[1], fl[2], ext, r, s].join(","));
+    flowRows.push(
+      '<tr><td>F0' + (i + 1) + '</td><td>' + sup.toFixed(2) + '</td><td>' + fl[0].toFixed(2) +
+      '</td><td>' + fl[1].toFixed(2) + '</td><td>' + fl[2].toFixed(2) + '</td><td>' + ext.toFixed(2) + '</td></tr>'
+    );
+  }
+  csv = csvLines.join("\n");
+  document.getElementById("flows-table").innerHTML =
+    '<table><thead><tr><th>Factory</th><th>Forecast (kg)</th><th>Hub A (kg)</th><th>Hub B (kg)</th><th>Hub C (kg)</th><th>External (kg)</th></tr></thead><tbody>' +
+    flowRows.join("") + '</tbody></table>';
 
-  el("cards").innerHTML = [
-    [t.cards[0], fmt(total), "kg", true],
-    [t.cards[1], fmt(local), "kg (" + pct + "%)", false],
-    [t.cards[2], fmt(total - local), "kg", false],
-    [t.cards[3], fmt(savings), "CAD / wk", false]
-  ].map(([k, v, u, hi]) => '<article class="kpi' + (hi ? " highlight" : "") + '"><small>' + k + "</small><b>" + v + '</b><span class="unit">' + u + "</span></article>").join("");
-
-  el("hubs").innerHTML = data.caps.map((c, j) => {
-    const used = sum(flow.map(a => a[j]));
-    const max = (c * sVal) / 100;
-    const ratio = max > 0 ? Math.min(100, (100 * used) / max) : 0;
-    const isFull = ratio >= 99;
-    const hubName = (lang === "fr" ? "Centre " : "Hub ") + "ABC"[j];
-    const tag = isFull ? '<span class="hub-tag">' + t.saturated + "</span>" : "";
-    return '<div class="hub-item"><div class="hub-head"><span>' + hubName + tag + "</span><small>" + fmt(used) + " / " + fmt(max) + " kg (" + ratio.toFixed(0) + '%)</small></div><div class="track"><div class="fill' + (isFull ? " full" : "") + '" style="width:' + ratio.toFixed(1) + '%"></div></div></div>';
-  }).join("");
-
-  el("note").textContent = t.note(pct, local, total);
-
-  const rows = flow.map((a, i) => {
-    const pred = data.supply[i];
-    const loc = sum(a);
-    const ext = Math.max(0, pred - loc);
-    const share = pred > 0 ? ((100 * loc) / pred).toFixed(1) + "%" : "0.0%";
-    return ["F0" + (i + 1), fmt(pred), ...a.map(fmt), fmt(ext), share];
+  // SVG Network diagram
+  const sx = x => 36 + x * 3.1;
+  const sy = y => 170 - y * 3.6;
+  let edges = "";
+  for (let i = 0; i < data.sites.length; i++) {
+    for (let j = 0; j < data.hubs.length; j++) {
+      const f = plan.flow[i][j];
+      if (f > 0.01) {
+        edges += '<line x1="' + sx(data.sites[i][0]) + '" y1="' + sy(data.sites[i][1]) +
+          '" x2="' + sx(data.hubs[j][0]) + '" y2="' + sy(data.hubs[j][1]) +
+          '" stroke="#0f766e" stroke-width="' + (1.5 + f / 12).toFixed(1) + '" stroke-opacity="0.7"/>';
+      }
+    }
+  }
+  let nodes = "";
+  data.sites.forEach((pt, i) => {
+    nodes += '<circle cx="' + sx(pt[0]) + '" cy="' + sy(pt[1]) + '" r="8" fill="#1e293b"/>' +
+      '<text x="' + sx(pt[0]) + '" y="' + (sy(pt[1]) - 12) + '" text-anchor="middle" font-size="11" fill="#1e293b">F0' + (i + 1) + '</text>';
   });
-  el("rows").innerHTML = rows.map(r => "<tr>" + r.map(v => "<td>" + v + "</td>").join("") + "</tr>").join("");
+  data.hubs.forEach((pt, j) => {
+    const lbl = ["Hub A", "Hub B", "Hub C"][j];
+    nodes += '<rect x="' + (sx(pt[0]) - 8) + '" y="' + (sy(pt[1]) - 8) + '" width="16" height="16" rx="3" fill="#d97706"/>' +
+      '<text x="' + sx(pt[0]) + '" y="' + (sy(pt[1]) + 22) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">' + lbl + '</text>';
+  });
+  document.getElementById("network").innerHTML =
+    '<svg viewBox="0 0 480 205" role="img" aria-label="Regional allocation network">' + edges + nodes + '</svg>';
 
-  const csvRows = flow.map((a, i) => ["F0" + (i + 1), ...[data.supply[i], ...a, Math.max(0, data.supply[i] - sum(a))].map(fmt)]);
-  csv = ["factory,predicted_kg,hub_a_kg,hub_b_kg,hub_c_kg,external_kg,radius_km,capacity_pct", ...csvRows.map(r => [...r, radius.value, scale.value].join(","))].join("\n");
+  // Forecast polyline chart
+  const obs = data.series[0];
+  const rf = data.series[1];
+  const base = data.series[2];
+  const allVals = obs.concat(rf, base);
+  const minV = Math.min.apply(null, allVals) - 8;
+  const maxV = Math.max.apply(null, allVals) + 8;
+  const px = idx => 34 + (idx / (obs.length - 1)) * 425;
+  const py = v => 175 - ((v - minV) / (maxV - minV)) * 145;
+  const pts = arr => arr.map((v, i) => px(i).toFixed(1) + "," + py(v).toFixed(1)).join(" ");
+  document.getElementById("chart").innerHTML =
+    '<svg viewBox="0 0 480 205" role="img" aria-label="Weekly forecast series">' +
+    '<polyline fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="2" points="' + pts(base) + '"/>' +
+    '<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="' + pts(rf) + '"/>' +
+    '<polyline fill="none" stroke="#0f172a" stroke-width="2" points="' + pts(obs) + '"/>' +
+    '<text x="34" y="18" font-size="11" fill="#0f172a">— Observed</text>' +
+    '<text x="120" y="18" font-size="11" fill="#0f766e">— ML Forecast</text>' +
+    '<text x="225" y="18" font-size="11" fill="#64748b">--- Historical Mean</text>' +
+    '</svg>';
 
-  drawNetwork(flow, rVal, sVal);
-  drawMatrix(rVal, sVal);
-  renderPresets(rVal, sVal);
+  // 5x5 Sensitivity matrix
+  let mHtml = '<table><thead><tr><th>km / cap</th>' + data.scales.map(sc => '<th>' + sc + '%</th>').join("") + '</tr></thead><tbody>';
+  for (const rad of data.radii) {
+    mHtml += '<tr><td><strong>' + rad + ' km</strong></td>';
+    for (const sc of data.scales) {
+      const ps = planSummary(data.plans[rad + "-" + sc]);
+      const sel = (rad === r && sc === s) ? " sel" : "";
+      const bg = ps.share >= 0.99 ? "#dcfce7" : (ps.share >= 0.8 ? "#fef9c3" : "#fee2e2");
+      mHtml += '<td class="mat-cell' + sel + '" data-r="' + rad + '" data-s="' + sc + '" style="background:' + bg + '">$' + ps.save.toFixed(0) + '</td>';
+    }
+    mHtml += '</tr>';
+  }
+  mHtml += '</tbody></table>';
+  document.getElementById("matrix").innerHTML = mHtml;
+
+  // MILP Pareto table
+  if (data.milp) {
+    const ptsP = data.milp.pareto_frontier_60km_100pct_fc20 || [];
+    const pRows = ptsP.map(p =>
+      '<tr><td>' + p.active_routes + '</td><td>' + p.total_cost_cad.toFixed(2) + '</td><td>' +
+      p.transport_co2e_kg.toFixed(4) + '</td><td>' + p.local_share_pct.toFixed(1) + '%</td><td>' +
+      p.diversion_gini.toFixed(3) + '</td></tr>'
+    ).join("");
+    const fa = data.milp.fairness_analysis;
+    document.getElementById("pareto-table").innerHTML =
+      '<table><thead><tr><th>Routes</th><th>Cost (CAD)</th><th>CO₂e (kg)</th><th>Diversion</th><th>Gini</th></tr></thead><tbody>' + pRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:10px"><strong>Fairness check (75% cap.):</strong> Enforcing ≥60% diversion per site lowers Gini from ' +
+      fa.cost_only.fairness.diversion_gini + ' to ' + fa.equity_floor_60pct.fairness.diversion_gini +
+      ' (+' + fa.equity_floor_60pct.cost_of_fairness_cad + ' CAD/wk).</p>';
+  }
 }
 
-el("btn-en").onclick = () => { lang = "en"; renderStaticText(); render(); };
-el("btn-fr").onclick = () => { lang = "fr"; renderStaticText(); render(); };
-radius.onchange = scale.onchange = render;
+function renderStaticResearchTabs() {
+  // Tab 2: ML Models & SHAP
+  if (data.forecasting) {
+    const fc = data.forecasting;
+    const rows = fc.model_ranking_by_test_mae.map(k => {
+      const m = fc.models[k];
+      return '<tr><td><strong>' + m.display_name + '</strong></td><td>' + m.cv_mae_kg.toFixed(3) + '</td><td>' +
+        m.test_metrics.mae_kg.toFixed(3) + '</td><td>' + m.test_metrics.rmse_kg.toFixed(3) + '</td><td>' +
+        m.test_metrics.r2.toFixed(4) + '</td><td>' + m.test_metrics.mape_pct.toFixed(2) + '%</td></tr>';
+    }).join("");
+    document.getElementById("ml-table").innerHTML =
+      '<table><thead><tr><th>Model</th><th>Rolling CV MAE (kg)</th><th>Test MAE (kg)</th><th>RMSE (kg)</th><th>R²</th><th>MAPE</th></tr></thead><tbody>' + rows + '</tbody></table>';
 
-drawForecastChart();
-renderStaticText();
-render();
+    const feats = Object.keys(fc.shap.mean_abs_shap_kg);
+    const maxS = Math.max.apply(null, feats.map(f => Math.max(fc.shap.mean_abs_shap_kg[f], fc.feature_importance.best_model[f].mean_mae_increase_kg)));
+    let bars = "";
+    feats.forEach((f, i) => {
+      const y = 18 + i * 42;
+      const wShap = (fc.shap.mean_abs_shap_kg[f] / maxS) * 240;
+      const wPerm = (fc.feature_importance.best_model[f].mean_mae_increase_kg / maxS) * 240;
+      bars += '<text x="4" y="' + (y + 12) + '" font-size="11.5" fill="#132a24">' + f + '</text>' +
+        '<rect x="145" y="' + y + '" width="' + wShap.toFixed(1) + '" height="12" rx="2" fill="#0f766e"/>' +
+        '<text x="' + (150 + wShap).toFixed(1) + '" y="' + (y + 10) + '" font-size="10.5" fill="#0f766e">' + fc.shap.mean_abs_shap_kg[f].toFixed(2) + ' (SHAP)</text>' +
+        '<rect x="145" y="' + (y + 15) + '" width="' + wPerm.toFixed(1) + '" height="12" rx="2" fill="#d97706"/>' +
+        '<text x="' + (150 + wPerm).toFixed(1) + '" y="' + (y + 25) + '" font-size="10.5" fill="#92400e">' + fc.feature_importance.best_model[f].mean_mae_increase_kg.toFixed(2) + ' (Perm)</text>';
+    });
+    document.getElementById("shap-chart").innerHTML = '<svg viewBox="0 0 470 195">' + bars + '</svg>';
 
-el("save").onclick = () => {
+    const u = fc.uncertainty;
+    const uRows = u.week_105_forecasts.map(w =>
+      '<tr><td>' + w.site + '</td><td>' + w.point_forecast_kg.toFixed(2) + '</td><td>[' + w.lower_90_kg.toFixed(2) + ', ' + w.upper_90_kg.toFixed(2) + ']</td></tr>'
+    ).join("");
+    document.getElementById("unc-table").innerHTML =
+      '<p style="font-size:13px;color:var(--muted);margin-top:0">Measured empirical coverage on held-out Weeks 85–104: <strong>' + u.empirical_test_coverage_pct + '%</strong> (nominal 90%, half-width ±' + u.half_width_q90_kg.toFixed(2) + ' kg).</p>' +
+      '<table><thead><tr><th>Factory</th><th>Week-105 Forecast (kg)</th><th>90% Conformal Interval (kg)</th></tr></thead><tbody>' + uRows + '</tbody></table>';
+  }
+
+  // Tab 3: Quebec BSL
+  if (data.quebec && data.geospatial) {
+    const qc = data.quebec;
+    const ineq = data.geospatial.quebec_bas_saint_laurent.spatial_inequality;
+    document.getElementById("qc-kpis").innerHTML =
+      '<div class="kpi"><small>Total ICI Disposed (2023)</small><strong>' + qc.total_ici_disposed_t.toLocaleString() + ' t</strong></div>' +
+      '<div class="kpi"><small>Exported Outside MRC</small><strong>' + qc.outside_mrc_t.toLocaleString() + ' t (' + qc.outside_share_pct + '%)</strong></div>' +
+      '<div class="kpi"><small>Disposal Gini (8 MRCs)</small><strong>' + ineq.total_disposal_gini + '</strong></div>' +
+      '<div class="kpi"><small>Avg Dist to Hyp. Hub</small><strong>' + ineq.mean_nearest_hub_km_all + ' km</strong></div>';
+
+    const qRows = qc.mrcs.map(m =>
+      '<tr><td>' + m.mrc + '</td><td>' + m.population.toLocaleString() + '</td><td>' + m.inside_t.toLocaleString() +
+      '</td><td>' + m.outside_t.toLocaleString() + '</td><td>' + m.total_t.toLocaleString() + '</td><td>' + m.per_capita_kg.toFixed(1) + '</td></tr>'
+    ).join("");
+    document.getElementById("qc-table").innerHTML =
+      '<table><thead><tr><th>MRC</th><th>Pop.</th><th>Inside (t)</th><th>Outside (t)</th><th>Total (t)</th><th>kg/cap</th></tr></thead><tbody>' + qRows + '</tbody></table>';
+
+    const qcLines = ["mrc,population,inside_t,outside_t,total_t,per_capita_kg"];
+    qc.mrcs.forEach(m => qcLines.push([m.mrc, m.population, m.inside_t, m.outside_t, m.total_t, m.per_capita_kg].join(",")));
+    qcCsv = qcLines.join("\n");
+
+    const comp = qc.audit_2000t_comparison;
+    const aRows = Object.keys(comp.equity_policy_t).map(m =>
+      '<tr><td>' + m + '</td><td>' + comp.volume_policy_t[m].toFixed(1) + '</td><td>' + comp.equity_policy_t[m].toFixed(1) + '</td></tr>'
+    ).join("");
+    document.getElementById("qc-audit").innerHTML =
+      '<table><thead><tr><th>Exporting MRC</th><th>Volume Policy (t)</th><th>Equity Policy (t, 21.3%)</th></tr></thead><tbody>' + aRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:10px">Spatial inequality (GeoPandas EPSG:32185): Theil T = ' + ineq.total_disposal_theil_t +
+      ', per-capita Gini = ' + ineq.per_capita_disposal_gini + ', exporting MRCs mean distance = ' + ineq.mean_nearest_hub_km_exporting_mrcs + ' km vs ' +
+      ineq.mean_nearest_hub_km_in_mrc_disposal + ' km for in-MRC disposal MRCs.</p>';
+  }
+
+  // Tab 4: Northern Iran (Gilan)
+  if (data.iran) {
+    const ir = data.iran;
+    const lRows = ir.verified_literature_context.map(item =>
+      '<tr><td>' + item.citation + '</td><td>' + item.scope + '</td></tr>'
+    ).join("");
+    document.getElementById("ir-lit").innerHTML =
+      '<table><thead><tr><th>Verified Source</th><th>Scope &amp; Context</th></tr></thead><tbody>' + lRows + '</tbody></table>';
+
+    const sRows = ir.harmonized_comparison_schema.map(s =>
+      '<tr><td><code>' + s.field + '</code></td><td>' + s.quebec_unit + '</td><td>' + s.iran_unit + '</td></tr>'
+    ).join("");
+    document.getElementById("ir-schema").innerHTML =
+      '<table><thead><tr><th>Field</th><th>Eastern Quebec</th><th>Northern Iran (Proposed)</th></tr></thead><tbody>' + sRows + '</tbody></table>';
+  }
+
+  // Tab 5: Environmental & LCA
+  if (data.environmental) {
+    const env = data.environmental;
+    const ce = env.circular_economy_indicators;
+    const baseTr = env.transport_ghg_sensitivity.uk_desnz_2025_all_hgv_avg;
+    document.getElementById("env-kpis").innerHTML =
+      '<div class="kpi"><small>Regional Diversion (60km)</small><strong>' + ce.waste_diversion_rate_pct + '%</strong></div>' +
+      '<div class="kpi"><small>Transport GHG (UK DESNZ)</small><strong>' + baseTr.optimized_one_way_kg_co2e + ' kg CO₂e</strong></div>' +
+      '<div class="kpi"><small>Parametric Copper Recovery</small><strong>' + ce.parametric_copper_recovery_kg_per_week + ' kg/wk</strong></div>' +
+      '<div class="kpi"><small>Metallic Circularity Proxy</small><strong>' + ce.parametric_metallic_circularity_index + '</strong></div>';
+
+    const tRows = Object.values(env.transport_ghg_sensitivity).map(v =>
+      '<tr><td>' + v.source + '</td><td>' + v.ef_kg_co2e_per_tkm + '</td><td>' + v.optimized_one_way_kg_co2e + '</td><td>' + v.external_only_one_way_kg_co2e + '</td><td>-' + v.one_way_reduction_pct + '%</td></tr>'
+    ).join("");
+    document.getElementById("env-transport").innerHTML =
+      '<table><thead><tr><th>Verified Factor Source</th><th>kg CO₂e/t-km</th><th>MILP (kg)</th><th>External (kg)</th><th>Delta</th></tr></thead><tbody>' + tRows + '</tbody></table>';
+
+    const eRows = Object.entries(env.energy_consumption_scenarios_parametric).map(([k, v]) =>
+      '<tr><td>' + k.replace(/_/g, " ") + '</td><td>' + v.assumption_kwh_per_kg + '</td><td>' + v.weekly_electricity_kwh + ' kWh</td><td>' + v.est_electricity_co2e_low_carbon_grid_kg + '</td><td>' + v.est_electricity_co2e_fossil_grid_kg + '</td></tr>'
+    ).join("");
+    document.getElementById("env-energy").innerHTML =
+      '<table><thead><tr><th>Scenario (Assumption)</th><th>kWh/kg</th><th>Weekly kWh</th><th>Low-C Grid (kg)</th><th>Fossil Grid (kg)</th></tr></thead><tbody>' + eRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:10px"><strong>LCA Boundary:</strong> ' + env.lca_framework.system_boundary + ' ' + env.integrity_notice + '</p>';
+  }
+}
+
+function applyLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  const t = I18N[l];
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("disclosure").innerHTML = t.disclosure;
+  document.getElementById("t-opt").textContent = t.tOpt;
+  document.getElementById("t-ml").textContent = t.tMl;
+  document.getElementById("t-qc").textContent = t.tQc;
+  document.getElementById("t-ir").textContent = t.tIr;
+  document.getElementById("t-env").textContent = t.tEnv;
+  document.getElementById("lbl-radius").textContent = t.lblRadius;
+  document.getElementById("lbl-scale").textContent = t.lblScale;
+  document.getElementById("download-csv").textContent = t.dlCsv;
+  document.getElementById("download-qc-csv").textContent = t.dlQcCsv;
+  document.getElementById("btn-en").className = l === "en" ? "active" : "";
+  document.getElementById("btn-fr").className = l === "fr" ? "active" : "";
+  renderOptimization();
+}
+
+function downloadText(filename, content) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  a.download = "circuitloop-plan-" + radius.value + "km-" + scale.value + "pct.csv";
+  a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(content);
+  a.download = filename;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-};
+}
+
+populateSelects();
+renderStaticResearchTabs();
+renderOptimization();
+
+document.getElementById("radius").onchange = renderOptimization;
+document.getElementById("scale").onchange = renderOptimization;
+document.getElementById("btn-en").onclick = () => applyLang("en");
+document.getElementById("btn-fr").onclick = () => applyLang("fr");
+document.getElementById("download-csv").onclick = () => downloadText("circuitloop_scenario.csv", csv);
+document.getElementById("download-qc-csv").onclick = () => downloadText("quebec_bsl_2023.csv", qcCsv);
+
+if (typeof document.querySelectorAll === "function") {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = document.getElementById("panel-" + btn.dataset.tab);
+      if (panel) panel.classList.add("active");
+    };
+  });
+  document.getElementById("matrix").onclick = e => {
+    const td = e.target && e.target.closest ? e.target.closest(".mat-cell") : null;
+    if (td && td.dataset) {
+      document.getElementById("radius").value = td.dataset.r;
+      document.getElementById("scale").value = td.dataset.s;
+      renderOptimization();
+    }
+  };
+}
 </script>
 </body>
 </html>
