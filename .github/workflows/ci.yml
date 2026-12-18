@@ -24,11 +24,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest ruff
       - name: Lint with Ruff
-        run: ruff check circuitloop.py scripts/ tests/test_circuitloop.py tests/test_browser.py
-      - name: Run unit and integration tests
-        run: python -m pytest -v tests/test_circuitloop.py
-      - name: Reproduce pipeline outputs
-        run: python circuitloop.py
+        run: ruff check circuitloop.py region.py src/ scripts/ tests/
+      - name: Run full pytest suite
+        run: python -m pytest -v tests/test_circuitloop.py tests/test_region.py tests/test_forecasting.py tests/test_optimization.py tests/test_geospatial_env.py
+      - name: Reproduce end-to-end research pipeline
+        run: python scripts/run_all.py
       - name: Smoke-test interactive dashboard (Node)
         run: node tests/test_dashboard.cjs
 
@@ -44,5 +44,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install playwright
           playwright install --with-deps chromium
-      - name: Verify live dashboard in headless Chromium
+      - name: Verify live dashboard and maps in headless Chromium
         run: python tests/test_browser.py
