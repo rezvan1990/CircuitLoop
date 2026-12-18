@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest ruff
+      - name: Lint with Ruff
+        run: ruff check circuitloop.py scripts/ tests/test_circuitloop.py tests/test_browser.py
+      - name: Run unit and integration tests
+        run: pytest -v
+      - name: Reproduce pipeline outputs
+        run: python circuitloop.py
+      - name: Smoke-test interactive dashboard (Node)
+        run: node tests/test_dashboard.cjs
+
+  browser-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Verify live dashboard in headless Chromium
+        run: python tests/test_browser.py
