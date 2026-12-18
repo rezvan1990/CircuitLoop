@@ -1,465 +1,569 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CircuitLoop · Regional Circular-Economy Scrap Planner</title>
-<style>
-:root{
-  --bg:#f4f6f2;
-  --surface:#ffffff;
-  --ink:#0f3a33;
-  --muted:#4f665f;
-  --border:#dbe3dc;
-  --accent:#117a6b;
-  --lime:#d4f58c;
-  --coral:#e66c3c;
-  --amber:#d97706;
-  --slate:#8fa3ad;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-header{background:var(--ink);color:#fff;padding:18px max(24px,calc(50% - 576px));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--lime)}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-0.6px}
-.brand span{color:var(--lime)}
-.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.badge{background:rgba(212,245,140,.14);color:var(--lime);border:1px solid rgba(212,245,140,.35);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-.lang-toggle{display:inline-flex;background:rgba(255,255,255,.1);border-radius:8px;padding:2px;border:1px solid rgba(255,255,255,.18)}
-.lang-toggle button{background:transparent;color:#d6e4df;border:0;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin:0}
-.lang-toggle button.active{background:var(--lime);color:var(--ink)}
-main{max-width:1152px;margin:0 auto;padding:24px}
-.hero{margin-bottom:18px}
-h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-1.2px;margin:0 0 6px;line-height:1.15}
-.subtitle{color:var(--muted);margin:0;max-width:820px}
-nav.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:18px 0 14px}
-.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-label{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px}
-select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid #c5d4c9;background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
-.btn{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;cursor:pointer;transition:opacity .15s}
-.btn:hover{opacity:.9}
-.presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.presets span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.preset{font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
-.preset.active{background:var(--ink);color:var(--lime);border-color:var(--ink)}
-#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-article.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;min-width:0}
-article.kpi.highlight{background:var(--lime);border-color:#b8de6f}
-article.kpi small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
-article.kpi.highlight small{color:#1b4b3d}
-article.kpi b{display:block;font-size:30px;letter-spacing:-1px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
-article.kpi .unit{font-size:13px;color:var(--muted);font-weight:600}
-.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
-.grid-equal{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
-section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0;overflow:hidden}
-section.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.3px}
-section.card .desc{font-size:13px;color:var(--muted);margin:0 0 14px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
-svg{width:100%;display:block;height:auto}
-.metrics-bar{margin-top:10px;padding-top:10px;border-top:1px solid #edf1ec;font-size:12.5px;color:var(--muted)}
-.hub-item{margin-bottom:16px}
-.hub-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
-.hub-head small{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
-.hub-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;margin-left:6px;background:#fef3c7;color:#92400e;text-transform:uppercase}
-.track{height:11px;background:#e6ede8;border-radius:999px;overflow:hidden;margin-top:6px}
-.fill{height:100%;background:var(--accent);border-radius:999px;transition:width .2s}
-.fill.full{background:var(--amber)}
-.insight{background:#f0f6f3;border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:13px;color:var(--ink);margin-top:10px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
-th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #edf1ec;white-space:nowrap}
-th{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-td:first-child,th:first-child{text-align:left;font-weight:700}
-tbody tr:last-child td{border-bottom:0}
-.matrix-table{width:100%;border-collapse:separate;border-spacing:4px;font-size:12px;font-variant-numeric:tabular-nums}
-.matrix-table th{text-align:center;padding:4px 6px;border:0;font-size:11px}
-.matrix-table td{text-align:center;padding:8px 6px;border-radius:7px;border:1px solid transparent;cursor:pointer;font-weight:700;transition:transform .1s}
-.matrix-table td:hover{transform:scale(1.03);border-color:var(--ink)}
-.matrix-table td.selected{outline:2px solid var(--ink);outline-offset:1px}
-footer{font-size:12.5px;color:var(--muted);padding:14px 4px 28px;line-height:1.55}
-footer a{color:var(--ink);font-weight:600}
-@media(max-width:860px){
-  #cards{grid-template-columns:1fr 1fr}
-  .grid,.grid-equal{grid-template-columns:1fr}
-  main{padding:14px}
-  section.card,article.kpi{padding:15px}
-  article.kpi b{font-size:24px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CircuitLoop · Sustainable Manufacturing &amp; Regional Waste Research</title>
+  <style>
+    :root{--bg:#f4f6f4;--card:#fff;--ink:#132a24;--muted:#4d645d;--accent:#0f766e;--accent2:#d97706;--border:#dbe4e0;--soft:#eef5f2}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:linear-gradient(120deg,#0f3d36,#0f766e);color:#fff;padding:18px 20px}
+    .hdr{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+    h1{margin:4px 0 6px;font-size:clamp(20px,2.8vw,30px);line-height:1.2}
+    .sub{margin:0;font-size:13.5px;opacity:.92;max-width:820px}
+    .lang{display:flex;gap:8px;align-items:center}
+    .lang button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .lang button.active{background:#fff;color:#0f3d36}
+    .banner{background:#fffbeb;border-bottom:1px solid #fde68a;color:#78350f;font-size:13px;padding:9px 20px}
+    .banner-in{max-width:1180px;margin:0 auto}
+    nav.tabs{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+    .tabs-in{max-width:1180px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
+    .tab-btn{border:1px solid var(--border);background:#f8faf9;color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13.5px;white-space:nowrap}
+    .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+    .panel{display:none}.panel.active{display:block}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+    .kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+    .kpi strong{font-size:21px;color:var(--accent)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
+    .card h2,.card h3{margin:0 0 10px;font-size:16.5px;color:#0f3d36}
+    .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    label{font-size:13.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+    select{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:14px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;text-decoration:none;display:inline-block}
+    .btn.secondary{background:#eef5f2;color:#0f3d36;border:1px solid var(--border)}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{padding:8px 10px;border-bottom:1px solid #e6eeea;text-align:right}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#f7faf8;color:#27443d;font-weight:700}
+    .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11.5px;font-weight:700}
+    .b-real{background:#dcfce7;color:#166534}.b-syn{background:#fef3c7;color:#92400e}.b-est{background:#e0f2fe;color:#075985}.b-prop{background:#f1f5f9;color:#334155}
+    .mat-cell{cursor:pointer;border-radius:4px;font-weight:600;text-align:center}
+    .mat-cell.sel{outline:2px solid #0f3d36}
+    iframe.map-frame{width:100%;height:430px;border:1px solid var(--border);border-radius:10px;background:#eef5f2}
+    svg{max-width:100%;height:auto;display:block}
+    footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px}
+    @media(max-width:600px){.hdr{flex-direction:column}iframe.map-frame{height:340px}}
+  </style>
 </head>
 <body>
-<header>
-  <div class="brand">◈ Circuit<span>Loop</span></div>
-  <div class="header-right">
-    <span class="badge" id="hdr-badge">SYNTHETIC DATA · WEEK 105</span>
-    <div class="lang-toggle" role="group" aria-label="Language selector">
-      <button type="button" id="btn-en" class="active">EN</button>
-      <button type="button" id="btn-fr">FR</button>
+  <header>
+    <div class="hdr">
+      <div>
+        <div style="font-size:12px;letter-spacing:.7px;text-transform:uppercase;opacity:.85">CircuitLoop · v2.0 Research Dashboard</div>
+        <h1 id="title">CircuitLoop: Regional PCB Scrap Forecasting &amp; Circular Economy Optimization</h1>
+        <p class="sub" id="subtitle">Machine learning, mixed-integer optimization, GIS spatial analysis, and environmental assessment — Eastern Quebec (real data) &amp; Northern Iran (proposed comparative case study).</p>
+      </div>
+      <div class="lang">
+        <button id="btn-en" class="active" type="button">EN</button>
+        <button id="btn-fr" type="button">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div class="banner-in" id="disclosure">
+      <strong>Data provenance disclosure:</strong> Factory weekly scrap data (630 rows) and hub network are <strong>synthetic</strong>. Bas-Saint-Laurent 8-MRC disposal totals (2023) are <strong>real Quebec government data</strong>. Northern Iran (Gilan) is a <strong>proposed case study</strong> using verified published context only. Emission figures are <strong>scenario estimates</strong>.
     </div>
   </div>
-</header>
 
-<main>
-  <div class="hero">
-    <h1 id="title">Where should regional PCB scrap go?</h1>
-    <p class="subtitle" id="subtitle">Forecast weekly printed circuit board scrap across six electronics factories and optimize allocation across three regional processing hubs versus external disposal.</p>
-  </div>
-
-  <nav class="controls" aria-label="Scenario controls">
-    <div class="row">
-      <label><span id="lbl-radius">Maximum trip</span> <select id="radius"></select></label>
-      <label><span id="lbl-scale">Hub capacity</span> <select id="scale"></select></label>
+  <nav class="tabs" aria-label="Research sections">
+    <div class="tabs-in">
+      <button class="tab-btn active" data-tab="opt" id="t-opt" type="button">1. LP &amp; MILP Optimization</button>
+      <button class="tab-btn" data-tab="ml" id="t-ml" type="button">2. ML Models &amp; SHAP</button>
+      <button class="tab-btn" data-tab="qc" id="t-qc" type="button">3. Quebec (BSL) &amp; GIS Map</button>
+      <button class="tab-btn" data-tab="ir" id="t-ir" type="button">4. Iran (Gilan) Proposed Study</button>
+      <button class="tab-btn" data-tab="env" id="t-env" type="button">5. Environmental &amp; LCA</button>
     </div>
-    <button type="button" class="btn" id="save">Download plan (CSV) ↓</button>
   </nav>
 
-  <div class="presets" id="presets"></div>
+  <main>
+    <!-- TAB 1: LP & MILP OPTIMIZATION -->
+    <section id="panel-opt" class="panel active">
+      <div class="controls">
+        <label><span id="lbl-radius">Max trip radius (km)</span>
+          <select id="radius"></select>
+        </label>
+        <label><span id="lbl-scale">Hub capacity (%)</span>
+          <select id="scale"></select>
+        </label>
+        <button class="btn" id="download-csv" type="button">Download Scenario CSV</button>
+      </div>
 
-  <div id="cards" aria-live="polite">
-    <p>Enable JavaScript to explore the interactive circular-economy planner.</p>
-  </div>
+      <div class="kpis" id="kpis"></div>
 
-  <div class="grid">
-    <section class="card">
-      <h2 id="net-title">Spatial allocation network · Week 105</h2>
-      <p class="desc" id="net-desc">Factories (F01–F06) and regional hubs (A, B, C) in synthetic km coordinates. Line thickness reflects allocated mass (kg); dashed lines show feasible links within the trip radius.</p>
-      <div class="legend" id="net-legend"></div>
-      <svg id="network" viewBox="0 0 600 250" role="img" aria-label="Regional factory-to-hub allocation network"></svg>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-network">Regional Allocation Network <span class="badge b-syn">Synthetic</span></h2>
+          <div id="network"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-chart">Held-Out Weekly Forecast (Weeks 85–104) <span class="badge b-syn">Synthetic</span></h2>
+          <div id="chart"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-matrix">5×5 Policy Sensitivity Matrix (LP Savings, CAD/week)</h2>
+          <div id="matrix"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-pareto">MILP Cost vs. Transport CO₂e Pareto Frontier <span class="badge b-est">F=20 CAD/route</span></h2>
+          <div id="pareto-table"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="h-flows">Factory-Level Allocation Table (Week 105)</h2>
+        <div id="flows-table"></div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2 id="hub-title">Hub utilization</h2>
-      <p class="desc" id="hub-desc">Allocated mass vs weekly processing limit</p>
-      <div id="hubs"></div>
-      <div class="insight" id="note"></div>
+    <!-- TAB 2: ML MODELS & SHAP -->
+    <section id="panel-ml" class="panel">
+      <div class="card">
+        <h2 id="h-ml-bench">5-Model Temporal Forecasting Benchmark (Weeks 85–104) <span class="badge b-syn">Synthetic</span></h2>
+        <p id="p-ml-note" style="font-size:13.5px;color:var(--muted);margin-top:0">Hyperparameters tuned via 4-fold expanding temporal CV strictly inside weeks 1–84 (zero leakage). Feature attribution uses permutation importance and SHAP rather than classification Gini impurity.</p>
+        <div id="ml-table"></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-shap">Explainability: SHAP &amp; Permutation Importance</h2>
+          <div id="shap-chart"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-unc">90% Split-Conformal Prediction Intervals (Week 105)</h2>
+          <div id="unc-table"></div>
+        </div>
+      </div>
     </section>
-  </div>
 
-  <div class="grid-equal">
-    <section class="card">
-      <h2 id="chart-title">Regional scrap forecast · kg / week (Weeks 85–104)</h2>
-      <div class="legend" id="chart-legend"></div>
-      <svg id="chart" viewBox="0 0 560 212" role="img" aria-label="Weekly regional scrap forecasts compared with simulated observations for weeks 85 to 104"></svg>
-      <div class="metrics-bar" id="scores"></div>
+    <!-- TAB 3: QUEBEC BAS-SAINT-LAURENT & GIS -->
+    <section id="panel-qc" class="panel">
+      <div class="kpis" id="qc-kpis"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 id="h-qc-map" style="margin:0">Interactive GIS Map: Bas-Saint-Laurent 8 MRCs <span class="badge b-real">Real Coords</span></h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="download-qc-csv" type="button">Download Quebec CSV</button>
+            <a class="btn secondary" href="maps/quebec_bsl_map.html" target="_blank" rel="noopener">Open Full Map ↗</a>
+            <a class="btn secondary" href="region.html">FR Regional Page →</a>
+          </div>
+        </div>
+        <iframe class="map-frame" src="maps/quebec_bsl_map.html" title="Bas-Saint-Laurent Interactive GIS Map"></iframe>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-qc-table">2023 MELCCFP ICI Disposal by MRC <span class="badge b-real">Real Gov Data</span></h2>
+          <div id="qc-table"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-qc-audit">Hypothetical 2,000 t/yr Shared Audit Policies &amp; Spatial Inequality</h2>
+          <div id="qc-audit"></div>
+        </div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2 id="mat-title">Policy sensitivity matrix · Weekly savings (CAD)</h2>
-      <p class="desc" id="mat-desc">Click any cell to inspect that (radius, capacity) linear program solution.</p>
-      <div class="table-wrap"><table class="matrix-table" id="matrix"></table></div>
+    <!-- TAB 4: NORTHERN IRAN (GILAN) PROPOSED CASE STUDY -->
+    <section id="panel-ir" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 id="h-ir-map" style="margin:0">Northern Iran (Gilan Province) — Proposed Comparative Study <span class="badge b-prop">Proposed / Zero Fabricated Data</span></h2>
+          <a class="btn secondary" href="maps/gilan_proposed_map.html" target="_blank" rel="noopener">Open Full Map ↗</a>
+        </div>
+        <p id="p-ir-note" style="font-size:13.5px;color:var(--muted);margin-top:0">No public weekly facility-level industrial waste dataset is available for Rasht, Lahijan, or Roudsar. This module presents verified published context and a harmonized empirical data-collection protocol.</p>
+        <iframe class="map-frame" src="maps/gilan_proposed_map.html" title="Gilan Province Proposed Comparative Study Map"></iframe>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-ir-lit">Verified Published Context (Gilan &amp; Northern Iran)</h2>
+          <div id="ir-lit"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-ir-schema">Harmonized Quebec–Iran Comparative Data Schema</h2>
+          <div id="ir-schema"></div>
+        </div>
+      </div>
     </section>
-  </div>
 
-  <section class="card">
-    <h2 id="tbl-title">Factory transfer plan · kg (Week 105)</h2>
-    <p class="desc" id="tbl-desc">Optimal continuous flow allocation computed via SciPy HiGHS linear programming.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr id="tbl-head">
-            <th>Factory</th><th>Predicted</th><th>Hub A</th><th>Hub B</th><th>Hub C</th><th>External</th><th>Regional %</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-  </section>
+    <!-- TAB 5: ENVIRONMENTAL IMPACT & LCA -->
+    <section id="panel-env" class="panel">
+      <div class="kpis" id="env-kpis"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2 id="h-env-tr">Transport GHG Sensitivity (Verified 2025 Factors) <span class="badge b-est">Estimated</span></h2>
+          <div id="env-transport"></div>
+        </div>
+        <div class="card">
+          <h2 id="h-env-en">Parametric Hub Energy Scenarios &amp; LCA System Boundary</h2>
+          <div id="env-energy"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <footer id="footer"></footer>
-</main>
+  <footer>
+    CircuitLoop · MIT License · <a href="https://github.com/rezvan1990/CircuitLoop" target="_blank" rel="noopener">GitHub Repository</a> · Real, synthetic, proposed, and estimated components are explicitly separated throughout.
+  </footer>
 
 <script>
-"use strict";
 const data = __DATA__;
-const el = id => document.getElementById(id);
-const sum = a => a.reduce((s, x) => s + x, 0);
-const fmt = x => Math.max(0, Math.abs(x) < 1e-9 ? 0 : x).toFixed(2);
+let lang = "en";
+let csv = "";
+let qcCsv = "";
 
 const I18N = {
   en: {
-    badge: "SYNTHETIC DATA · WEEK 105",
-    title: "Where should regional PCB scrap go?",
-    subtitle: "Forecast weekly printed circuit board scrap across six electronics factories and optimize allocation across three regional processing hubs versus external disposal.",
-    lblRadius: "Maximum trip",
-    lblScale: "Hub capacity",
-    save: "Download plan (CSV) ↓",
-    presetLabel: "Key scenarios:",
-    presets: [
-      { r: 20, s: 100, label: "20 km · 100% (Tight)" },
-      { r: 40, s: 100, label: "40 km · 100% (Baseline)" },
-      { r: 60, s: 100, label: "60 km · 100% (Extended reach)" },
-      { r: 40, s: 125, label: "40 km · 125% (+25% capacity)" }
-    ],
-    cards: ["Forecast scrap", "Regional intake", "External handling", "Estimated savings"],
-    netTitle: "Spatial allocation network · Week 105",
-    netDesc: "Factories (F01–F06) and regional hubs (A, B, C) in synthetic km coordinates. Solid arcs show optimal LP flows (kg); dashed lines show feasible links within the trip radius.",
-    netLegend: ["Factory", "Regional hub", "Saturated hub (≥99%)", "Active LP flow"],
-    hubTitle: "Hub utilization",
-    hubDesc: "Allocated mass vs weekly processing limit",
-    saturated: "Full",
-    chartTitle: "Regional scrap forecast · kg / week (Weeks 85–104)",
-    chartLegend: ["Observed (synthetic)", "Random Forest", "Historical mean"],
-    matTitle: "Policy sensitivity matrix · Weekly savings (CAD)",
-    matDesc: "Click any cell to inspect that (radius, capacity) linear program solution.",
-    tblTitle: "Factory transfer plan · kg (Week 105)",
-    tblDesc: "Optimal continuous flow allocation computed via SciPy HiGHS linear programming.",
-    tblHead: ["Factory", "Predicted", "Hub A", "Hub B", "Hub C", "External", "Regional %"],
-    note: (pct, local, total) => pct + "% of predicted scrap (" + fmt(local) + " / " + fmt(total) + " kg) stays in the regional circular network.",
-    scores: m => "Held-out test (120 factory-weeks): Random Forest MAE " + m.random_forest.mae.toFixed(2) + " kg (R² " + m.random_forest.r2.toFixed(3) + ") · Ridge MAE " + m.ridge.mae.toFixed(2) + " kg · Historical mean MAE " + m.historical_mean.mae.toFixed(2) + " kg.",
-    footer: "Methodological notice: All factory coordinates, capacities, fees, and weekly scrap records are synthetic. Savings compare regional hub + transport fees against external handling at CAD 2.40/kg. Regional intake measures mass routed to regional hubs; real-world recovery yields and transport emissions are not modeled. Controls select among 25 precomputed HiGHS LP optima."
+    title: "CircuitLoop: Regional PCB Scrap Forecasting & Circular Economy Optimization",
+    subtitle: "Machine learning, mixed-integer optimization, GIS spatial analysis, and environmental assessment — Eastern Quebec (real data) & Northern Iran (proposed comparative case study).",
+    disclosure: "<strong>Data provenance disclosure:</strong> Factory weekly scrap data (630 rows) and hub network are <strong>synthetic</strong>. Bas-Saint-Laurent 8-MRC disposal totals (2023) are <strong>real Quebec government data</strong>. Northern Iran (Gilan) is a <strong>proposed case study</strong> using verified published context only. Emission figures are <strong>scenario estimates</strong>.",
+    tOpt: "1. LP & MILP Optimization",
+    tMl: "2. ML Models & SHAP",
+    tQc: "3. Quebec (BSL) & GIS Map",
+    tIr: "4. Iran (Gilan) Proposed Study",
+    tEnv: "5. Environmental & LCA",
+    lblRadius: "Max trip radius (km)",
+    lblScale: "Hub capacity (%)",
+    dlCsv: "Download Scenario CSV",
+    dlQcCsv: "Download Quebec CSV",
+    kpiCost: "LP Weekly Cost",
+    kpiSave: "LP Weekly Savings",
+    kpiShare: "Regional Diversion",
+    kpiKm: "Avg Regional Haul",
+    kpiBest: "Best ML Test MAE"
   },
   fr: {
-    badge: "DONNÉES SYNTHÉTIQUES · SEMAINE 105",
-    title: "Où orienter les rebuts régionaux de cartes électroniques ?",
-    subtitle: "Prévoir les rebuts hebdomadaires de six usines électroniques et optimiser leur répartition entre trois centres régionaux de valorisation et un prestataire externe.",
-    lblRadius: "Distance max.",
-    lblScale: "Capacité centres",
-    save: "Télécharger le plan (CSV) ↓",
-    presetLabel: "Scénarios clés :",
-    presets: [
-      { r: 20, s: 100, label: "20 km · 100 % (Strict)" },
-      { r: 40, s: 100, label: "40 km · 100 % (Référence)" },
-      { r: 60, s: 100, label: "60 km · 100 % (Portée élargie)" },
-      { r: 40, s: 125, label: "40 km · 125 % (+25 % capacité)" }
-    ],
-    cards: ["Rebuts prévus", "Apport régional", "Traitement externe", "Économies estimées"],
-    netTitle: "Réseau spatial d'affectation · Semaine 105",
-    netDesc: "Usines (F01–F06) et centres régionaux (A, B, C) en coordonnées synthétiques (km). Les arcs pleins indiquent les flux optimaux (kg) ; les pointillés montrent les liaisons admissibles.",
-    netLegend: ["Usine", "Centre régional", "Centre saturé (≥99 %)", "Flux PL actif"],
-    hubTitle: "Utilisation des centres",
-    hubDesc: "Masse affectée / limite hebdomadaire",
-    saturated: "Saturé",
-    chartTitle: "Prévision régionale des rebuts · kg / semaine (Sem. 85–104)",
-    chartLegend: ["Observé (synthétique)", "Forêt aléatoire", "Moyenne historique"],
-    matTitle: "Matrice de sensibilité · Économies hebdo. (CAD)",
-    matDesc: "Cliquez sur une cellule pour explorer la solution optimale correspondante.",
-    tblTitle: "Plan de transfert par usine · kg (Semaine 105)",
-    tblDesc: "Répartition optimale continue résolue par programmation linéaire (SciPy HiGHS).",
-    tblHead: ["Usine", "Prévu", "Centre A", "Centre B", "Centre C", "Externe", "Part rég. %"],
-    note: (pct, local, total) => pct + " % des rebuts prévus (" + fmt(local) + " / " + fmt(total) + " kg) restent dans le réseau circulaire régional.",
-    scores: m => "Test hors échantillon (120 usines-semaines) : Forêt aléatoire EAM " + m.random_forest.mae.toFixed(2) + " kg (R² " + m.random_forest.r2.toFixed(3) + ") · Ridge EAM " + m.ridge.mae.toFixed(2) + " kg · Moyenne hist. EAM " + m.historical_mean.mae.toFixed(2) + " kg.",
-    footer: "Avertissement méthodologique : Toutes les coordonnées, capacités, tarifs et séries hebdomadaires sont synthétiques. Les économies comparent les frais régionaux et de transport à un traitement externe à 2,40 CAD/kg. L'apport régional mesure la masse orientée vers les centres ; les taux réels de récupération et les émissions de transport ne sont pas mesurés."
+    title: "CircuitLoop : Prévision des rebuts de cartes électroniques et optimisation circulaire",
+    subtitle: "Apprentissage automatique, optimisation MILP, analyse géospatiale SIG et évaluation environnementale — Est du Québec (données réelles) et Nord de l’Iran (étude comparative proposée).",
+    disclosure: "<strong>Transparence des données :</strong> Les séries hebdomadaires d’usines (630 lignes) et le réseau de pôles sont <strong>synthétiques</strong>. Les tonnages 2023 des 8 MRC du Bas-Saint-Laurent sont des <strong>données gouvernementales réelles</strong>. Le Nord de l’Iran (Gilan) est une <strong>étude de cas proposée</strong> basée uniquement sur la littérature vérifiée. Les émissions sont des <strong>estimations de scénario</strong>.",
+    tOpt: "1. Optimisation LP & MILP",
+    tMl: "2. Modèles ML & SHAP",
+    tQc: "3. Québec (BSL) & Carte SIG",
+    tIr: "4. Iran (Gilan) Étude proposée",
+    tEnv: "5. Impact environnemental & ACV",
+    lblRadius: "Rayon maximal (km)",
+    lblScale: "Capacité des pôles (%)",
+    dlCsv: "Télécharger CSV (scénario)",
+    dlQcCsv: "Télécharger CSV Québec",
+    kpiCost: "Coût hebdo LP",
+    kpiSave: "Économie hebdo LP",
+    kpiShare: "Détournement régional",
+    kpiKm: "Distance moyenne",
+    kpiBest: "Meilleur MAE ML (test)"
   }
 };
 
-let lang = "en";
-let csv = "";
-
-const radius = el("radius");
-const scale = el("scale");
-radius.innerHTML = data.radii.map(r => '<option value="' + r + '">' + r + " km</option>").join("");
-scale.innerHTML = data.scales.map(s => '<option value="' + s + '">' + s + "%</option>").join("");
-radius.value = 40;
-scale.value = 100;
-
-function drawForecastChart() {
-  const x = i => 44 + i * 26.2;
-  const topKg = Math.ceil(Math.max(...data.series.flat()) / 40) * 40;
-  const y = v => 180 - (v * 156) / topKg;
-  let svg = "";
-  for (let j = 0; j <= 4; j++) {
-    const v = (j * topKg) / 4;
-    svg += '<path stroke="#e2eae4" d="M44 ' + y(v) + 'H546"/><text x="6" y="' + (y(v) + 4) + '">' + v + "</text>";
-  }
-  for (const i of [0, 4, 8, 12, 16, 19]) {
-    svg += '<text text-anchor="middle" x="' + x(i) + '" y="202">W' + (85 + i) + "</text>";
-  }
-  const colors = ["#0f3a33", "#e66c3c", "#8fa3ad"];
-  data.series.forEach((arr, j) => {
-    svg += '<polyline fill="none" stroke-width="' + (j === 2 ? 2.2 : 2.8) + '" stroke="' + colors[j] + '" stroke-dasharray="' + (j === 2 ? "5 5" : "none") + '" points="' + arr.map((v, i) => x(i) + "," + y(v)).join(" ") + '"/>';
-  });
-  el("chart").innerHTML = '<g font-size="12" fill="#4f665f">' + svg + "</g>";
+function populateSelects() {
+  const rSel = document.getElementById("radius");
+  const sSel = document.getElementById("scale");
+  rSel.innerHTML = data.radii.map(r => '<option value="' + r + '">' + r + ' km</option>').join("");
+  sSel.innerHTML = data.scales.map(s => '<option value="' + s + '">' + s + '%</option>').join("");
+  rSel.value = "40";
+  sSel.value = "100";
 }
 
-function drawNetwork(flow, rVal, sVal) {
-  const sx = x => 52 + (x / 130) * 496;
-  const sy = y => 205 - (y / 38) * 165;
-  let svg = '<rect x="0" y="0" width="600" height="250" rx="10" fill="#f8faf7"/>';
-  // Feasible links
-  data.sites.forEach((pt, i) => {
-    data.hubs.forEach((hb, j) => {
-      if (data.km[i][j] <= rVal) {
-        svg += '<line x1="' + sx(pt[0]) + '" y1="' + sy(pt[1]) + '" x2="' + sx(hb[0]) + '" y2="' + sy(hb[1]) + '" stroke="#cfdcd4" stroke-width="1.2" stroke-dasharray="4 4"/>';
-      }
-    });
-  });
-  // Active flows
-  data.sites.forEach((pt, i) => {
-    data.hubs.forEach((hb, j) => {
-      const kg = flow[i][j];
-      if (kg > 0.01) {
-        const w = Math.max(2, Math.min(8, 1.5 + kg / 6));
-        const x1 = sx(pt[0]), y1 = sy(pt[1]), x2 = sx(hb[0]), y2 = sy(hb[1]);
-        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 5;
-        svg += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#117a6b" stroke-opacity="0.85" stroke-width="' + w.toFixed(1) + '" stroke-linecap="round"/>';
-        svg += '<rect x="' + (mx - 20) + '" y="' + (my - 10) + '" width="40" height="14" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#dbe3dc" stroke-width="0.7"/>';
-        svg += '<text x="' + mx + '" y="' + (my + 1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3a33">' + kg.toFixed(1) + "</text>";
-      }
-    });
-  });
-  // Hubs
-  data.hubs.forEach((hb, j) => {
-    const used = sum(flow.map(a => a[j]));
-    const max = (data.caps[j] * sVal) / 100;
-    const isFull = max > 0 && used / max >= 0.99;
-    const cx = sx(hb[0]), cy = sy(hb[1]);
-    if (isFull) {
-      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="3 2"/>';
+function planSummary(plan) {
+  let totalSup = 0, localKg = 0, kmMass = 0;
+  for (let i = 0; i < data.supply.length; i++) {
+    totalSup += data.supply[i];
+    for (let j = 0; j < data.hubs.length; j++) {
+      const f = plan.flow[i][j];
+      localKg += f;
+      kmMass += f * data.km[i][j];
     }
-    svg += '<rect x="' + (cx - 12) + '" y="' + (cy - 12) + '" width="24" height="24" rx="6" fill="' + (isFull ? "#d97706" : "#0f3a33") + '"/>';
-    svg += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#d4f58c">' + "ABC"[j] + "</text>";
-  });
-  // Factories
-  data.sites.forEach((pt, i) => {
-    const cx = sx(pt[0]), cy = sy(pt[1]);
-    const ext = Math.max(0, data.supply[i] - sum(flow[i]));
-    svg += '<circle cx="' + cx + '" cy="' + cy + '" r="12" fill="#ffffff" stroke="' + (ext > 0.05 ? "#e66c3c" : "#117a6b") + '" stroke-width="2.5"/>';
-    svg += '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f3a33">F' + (i + 1) + "</text>";
-  });
-  // Scale bar
-  svg += '<line x1="20" y1="234" x2="115" y2="234" stroke="#4f665f" stroke-width="2"/><text x="67" y="229" text-anchor="middle" font-size="10" fill="#4f665f">25 km (Euclidean)</text>';
-  el("network").innerHTML = svg;
-}
-
-function drawMatrix(rVal, sVal) {
-  const maxSav = Math.max(...Object.values(data.plans).map(p => p.savings), 1);
-  let html = "<thead><tr><th>R \ Cap</th>" + data.scales.map(s => "<th>" + s + "%</th>").join("") + "</tr></thead><tbody>";
-  for (const r of data.radii) {
-    html += "<tr><th>" + r + " km</th>";
-    for (const s of data.scales) {
-      const sav = data.plans[r + "-" + s].savings;
-      const ratio = sav / maxSav;
-      const bg = "rgba(17,122,107," + (0.08 + ratio * 0.42).toFixed(2) + ")";
-      const color = ratio > 0.65 ? "#0b2e28" : "#123b34";
-      const sel = (r === Number(rVal) && s === Number(sVal)) ? ' class="selected"' : "";
-      html += '<td data-r="' + r + '" data-s="' + s + '"' + sel + ' style="background:' + bg + ";color:" + color + '">' + sav.toFixed(1) + "</td>";
-    }
-    html += "</tr>";
   }
-  html += "</tbody>";
-  const mat = el("matrix");
-  mat.innerHTML = html;
-  mat.onclick = ev => {
-    const td = ev.target && ev.target.closest ? ev.target.closest("td[data-r]") : null;
-    if (!td) return;
-    radius.value = td.getAttribute("data-r");
-    scale.value = td.getAttribute("data-s");
-    render();
-  };
+  const cost = totalSup * data.external - plan.savings;
+  const share = totalSup > 0 ? localKg / totalSup : 0;
+  const km = localKg > 1e-9 ? kmMass / localKg : 0;
+  return { cost, save: plan.savings, local: localKg, share, km };
 }
 
-function renderStaticText() {
+function renderOptimization() {
+  const r = Number(document.getElementById("radius").value || 40);
+  const s = Number(document.getElementById("scale").value || 100);
+  const key = r + "-" + s;
+  const plan = data.plans[key];
+  const st = planSummary(plan);
   const t = I18N[lang];
-  if (document.documentElement) document.documentElement.lang = lang;
-  el("hdr-badge").textContent = t.badge;
-  el("title").textContent = t.title;
-  el("subtitle").textContent = t.subtitle;
-  el("lbl-radius").textContent = t.lblRadius;
-  el("lbl-scale").textContent = t.lblScale;
-  el("save").textContent = t.save;
-  el("net-title").textContent = t.netTitle;
-  el("net-desc").textContent = t.netDesc;
-  el("net-legend").innerHTML = [
-    ["#117a6b", t.netLegend[0]],
-    ["#0f3a33", t.netLegend[1]],
-    ["#d97706", t.netLegend[2]],
-    ["#117a6b", t.netLegend[3]]
-  ].map(([c, lbl]) => '<span><span class="dot" style="background:' + c + '"></span>' + lbl + "</span>").join("");
-  el("hub-title").textContent = t.hubTitle;
-  el("hub-desc").textContent = t.hubDesc;
-  el("chart-title").textContent = t.chartTitle;
-  el("chart-legend").innerHTML = [
-    ["#0f3a33", t.chartLegend[0]],
-    ["#e66c3c", t.chartLegend[1]],
-    ["#8fa3ad", t.chartLegend[2]]
-  ].map(([c, lbl]) => '<span><span class="dot" style="background:' + c + '"></span>' + lbl + "</span>").join("");
-  el("mat-title").textContent = t.matTitle;
-  el("mat-desc").textContent = t.matDesc;
-  el("tbl-title").textContent = t.tblTitle;
-  el("tbl-desc").textContent = t.tblDesc;
-  el("tbl-head").innerHTML = t.tblHead.map(h => "<th>" + h + "</th>").join("");
-  el("scores").textContent = t.scores(data.metrics);
-  el("footer").textContent = t.footer;
-  el("btn-en").className = lang === "en" ? "active" : "";
-  el("btn-fr").className = lang === "fr" ? "active" : "";
-}
+  const bestMl = data.forecasting ? data.forecasting.models[data.forecasting.best_model].test_metrics.mae_kg : data.scores[0];
 
-function renderPresets(rVal, sVal) {
-  const t = I18N[lang];
-  el("presets").innerHTML = "<span>" + t.presetLabel + "</span>" + t.presets.map(p => {
-    const active = (p.r === Number(rVal) && p.s === Number(sVal)) ? " active" : "";
-    return '<button type="button" class="preset' + active + '" data-r="' + p.r + '" data-s="' + p.s + '">' + p.label + "</button>";
-  }).join("");
-  el("presets").onclick = ev => {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("button[data-r]") : null;
-    if (!btn) return;
-    radius.value = btn.getAttribute("data-r");
-    scale.value = btn.getAttribute("data-s");
-    render();
-  };
-}
+  document.getElementById("kpis").innerHTML =
+    '<div class="kpi"><small>' + t.kpiCost + '</small><strong>' + st.cost.toFixed(2) + ' CAD</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiSave + '</small><strong>' + st.save.toFixed(2) + ' CAD</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiShare + '</small><strong>' + (st.share * 100).toFixed(1) + '%</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiKm + '</small><strong>' + st.km.toFixed(1) + ' km</strong></div>' +
+    '<div class="kpi"><small>' + t.kpiBest + '</small><strong>' + bestMl.toFixed(2) + ' kg</strong></div>';
 
-function render() {
-  const t = I18N[lang];
-  const rVal = Number(radius.value);
-  const sVal = Number(scale.value);
-  const { flow, savings } = data.plans[rVal + "-" + sVal];
-  const total = sum(data.supply);
-  const local = sum(flow.flat());
-  const pct = total > 0 ? ((100 * local) / total).toFixed(1) : "0.0";
+  // CSV with strict mass conservation
+  const csvLines = ["site,supply_kg,hub_a_kg,hub_b_kg,hub_c_kg,external_kg,radius_km,scale_pct"];
+  const flowRows = [];
+  for (let i = 0; i < data.supply.length; i++) {
+    const fl = plan.flow[i];
+    const sup = data.supply[i];
+    const ext = Math.max(0, Number((sup - fl[0] - fl[1] - fl[2]).toFixed(4)));
+    csvLines.push([i + 1, sup, fl[0], fl[1], fl[2], ext, r, s].join(","));
+    flowRows.push(
+      '<tr><td>F0' + (i + 1) + '</td><td>' + sup.toFixed(2) + '</td><td>' + fl[0].toFixed(2) +
+      '</td><td>' + fl[1].toFixed(2) + '</td><td>' + fl[2].toFixed(2) + '</td><td>' + ext.toFixed(2) + '</td></tr>'
+    );
+  }
+  csv = csvLines.join("\n");
+  document.getElementById("flows-table").innerHTML =
+    '<table><thead><tr><th>Factory</th><th>Forecast (kg)</th><th>Hub A (kg)</th><th>Hub B (kg)</th><th>Hub C (kg)</th><th>External (kg)</th></tr></thead><tbody>' +
+    flowRows.join("") + '</tbody></table>';
 
-  el("cards").innerHTML = [
-    [t.cards[0], fmt(total), "kg", true],
-    [t.cards[1], fmt(local), "kg (" + pct + "%)", false],
-    [t.cards[2], fmt(total - local), "kg", false],
-    [t.cards[3], fmt(savings), "CAD / wk", false]
-  ].map(([k, v, u, hi]) => '<article class="kpi' + (hi ? " highlight" : "") + '"><small>' + k + "</small><b>" + v + '</b><span class="unit">' + u + "</span></article>").join("");
-
-  el("hubs").innerHTML = data.caps.map((c, j) => {
-    const used = sum(flow.map(a => a[j]));
-    const max = (c * sVal) / 100;
-    const ratio = max > 0 ? Math.min(100, (100 * used) / max) : 0;
-    const isFull = ratio >= 99;
-    const hubName = (lang === "fr" ? "Centre " : "Hub ") + "ABC"[j];
-    const tag = isFull ? '<span class="hub-tag">' + t.saturated + "</span>" : "";
-    return '<div class="hub-item"><div class="hub-head"><span>' + hubName + tag + "</span><small>" + fmt(used) + " / " + fmt(max) + " kg (" + ratio.toFixed(0) + '%)</small></div><div class="track"><div class="fill' + (isFull ? " full" : "") + '" style="width:' + ratio.toFixed(1) + '%"></div></div></div>';
-  }).join("");
-
-  el("note").textContent = t.note(pct, local, total);
-
-  const rows = flow.map((a, i) => {
-    const pred = data.supply[i];
-    const loc = sum(a);
-    const ext = Math.max(0, pred - loc);
-    const share = pred > 0 ? ((100 * loc) / pred).toFixed(1) + "%" : "0.0%";
-    return ["F0" + (i + 1), fmt(pred), ...a.map(fmt), fmt(ext), share];
+  // SVG Network diagram
+  const sx = x => 36 + x * 3.1;
+  const sy = y => 170 - y * 3.6;
+  let edges = "";
+  for (let i = 0; i < data.sites.length; i++) {
+    for (let j = 0; j < data.hubs.length; j++) {
+      const f = plan.flow[i][j];
+      if (f > 0.01) {
+        edges += '<line x1="' + sx(data.sites[i][0]) + '" y1="' + sy(data.sites[i][1]) +
+          '" x2="' + sx(data.hubs[j][0]) + '" y2="' + sy(data.hubs[j][1]) +
+          '" stroke="#0f766e" stroke-width="' + (1.5 + f / 12).toFixed(1) + '" stroke-opacity="0.7"/>';
+      }
+    }
+  }
+  let nodes = "";
+  data.sites.forEach((pt, i) => {
+    nodes += '<circle cx="' + sx(pt[0]) + '" cy="' + sy(pt[1]) + '" r="8" fill="#1e293b"/>' +
+      '<text x="' + sx(pt[0]) + '" y="' + (sy(pt[1]) - 12) + '" text-anchor="middle" font-size="11" fill="#1e293b">F0' + (i + 1) + '</text>';
   });
-  el("rows").innerHTML = rows.map(r => "<tr>" + r.map(v => "<td>" + v + "</td>").join("") + "</tr>").join("");
+  data.hubs.forEach((pt, j) => {
+    const lbl = ["Hub A", "Hub B", "Hub C"][j];
+    nodes += '<rect x="' + (sx(pt[0]) - 8) + '" y="' + (sy(pt[1]) - 8) + '" width="16" height="16" rx="3" fill="#d97706"/>' +
+      '<text x="' + sx(pt[0]) + '" y="' + (sy(pt[1]) + 22) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">' + lbl + '</text>';
+  });
+  document.getElementById("network").innerHTML =
+    '<svg viewBox="0 0 480 205" role="img" aria-label="Regional allocation network">' + edges + nodes + '</svg>';
 
-  const csvRows = flow.map((a, i) => ["F0" + (i + 1), ...[data.supply[i], ...a, Math.max(0, data.supply[i] - sum(a))].map(fmt)]);
-  csv = ["factory,predicted_kg,hub_a_kg,hub_b_kg,hub_c_kg,external_kg,radius_km,capacity_pct", ...csvRows.map(r => [...r, radius.value, scale.value].join(","))].join("\n");
+  // Forecast polyline chart
+  const obs = data.series[0];
+  const rf = data.series[1];
+  const base = data.series[2];
+  const allVals = obs.concat(rf, base);
+  const minV = Math.min.apply(null, allVals) - 8;
+  const maxV = Math.max.apply(null, allVals) + 8;
+  const px = idx => 34 + (idx / (obs.length - 1)) * 425;
+  const py = v => 175 - ((v - minV) / (maxV - minV)) * 145;
+  const pts = arr => arr.map((v, i) => px(i).toFixed(1) + "," + py(v).toFixed(1)).join(" ");
+  document.getElementById("chart").innerHTML =
+    '<svg viewBox="0 0 480 205" role="img" aria-label="Weekly forecast series">' +
+    '<polyline fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="2" points="' + pts(base) + '"/>' +
+    '<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="' + pts(rf) + '"/>' +
+    '<polyline fill="none" stroke="#0f172a" stroke-width="2" points="' + pts(obs) + '"/>' +
+    '<text x="34" y="18" font-size="11" fill="#0f172a">— Observed</text>' +
+    '<text x="120" y="18" font-size="11" fill="#0f766e">— ML Forecast</text>' +
+    '<text x="225" y="18" font-size="11" fill="#64748b">--- Historical Mean</text>' +
+    '</svg>';
 
-  drawNetwork(flow, rVal, sVal);
-  drawMatrix(rVal, sVal);
-  renderPresets(rVal, sVal);
+  // 5x5 Sensitivity matrix
+  let mHtml = '<table><thead><tr><th>km / cap</th>' + data.scales.map(sc => '<th>' + sc + '%</th>').join("") + '</tr></thead><tbody>';
+  for (const rad of data.radii) {
+    mHtml += '<tr><td><strong>' + rad + ' km</strong></td>';
+    for (const sc of data.scales) {
+      const ps = planSummary(data.plans[rad + "-" + sc]);
+      const sel = (rad === r && sc === s) ? " sel" : "";
+      const bg = ps.share >= 0.99 ? "#dcfce7" : (ps.share >= 0.8 ? "#fef9c3" : "#fee2e2");
+      mHtml += '<td class="mat-cell' + sel + '" data-r="' + rad + '" data-s="' + sc + '" style="background:' + bg + '">$' + ps.save.toFixed(0) + '</td>';
+    }
+    mHtml += '</tr>';
+  }
+  mHtml += '</tbody></table>';
+  document.getElementById("matrix").innerHTML = mHtml;
+
+  // MILP Pareto table
+  if (data.milp) {
+    const ptsP = data.milp.pareto_frontier_60km_100pct_fc20 || [];
+    const pRows = ptsP.map(p =>
+      '<tr><td>' + p.active_routes + '</td><td>' + p.total_cost_cad.toFixed(2) + '</td><td>' +
+      p.transport_co2e_kg.toFixed(4) + '</td><td>' + p.local_share_pct.toFixed(1) + '%</td><td>' +
+      p.diversion_gini.toFixed(3) + '</td></tr>'
+    ).join("");
+    const fa = data.milp.fairness_analysis;
+    document.getElementById("pareto-table").innerHTML =
+      '<table><thead><tr><th>Routes</th><th>Cost (CAD)</th><th>CO₂e (kg)</th><th>Diversion</th><th>Gini</th></tr></thead><tbody>' + pRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:10px"><strong>Fairness check (75% cap.):</strong> Enforcing ≥60% diversion per site lowers Gini from ' +
+      fa.cost_only.fairness.diversion_gini + ' to ' + fa.equity_floor_60pct.fairness.diversion_gini +
+      ' (+' + fa.equity_floor_60pct.cost_of_fairness_cad + ' CAD/wk).</p>';
+  }
 }
 
-el("btn-en").onclick = () => { lang = "en"; renderStaticText(); render(); };
-el("btn-fr").onclick = () => { lang = "fr"; renderStaticText(); render(); };
-radius.onchange = scale.onchange = render;
+function renderStaticResearchTabs() {
+  // Tab 2: ML Models & SHAP
+  if (data.forecasting) {
+    const fc = data.forecasting;
+    const rows = fc.model_ranking_by_test_mae.map(k => {
+      const m = fc.models[k];
+      return '<tr><td><strong>' + m.display_name + '</strong></td><td>' + m.cv_mae_kg.toFixed(3) + '</td><td>' +
+        m.test_metrics.mae_kg.toFixed(3) + '</td><td>' + m.test_metrics.rmse_kg.toFixed(3) + '</td><td>' +
+        m.test_metrics.r2.toFixed(4) + '</td><td>' + m.test_metrics.mape_pct.toFixed(2) + '%</td></tr>';
+    }).join("");
+    document.getElementById("ml-table").innerHTML =
+      '<table><thead><tr><th>Model</th><th>Rolling CV MAE (kg)</th><th>Test MAE (kg)</th><th>RMSE (kg)</th><th>R²</th><th>MAPE</th></tr></thead><tbody>' + rows + '</tbody></table>';
 
-drawForecastChart();
-renderStaticText();
-render();
+    const feats = Object.keys(fc.shap.mean_abs_shap_kg);
+    const maxS = Math.max.apply(null, feats.map(f => Math.max(fc.shap.mean_abs_shap_kg[f], fc.feature_importance.best_model[f].mean_mae_increase_kg)));
+    let bars = "";
+    feats.forEach((f, i) => {
+      const y = 18 + i * 42;
+      const wShap = (fc.shap.mean_abs_shap_kg[f] / maxS) * 240;
+      const wPerm = (fc.feature_importance.best_model[f].mean_mae_increase_kg / maxS) * 240;
+      bars += '<text x="4" y="' + (y + 12) + '" font-size="11.5" fill="#132a24">' + f + '</text>' +
+        '<rect x="145" y="' + y + '" width="' + wShap.toFixed(1) + '" height="12" rx="2" fill="#0f766e"/>' +
+        '<text x="' + (150 + wShap).toFixed(1) + '" y="' + (y + 10) + '" font-size="10.5" fill="#0f766e">' + fc.shap.mean_abs_shap_kg[f].toFixed(2) + ' (SHAP)</text>' +
+        '<rect x="145" y="' + (y + 15) + '" width="' + wPerm.toFixed(1) + '" height="12" rx="2" fill="#d97706"/>' +
+        '<text x="' + (150 + wPerm).toFixed(1) + '" y="' + (y + 25) + '" font-size="10.5" fill="#92400e">' + fc.feature_importance.best_model[f].mean_mae_increase_kg.toFixed(2) + ' (Perm)</text>';
+    });
+    document.getElementById("shap-chart").innerHTML = '<svg viewBox="0 0 470 195">' + bars + '</svg>';
 
-el("save").onclick = () => {
+    const u = fc.uncertainty;
+    const uRows = u.week_105_forecasts.map(w =>
+      '<tr><td>' + w.site + '</td><td>' + w.point_forecast_kg.toFixed(2) + '</td><td>[' + w.lower_90_kg.toFixed(2) + ', ' + w.upper_90_kg.toFixed(2) + ']</td></tr>'
+    ).join("");
+    document.getElementById("unc-table").innerHTML =
+      '<p style="font-size:13px;color:var(--muted);margin-top:0">Measured empirical coverage on held-out Weeks 85–104: <strong>' + u.empirical_test_coverage_pct + '%</strong> (nominal 90%, half-width ±' + u.half_width_q90_kg.toFixed(2) + ' kg).</p>' +
+      '<table><thead><tr><th>Factory</th><th>Week-105 Forecast (kg)</th><th>90% Conformal Interval (kg)</th></tr></thead><tbody>' + uRows + '</tbody></table>';
+  }
+
+  // Tab 3: Quebec BSL
+  if (data.quebec && data.geospatial) {
+    const qc = data.quebec;
+    const ineq = data.geospatial.quebec_bas_saint_laurent.spatial_inequality;
+    document.getElementById("qc-kpis").innerHTML =
+      '<div class="kpi"><small>Total ICI Disposed (2023)</small><strong>' + qc.total_ici_disposed_t.toLocaleString() + ' t</strong></div>' +
+      '<div class="kpi"><small>Exported Outside MRC</small><strong>' + qc.outside_mrc_t.toLocaleString() + ' t (' + qc.outside_share_pct + '%)</strong></div>' +
+      '<div class="kpi"><small>Disposal Gini (8 MRCs)</small><strong>' + ineq.total_disposal_gini + '</strong></div>' +
+      '<div class="kpi"><small>Avg Dist to Hyp. Hub</small><strong>' + ineq.mean_nearest_hub_km_all + ' km</strong></div>';
+
+    const qRows = qc.mrcs.map(m =>
+      '<tr><td>' + m.mrc + '</td><td>' + m.population.toLocaleString() + '</td><td>' + m.inside_t.toLocaleString() +
+      '</td><td>' + m.outside_t.toLocaleString() + '</td><td>' + m.total_t.toLocaleString() + '</td><td>' + m.per_capita_kg.toFixed(1) + '</td></tr>'
+    ).join("");
+    document.getElementById("qc-table").innerHTML =
+      '<table><thead><tr><th>MRC</th><th>Pop.</th><th>Inside (t)</th><th>Outside (t)</th><th>Total (t)</th><th>kg/cap</th></tr></thead><tbody>' + qRows + '</tbody></table>';
+
+    const qcLines = ["mrc,population,inside_t,outside_t,total_t,per_capita_kg"];
+    qc.mrcs.forEach(m => qcLines.push([m.mrc, m.population, m.inside_t, m.outside_t, m.total_t, m.per_capita_kg].join(",")));
+    qcCsv = qcLines.join("\n");
+
+    const comp = qc.audit_2000t_comparison;
+    const aRows = Object.keys(comp.equity_policy_t).map(m =>
+      '<tr><td>' + m + '</td><td>' + comp.volume_policy_t[m].toFixed(1) + '</td><td>' + comp.equity_policy_t[m].toFixed(1) + '</td></tr>'
+    ).join("");
+    document.getElementById("qc-audit").innerHTML =
+      '<table><thead><tr><th>Exporting MRC</th><th>Volume Policy (t)</th><th>Equity Policy (t, 21.3%)</th></tr></thead><tbody>' + aRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:10px">Spatial inequality (GeoPandas EPSG:32185): Theil T = ' + ineq.total_disposal_theil_t +
+      ', per-capita Gini = ' + ineq.per_capita_disposal_gini + ', exporting MRCs mean distance = ' + ineq.mean_nearest_hub_km_exporting_mrcs + ' km vs ' +
+      ineq.mean_nearest_hub_km_in_mrc_disposal + ' km for in-MRC disposal MRCs.</p>';
+  }
+
+  // Tab 4: Northern Iran (Gilan)
+  if (data.iran) {
+    const ir = data.iran;
+    const lRows = ir.verified_literature_context.map(item =>
+      '<tr><td>' + item.citation + '</td><td>' + item.scope + '</td></tr>'
+    ).join("");
+    document.getElementById("ir-lit").innerHTML =
+      '<table><thead><tr><th>Verified Source</th><th>Scope &amp; Context</th></tr></thead><tbody>' + lRows + '</tbody></table>';
+
+    const sRows = ir.harmonized_comparison_schema.map(s =>
+      '<tr><td><code>' + s.field + '</code></td><td>' + s.quebec_unit + '</td><td>' + s.iran_unit + '</td></tr>'
+    ).join("");
+    document.getElementById("ir-schema").innerHTML =
+      '<table><thead><tr><th>Field</th><th>Eastern Quebec</th><th>Northern Iran (Proposed)</th></tr></thead><tbody>' + sRows + '</tbody></table>';
+  }
+
+  // Tab 5: Environmental & LCA
+  if (data.environmental) {
+    const env = data.environmental;
+    const ce = env.circular_economy_indicators;
+    const baseTr = env.transport_ghg_sensitivity.uk_desnz_2025_all_hgv_avg;
+    document.getElementById("env-kpis").innerHTML =
+      '<div class="kpi"><small>Regional Diversion (60km)</small><strong>' + ce.waste_diversion_rate_pct + '%</strong></div>' +
+      '<div class="kpi"><small>Transport GHG (UK DESNZ)</small><strong>' + baseTr.optimized_one_way_kg_co2e + ' kg CO₂e</strong></div>' +
+      '<div class="kpi"><small>Parametric Copper Recovery</small><strong>' + ce.parametric_copper_recovery_kg_per_week + ' kg/wk</strong></div>' +
+      '<div class="kpi"><small>Metallic Circularity Proxy</small><strong>' + ce.parametric_metallic_circularity_index + '</strong></div>';
+
+    const tRows = Object.values(env.transport_ghg_sensitivity).map(v =>
+      '<tr><td>' + v.source + '</td><td>' + v.ef_kg_co2e_per_tkm + '</td><td>' + v.optimized_one_way_kg_co2e + '</td><td>' + v.external_only_one_way_kg_co2e + '</td><td>-' + v.one_way_reduction_pct + '%</td></tr>'
+    ).join("");
+    document.getElementById("env-transport").innerHTML =
+      '<table><thead><tr><th>Verified Factor Source</th><th>kg CO₂e/t-km</th><th>MILP (kg)</th><th>External (kg)</th><th>Delta</th></tr></thead><tbody>' + tRows + '</tbody></table>';
+
+    const eRows = Object.entries(env.energy_consumption_scenarios_parametric).map(([k, v]) =>
+      '<tr><td>' + k.replace(/_/g, " ") + '</td><td>' + v.assumption_kwh_per_kg + '</td><td>' + v.weekly_electricity_kwh + ' kWh</td><td>' + v.est_electricity_co2e_low_carbon_grid_kg + '</td><td>' + v.est_electricity_co2e_fossil_grid_kg + '</td></tr>'
+    ).join("");
+    document.getElementById("env-energy").innerHTML =
+      '<table><thead><tr><th>Scenario (Assumption)</th><th>kWh/kg</th><th>Weekly kWh</th><th>Low-C Grid (kg)</th><th>Fossil Grid (kg)</th></tr></thead><tbody>' + eRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:10px"><strong>LCA Boundary:</strong> ' + env.lca_framework.system_boundary + ' ' + env.integrity_notice + '</p>';
+  }
+}
+
+function applyLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  const t = I18N[l];
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("disclosure").innerHTML = t.disclosure;
+  document.getElementById("t-opt").textContent = t.tOpt;
+  document.getElementById("t-ml").textContent = t.tMl;
+  document.getElementById("t-qc").textContent = t.tQc;
+  document.getElementById("t-ir").textContent = t.tIr;
+  document.getElementById("t-env").textContent = t.tEnv;
+  document.getElementById("lbl-radius").textContent = t.lblRadius;
+  document.getElementById("lbl-scale").textContent = t.lblScale;
+  document.getElementById("download-csv").textContent = t.dlCsv;
+  document.getElementById("download-qc-csv").textContent = t.dlQcCsv;
+  document.getElementById("btn-en").className = l === "en" ? "active" : "";
+  document.getElementById("btn-fr").className = l === "fr" ? "active" : "";
+  renderOptimization();
+}
+
+function downloadText(filename, content) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  a.download = "circuitloop-plan-" + radius.value + "km-" + scale.value + "pct.csv";
+  a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(content);
+  a.download = filename;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-};
+}
+
+populateSelects();
+renderStaticResearchTabs();
+renderOptimization();
+
+document.getElementById("radius").onchange = renderOptimization;
+document.getElementById("scale").onchange = renderOptimization;
+document.getElementById("btn-en").onclick = () => applyLang("en");
+document.getElementById("btn-fr").onclick = () => applyLang("fr");
+document.getElementById("download-csv").onclick = () => downloadText("circuitloop_scenario.csv", csv);
+document.getElementById("download-qc-csv").onclick = () => downloadText("quebec_bsl_2023.csv", qcCsv);
+
+if (typeof document.querySelectorAll === "function") {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = document.getElementById("panel-" + btn.dataset.tab);
+      if (panel) panel.classList.add("active");
+    };
+  });
+  document.getElementById("matrix").onclick = e => {
+    const td = e.target && e.target.closest ? e.target.closest(".mat-cell") : null;
+    if (td && td.dataset) {
+      document.getElementById("radius").value = td.dataset.r;
+      document.getElementById("scale").value = td.dataset.s;
+      renderOptimization();
+    }
+  };
+}
 </script>
 </body>
 </html>

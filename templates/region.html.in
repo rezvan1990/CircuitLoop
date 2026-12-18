@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CircuitLoop · Étude régionale Bas-Saint-Laurent (Québec)</title>
+  <style>
+    body{margin:0;background:#f4f6f3;color:#14362f;font:16px/1.6 system-ui,-apple-system,sans-serif}
+    header{background:#103b34;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    header a{color:#d6f599;text-decoration:none;font-weight:600}
+    main{max-width:960px;margin:0 auto;padding:24px}
+    h1{line-height:1.15;font-size:clamp(26px,4vw,42px);margin:8px 0 14px}
+    section{border-radius:14px;background:#fff;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow-x:auto}
+    table{width:100%;font-size:14px;border-collapse:collapse}
+    td,th{text-align:right;padding:10px;border-bottom:1px solid #e2e8e4}
+    td:first-child,th:first-child{text-align:left;white-space:nowrap}
+    .badge{background:#d6f599;color:#103b34;padding:2px 7px;border-radius:6px;font-weight:700}
+    iframe{width:100%;height:420px;border:1px solid #d7e0dc;border-radius:10px}
+    small{display:block;margin-top:10px;color:#4a635d}
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>CircuitLoop</strong> · Étude régionale Québec (Bas-Saint-Laurent)</div>
+    <div><a href="index.html">← Tableau de bord complet (EN / FR)</a></div>
+  </header>
+  <main>
+    <small>BAS-SAINT-LAURENT · QUÉBEC · DONNÉES GOUVERNEMENTALES 2023 (RÉELLES)</small>
+    <h1>Où les matières résiduelles ICI sont-elles éliminées ?</h1>
+    <p>Sur <strong>__TOTAL__ tonnes</strong> de matières industrielles, commerciales et institutionnelles (ICI) éliminées dans les 8 MRC du Bas-Saint-Laurent en 2023, <span class="badge">__OUT__ tonnes (__SHARE__)</span> ont été éliminées hors de leur MRC d’origine (elles peuvent rester dans la même région administrative).</p>
+    <section>
+      <table>
+        <thead>
+          <tr><th>MRC</th><th>Population</th><th>Dans la MRC (t)</th><th>Hors MRC (t)</th><th>Total (t)</th><th>Total (kg/hab.)</th></tr>
+        </thead>
+        <tbody>__TABLE__</tbody>
+      </table>
+      <small><a href="__URL__" target="_blank" rel="noopener">Source : Gouvernement du Québec (MELCCFP), 2023</a> · <a href="quebec.csv" download>Télécharger quebec.csv</a> · <a href="scenarios.csv" download>Télécharger les 40 scénarios d’audit (scenarios.csv)</a></small>
+    </section>
+    <section>
+      <h2>Carte géographique interactive (GeoPandas &amp; Folium)</h2>
+      <p>Coordonnées réelles des chefs-lieux des 8 MRC et emplacements <em>hypothétiques</em> de pôles régionaux à des fins d’analyse d’accessibilité.</p>
+      <iframe src="maps/quebec_bsl_map.html" title="Carte interactive Bas-Saint-Laurent"></iframe>
+    </section>
+    <section>
+      <h2>Partage d’un service commun de diagnostic (scénario hypothétique)</h2>
+      <p>Pour une capacité d’audit fictive de 2 000 tonnes/an ciblant les flux éliminés hors MRC : la politique <strong>volume</strong> dessert uniquement La Mitis (2 000 t), tandis que la politique <strong>équité</strong> couvre proportionnellement <strong>21,3 %</strong> du flux hors MRC de chacune des quatre MRC exportatrices.</p>
+      <p><small>Limites : les données officielles 2023 ne distinguent pas les cartes électroniques (PCB), et un diagnostic ne garantit ni recyclage effectif ni réduction mesurée des émissions.</small></p>
+    </section>
+  </main>
+</body>
+</html>
