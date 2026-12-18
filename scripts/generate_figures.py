@@ -1,401 +1,279 @@
-"""Generate publication-quality matplotlib figures from CircuitLoop experimental outputs."""
+"""Generate publication-quality Matplotlib figures for CircuitLoop documentation."""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-import circuitloop as c
-
-ASSETS = Path(__file__).resolve().parent.parent / "docs" / "assets"
-ASSETS.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+PROCESSED = ROOT / "data" / "processed"
+ASSETS = ROOT / "docs" / "assets"
 
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
         "font.size": 10,
-        "axes.titlesize": 11,
+        "axes.titlesize": 11.5,
         "axes.titleweight": "bold",
         "axes.labelsize": 10,
         "axes.edgecolor": "#cbd5e1",
-        "axes.linewidth": 0.9,
-        "figure.facecolor": "#ffffff",
-        "axes.facecolor": "#ffffff",
-        "grid.color": "#e2e8f0",
+        "axes.grid": True,
+        "grid.alpha": 0.25,
         "grid.linestyle": "--",
-        "grid.linewidth": 0.7,
+        "figure.dpi": 160,
+        "savefig.bbox": "tight",
     }
 )
 
-TEAL = "#0f3a33"
-EMERALD = "#117a6b"
-CORAL = "#e66c3c"
-AMBER = "#d97706"
-SLATE = "#64748b"
-BLUE = "#2563eb"
+
+def _load(name: str) -> dict:
+    return json.loads((PROCESSED / name).read_text(encoding="utf8"))
 
 
-def make_fig1(data: np.ndarray, eval_out: dict) -> None:
-    """Figure 1: Held-out forecasting time series, model comparison, and feature importances."""
-    weeks = np.arange(85, 105)
-    preds = eval_out["test_predictions"]
-    obs_wk = np.array(preds["actual"]).reshape(-1, 6).sum(axis=1)
-    rf_wk = np.array(preds["rf"]).reshape(-1, 6).sum(axis=1)
-    ridge_wk = np.array(preds["ridge"]).reshape(-1, 6).sum(axis=1)
-    base_wk = np.array(preds["baseline"]).reshape(-1, 6).sum(axis=1)
+def fig1_ml_benchmark_and_shap(fc: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
 
-    fig = plt.figure(figsize=(13.4, 4.6), dpi=300, constrained_layout=True)
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.85, 1.0, 1.05])
+    order = fc["model_ranking_by_test_mae"]
+    names = [fc["models"][k]["display_name"] for k in order]
+    maes = [fc["models"][k]["test_metrics"]["mae_kg"] for k in order]
+    r2s = [fc["models"][k]["test_metrics"]["r2"] for k in order]
+    colors = ["#0f766e", "#14b8a6", "#2563eb", "#64748b", "#94a3b8"]
 
-    # Panel A: Regional weekly time series
-    ax0 = fig.add_subplot(gs[0])
-    ax0.plot(weeks, obs_wk, color=TEAL, lw=2.3, marker="o", ms=3.8, label="Observed (synthetic)")
-    ax0.plot(weeks, rf_wk, color=CORAL, lw=2.1, marker="s", ms=3.4, label="Random Forest")
-    ax0.plot(weeks, ridge_wk, color=BLUE, lw=1.6, ls="-.", label="Ridge Regression")
-    ax0.plot(weeks, base_wk, color=SLATE, lw=1.6, ls="--", label="Site Historical Mean")
-    ax0.set_title("A. Regional Scrap (Weeks 85–104)")
-    ax0.set_xlabel("Planning Week")
-    ax0.set_ylabel("Total Regional Scrap (kg / week)")
-    ax0.set_xticks([85, 89, 93, 97, 101, 104])
-    ax0.grid(True, alpha=0.8)
-    ax0.spines[["top", "right"]].set_visible(False)
-    ax0.legend(
-        frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=8.5, loc="upper right"
-    )
-
-    # Panel B: Per-factory-week MAE & RMSE
-    ax1 = fig.add_subplot(gs[1])
-    models = ["Random\nForest", "Ridge\nReg.", "Historical\nMean"]
-    maes = [
-        eval_out["random_forest"]["mae"],
-        eval_out["ridge"]["mae"],
-        eval_out["historical_mean"]["mae"],
-    ]
-    rmses = [
-        eval_out["random_forest"]["rmse"],
-        eval_out["ridge"]["rmse"],
-        eval_out["historical_mean"]["rmse"],
-    ]
-    x = np.arange(len(models))
-    w = 0.36
-    b1 = ax1.bar(x - w / 2, maes, width=w, color=EMERALD, label="MAE (kg)")
-    b2 = ax1.bar(x + w / 2, rmses, width=w, color="#94a3b8", label="RMSE (kg)")
-    for bars in (b1, b2):
-        for bar in bars:
-            h = bar.get_height()
-            ax1.text(
-                bar.get_x() + bar.get_width() / 2,
-                h + 0.18,
-                f"{h:.2f}",
-                ha="center",
-                va="bottom",
-                fontsize=8,
-                fontweight="bold",
-                color=TEAL,
-            )
-    ax1.set_title("B. Held-Out Error (n = 120)")
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(models, fontsize=8.5)
-    ax1.set_ylabel("Error (kg / factory-week)")
-    ax1.set_ylim(0, max(rmses) * 1.2)
-    ax1.grid(True, axis="y", alpha=0.8)
-    ax1.spines[["top", "right"]].set_visible(False)
-    ax1.legend(frameon=False, fontsize=8.5, loc="upper left")
-
-    # Panel C: RF Feature Importances
-    ax2 = fig.add_subplot(gs[2])
-    fi = eval_out["feature_importances"]
-    labels_map = {
-        "boards": "Planned boards",
-        "complex_share": "Complex share",
-        "weeks_since_service": "Weeks since\nservice",
-        "site_id": "Factory ID",
-    }
-    items = sorted(fi.items(), key=lambda kv: kv[1])
-    y_pos = np.arange(len(items))
-    vals = [v * 100 for _, v in items]
-    lbls = [labels_map[k] for k, _ in items]
-    bars = ax2.barh(y_pos, vals, color=TEAL, height=0.55)
-    for bar, v in zip(bars, vals, strict=True):
-        ax2.text(
-            v + 1.2,
+    y_pos = np.arange(len(names))
+    bars = ax1.barh(y_pos, maes, color=colors, height=0.58)
+    ax1.set_yticks(y_pos)
+    ax1.set_yticklabels(names)
+    ax1.invert_yaxis()
+    ax1.set_xlabel("Held-Out Test MAE (kg / factory-week, Weeks 85–104)")
+    ax1.set_title("A. 5-Model Temporal Benchmark (Synthetic Data)")
+    ax1.set_xlim(0, max(maes) * 1.28)
+    for bar, mae, r2 in zip(bars, maes, r2s, strict=True):
+        ax1.text(
+            mae + 0.14,
             bar.get_y() + bar.get_height() / 2,
-            f"{v:.1f}%",
+            f"{mae:.2f} kg  (R²={r2:.3f})",
             va="center",
-            fontsize=8.5,
-            fontweight="bold",
-            color=TEAL,
+            fontsize=8.8,
+            color="#1e293b",
         )
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(lbls, fontsize=8.5)
-    ax2.set_xlabel("Gini Importance (%)")
-    ax2.set_title("C. RF Feature Importance")
-    ax2.set_xlim(0, max(vals) * 1.28)
-    ax2.grid(True, axis="x", alpha=0.8)
-    ax2.spines[["top", "right"]].set_visible(False)
 
-    fig.savefig(ASSETS / "fig1_forecast_benchmark.png", dpi=300, bbox_inches="tight")
-    plt.close(fig)
-
-
-def make_fig2(supply: np.ndarray) -> None:
-    """Figure 2: 25-scenario LP savings heatmap and radius-vs-capacity sensitivity curves."""
-    sav_mat = np.zeros((len(c.RADII), len(c.SCALES)))
-    pct_mat = np.zeros((len(c.RADII), len(c.SCALES)))
-    total_supply = float(np.sum(supply))
-
-    for ri, r in enumerate(c.RADII):
-        for si, s in enumerate(c.SCALES):
-            p = c.plan(supply, r, s)
-            sav_mat[ri, si] = p["savings"]
-            pct_mat[ri, si] = 100.0 * float(np.sum(p["flow"])) / total_supply
-
-    fig, (ax0, ax1) = plt.subplots(
-        1, 2, figsize=(11.8, 4.7), dpi=300, gridspec_kw={"width_ratios": [1.05, 1.15]}
-    )
-
-    im = ax0.imshow(sav_mat, cmap="YlGn", aspect="auto", vmin=30, vmax=180)
-    ax0.set_xticks(np.arange(len(c.SCALES)))
-    ax0.set_xticklabels([f"{s}%" for s in c.SCALES])
-    ax0.set_yticks(np.arange(len(c.RADII)))
-    ax0.set_yticklabels([f"{r} km" for r in c.RADII])
-    ax0.set_xlabel("Regional Hub Capacity Scale")
-    ax0.set_ylabel("Maximum Trip Radius")
-    ax0.set_title("A. Weekly Fee Savings (CAD) Across 25 LP Scenarios")
-
-    for ri in range(len(c.RADII)):
-        for si in range(len(c.SCALES)):
-            v = sav_mat[ri, si]
-            pct = pct_mat[ri, si]
-            txt_color = "#ffffff" if v > 135 else TEAL
-            ax0.text(
-                si,
-                ri,
-                f"CAD {v:.1f}\n({pct:.0f}%)",
-                ha="center",
-                va="center",
-                fontsize=7.8,
-                fontweight="bold",
-                color=txt_color,
-            )
-    cbar = fig.colorbar(im, ax=ax0, fraction=0.046, pad=0.04)
-    cbar.set_label("Weekly Savings (CAD)", fontsize=9)
-
-    style_map = {
-        75: (SLATE, "--", "o", "75% Hub Capacity"),
-        100: (TEAL, "-", "s", "100% Hub Capacity (Baseline)"),
-        125: (CORAL, "-.", "^", "125% Hub Capacity (+25% Expansion)"),
-    }
-    for s_val, (col, ls, mk, lbl) in style_map.items():
-        si = c.SCALES.index(s_val)
-        ax1.plot(c.RADII, sav_mat[:, si], color=col, ls=ls, marker=mk, lw=2.2, ms=6, label=lbl)
-
-    s_40_100 = sav_mat[c.RADII.index(40), c.SCALES.index(100)]
-    s_60_100 = sav_mat[c.RADII.index(60), c.SCALES.index(100)]
-    s_40_125 = sav_mat[c.RADII.index(40), c.SCALES.index(125)]
-    ax1.annotate(
-        f"60 km / 100%: CAD {s_60_100:.2f}\n(100% regional intake)",
-        xy=(60, s_60_100),
-        xytext=(78, s_60_100 - 24),
-        arrowprops={"arrowstyle": "->", "color": TEAL, "lw": 1.2},
-        fontsize=8.3,
-        fontweight="bold",
-        color=TEAL,
-        bbox={"boxstyle": "round,pad=0.3", "fc": "#f0fdf4", "ec": EMERALD, "lw": 0.9},
-    )
-    ax1.annotate(
-        f"40 km / 125%: CAD {s_40_125:.2f}\n(only +CAD {s_40_125 - s_60_100:.2f}/wk vs 60 km)",
-        xy=(40, s_40_125),
-        xytext=(68, s_40_125 - 52),
-        arrowprops={"arrowstyle": "->", "color": CORAL, "lw": 1.2},
-        fontsize=8.2,
-        color="#9a3412",
-        bbox={"boxstyle": "round,pad=0.3", "fc": "#fff7ed", "ec": CORAL, "lw": 0.9},
-    )
-    ax1.scatter([40], [s_40_100], color=AMBER, s=65, zorder=5)
-    ax1.set_title("B. Reach Extension vs Capacity Expansion Trade-Off")
-    ax1.set_xlabel("Maximum Trip Radius (km)")
-    ax1.set_ylabel("Weekly Fee Savings vs External Handling (CAD)")
-    ax1.set_xticks(c.RADII)
-    ax1.set_ylim(35, 185)
-    ax1.grid(True, alpha=0.8)
-    ax1.spines[["top", "right"]].set_visible(False)
-    ax1.legend(
-        frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=8.5, loc="lower right"
-    )
+    feats = list(fc["shap"]["mean_abs_shap_kg"].keys())
+    feats_sorted = sorted(feats, key=lambda f: fc["shap"]["mean_abs_shap_kg"][f], reverse=True)
+    perm_vals = [fc["feature_importance"]["best_model"][f]["mean_mae_increase_kg"] for f in feats_sorted]
+    shap_vals = [fc["shap"]["mean_abs_shap_kg"][f] for f in feats_sorted]
+    x = np.arange(len(feats_sorted))
+    w = 0.36
+    ax2.bar(x - w / 2, shap_vals, width=w, color="#0f766e", label="Mean |SHAP| (kg)")
+    ax2.bar(x + w / 2, perm_vals, width=w, color="#f59e0b", label="Permutation MAE Increase (kg)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(feats_sorted, rotation=15, ha="right")
+    ax2.set_ylabel("Attribution Magnitude (kg)")
+    ax2.set_title(f"B. Explainability ({fc['shap']['display_name']}: SHAP & Permutation)")
+    ax2.legend(frameon=True, fontsize=8.5)
 
     fig.tight_layout()
-    fig.savefig(ASSETS / "fig2_optimization_surface.png", dpi=300, bbox_inches="tight")
+    fig.savefig(ASSETS / "fig1_ml_benchmark_and_shap.png")
     plt.close(fig)
 
 
-def make_fig3(supply: np.ndarray) -> None:
-    """Figure 3: Spatial factory-to-hub flow comparison (40 km vs 60 km at 100% capacity)."""
-    fig, axes = plt.subplots(1, 2, figsize=(12.6, 4.7), dpi=300, sharex=True, sharey=True)
-    scenarios = [
-        (40, 100, "A. Baseline Reach: 40 km · 100% Capacity"),
-        (60, 100, "B. Extended Reach: 60 km · 100% Capacity"),
+def fig2_forecast_uncertainty_errors(fc: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
+
+    ws = fc["weekly_series"]
+    weeks = ws["weeks"]
+    ax1.fill_between(
+        weeks,
+        ws["regional_lower_90_kg"],
+        ws["regional_upper_90_kg"],
+        color="#99f6e4",
+        alpha=0.45,
+        label="90% Conformal Band (regional sum)",
+    )
+    ax1.plot(weeks, ws["observed_kg"], "o-", color="#0f172a", lw=2.0, ms=4, label="Observed (synthetic)")
+    ax1.plot(
+        weeks,
+        ws["best_model_kg"],
+        "s--",
+        color="#0f766e",
+        lw=1.8,
+        ms=4,
+        label=f"{fc['models'][fc['best_model']]['display_name']} (best)",
+    )
+    ax1.plot(
+        weeks,
+        ws["historical_mean_kg"],
+        ":",
+        color="#94a3b8",
+        lw=1.8,
+        label="Historical Mean Baseline",
+    )
+    ax1.set_xlabel("Planning Week (Held-Out Window)")
+    ax1.set_ylabel("Regional Weekly Scrap Total (kg)")
+    cov = fc["uncertainty"]["empirical_test_coverage_pct"]
+    ax1.set_title(f"A. Regional Forecast & 90% Intervals (Empirical Coverage: {cov:.1f}%)")
+    ax1.legend(fontsize=8, frameon=True)
+
+    per_site = fc["error_analysis"]["per_site"]
+    sites = list(per_site.keys())
+    maes = [per_site[s]["mae_kg"] for s in sites]
+    biases = [per_site[s]["bias_kg"] for s in sites]
+    x = np.arange(len(sites))
+    ax2.bar(x - 0.18, maes, width=0.35, color="#2563eb", label="Site MAE (kg)")
+    ax2.bar(x + 0.18, biases, width=0.35, color="#dc2626", alpha=0.8, label="Mean Bias (Pred − Obs, kg)")
+    ax2.axhline(0, color="#334155", lw=0.9)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(sites)
+    ax2.set_ylabel("Error (kg / week)")
+    ax2.set_title("B. Per-Factory Residual & Bias Analysis (Weeks 85–104)")
+    ax2.legend(fontsize=8.5, frameon=True)
+
+    fig.tight_layout()
+    fig.savefig(ASSETS / "fig2_forecast_uncertainty_errors.png")
+    plt.close(fig)
+
+
+def fig3_milp_pareto_fairness(milp: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
+
+    pts = milp["pareto_frontier_60km_100pct_fc20"]
+    co2s = [p["transport_co2e_kg"] for p in pts]
+    costs = [p["total_cost_cad"] for p in pts]
+    routes = [p["active_routes"] for p in pts]
+
+    ax1.plot(co2s, costs, "o-", color="#0f766e", lw=2.2, ms=7)
+    for c_val, cost_val, r_val in zip(co2s, costs, routes, strict=True):
+        ax1.annotate(
+            f"{r_val} routes\nCAD {cost_val:.1f}",
+            (c_val, cost_val),
+            textcoords="offset points",
+            xytext=(6, 5),
+            fontsize=8,
+            color="#1e293b",
+        )
+    ax1.set_xlabel("Weekly Transport Emissions (kg CO₂e, UK DESNZ 2025 HGV factor)")
+    ax1.set_ylabel("Total Weekly Network Cost (CAD, incl. fixed dispatch)")
+    ax1.set_title("A. MILP Cost vs. Transport CO₂e Pareto Frontier (r=60km, F=20 CAD)")
+
+    fa = milp["fairness_analysis"]
+    sites = list(fa["cost_only"]["fairness"]["site_diversion_pct"].keys())
+    c_only = [fa["cost_only"]["fairness"]["site_diversion_pct"][s] for s in sites]
+    eq_fl = [fa["equity_floor_60pct"]["fairness"]["site_diversion_pct"][s] for s in sites]
+    x = np.arange(len(sites))
+    w = 0.36
+    ax2.bar(x - w / 2, c_only, width=w, color="#64748b", label="Cost-Only MILP (Gini=0.186)")
+    ax2.bar(x + w / 2, eq_fl, width=w, color="#0f766e", label="Equity-Floor >=60% (+4.04 CAD, Gini=0.106)")
+    ax2.axhline(60, color="#d97706", ls="--", lw=1.2, label="60% Fairness Floor")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(sites)
+    ax2.set_ylim(0, 115)
+    ax2.set_ylabel("Factory Regional Diversion (%)")
+    ax2.set_title("B. Spatial Fairness Under Binding Capacity (r=60km, 75% Cap.)")
+    ax2.legend(fontsize=8, frameon=True, loc="lower left")
+
+    fig.tight_layout()
+    fig.savefig(ASSETS / "fig3_milp_pareto_fairness.png")
+    plt.close(fig)
+
+
+def fig4_quebec_bsl_regional(qc: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.5))
+
+    mrcs = qc["mrcs"]
+    names = [m["mrc"] for m in mrcs]
+    inside = [m["inside_t"] for m in mrcs]
+    outside = [m["outside_t"] for m in mrcs]
+    y = np.arange(len(names))
+
+    ax1.barh(y, inside, color="#15803d", label="Disposed Inside MRC (t)")
+    ax1.barh(y, outside, left=inside, color="#ea580c", label="Exported Outside MRC (t)")
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(names)
+    ax1.invert_yaxis()
+    ax1.set_xlabel("2023 ICI Disposed Tonnage (metric tonnes, Real MELCCFP Data)")
+    ax1.set_title("A. Bas-Saint-Laurent 8-MRC ICI Disposal (29,816 t total)")
+    ax1.legend(fontsize=8.5, frameon=True)
+
+    comp = qc["audit_2000t_comparison"]
+    exp_mrcs = list(comp["equity_policy_t"].keys())
+    vol_vals = [comp["volume_policy_t"][m] for m in exp_mrcs]
+    eq_vals = [comp["equity_policy_t"][m] for m in exp_mrcs]
+    x = np.arange(len(exp_mrcs))
+    w = 0.36
+    ax2.bar(x - w / 2, vol_vals, width=w, color="#475569", label="Volume-First Policy")
+    ax2.bar(x + w / 2, eq_vals, width=w, color="#0f766e", label="Proportional Equity Policy (21.3% each)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(exp_mrcs, rotation=15, ha="right")
+    ax2.set_ylabel("Hypothetical Audit Coverage (tonnes / yr)")
+    ax2.set_title("B. Shared Regional Audit Allocation (2,000 t/yr Hypothetical)")
+    ax2.legend(fontsize=8.5, frameon=True)
+
+    fig.tight_layout()
+    fig.savefig(ASSETS / "fig4_quebec_bsl_regional.png")
+    plt.close(fig)
+
+
+def fig5_environmental_scenarios(env: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
+
+    ts = env["transport_ghg_sensitivity"]
+    labels = [
+        "UK DESNZ\nArticulated",
+        "UK DESNZ\nAll HGVs",
+        "US EPA\nMHD Truck",
+        "UK DESNZ\nRigid HGV",
     ]
+    keys = [
+        "uk_desnz_2025_artic_avg",
+        "uk_desnz_2025_all_hgv_avg",
+        "us_epa_2025_mhd_truck",
+        "uk_desnz_2025_rigid_avg",
+    ]
+    opt_vals = [ts[k]["optimized_one_way_kg_co2e"] for k in keys]
+    ext_vals = [ts[k]["external_only_one_way_kg_co2e"] for k in keys]
+    x = np.arange(len(labels))
+    w = 0.36
+    ax1.bar(x - w / 2, ext_vals, width=w, color="#94a3b8", label="External-Only Baseline (180 km)")
+    ax1.bar(x + w / 2, opt_vals, width=w, color="#0f766e", label="MILP Regional Routing (60 km)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels)
+    ax1.set_ylabel("Estimated Weekly Transport GHG (kg CO₂e)")
+    ax1.set_title("A. Transport CO₂e Sensitivity (Verified 2025 Factors)")
+    ax1.legend(fontsize=8.5, frameon=True)
 
-    # Custom label offsets so zero labels overlap nodes or edges
-    edge_offsets = {
-        (0, 0): (-2.0, 4.5),
-        (1, 0): (2.5, 4.2),
-        (2, 1): (-7.5, 1.0),
-        (3, 1): (8.5, -0.5),
-        (4, 1): (-6.0, 2.0),
-        (4, 2): (4.0, 3.8),
-        (5, 2): (8.5, 1.5),
-    }
-    hub_label_offsets = {
-        0: (0.0, -5.8, "center", "top"),
-        1: (6.0, -0.5, "left", "center"),
-        2: (3.0, 5.2, "left", "bottom"),
-    }
+    en = env["energy_consumption_scenarios_parametric"]
+    s_labels = ["Low\n(0.35 kWh/kg)", "Baseline\n(0.65 kWh/kg)", "High\n(1.10 kWh/kg)"]
+    s_keys = [
+        "low_energy_manual_dismantling",
+        "baseline_mechanical_separation",
+        "high_energy_fine_milling",
+    ]
+    kwhs = [en[k]["weekly_electricity_kwh"] for k in s_keys]
+    bars = ax2.bar(s_labels, kwhs, color=["#14b8a6", "#0f766e", "#0f172a"], width=0.52)
+    ax2.set_ylabel("Estimated Weekly Hub Electricity (kWh)")
+    ax2.set_title("B. Parametric Processing Energy Scenarios (Assumptions)")
+    for b, val in zip(bars, kwhs, strict=True):
+        ax2.text(b.get_x() + b.get_width() / 2, val + 3, f"{val:.1f} kWh", ha="center", fontsize=9)
+    ax2.set_ylim(0, max(kwhs) * 1.18)
 
-    for ax, (radius, scale, title) in zip(axes, scenarios, strict=True):
-        p = c.plan(supply, radius, scale)
-        flow = np.array(p["flow"])
-        local = float(flow.sum())
-        ext_total = float(supply.sum()) - local
-
-        for i, pt in enumerate(c.SITES):
-            for j, hb in enumerate(c.HUBS):
-                if c.KM[i, j] <= radius:
-                    ax.plot(
-                        [pt[0], hb[0]], [pt[1], hb[1]], color="#cbd5e1", ls="--", lw=1.0, zorder=1
-                    )
-
-        for i, pt in enumerate(c.SITES):
-            for j, hb in enumerate(c.HUBS):
-                kg = flow[i, j]
-                if kg > 0.01:
-                    lw = 1.6 + kg / 6.5
-                    ax.plot(
-                        [pt[0], hb[0]], [pt[1], hb[1]], color=EMERALD, lw=lw, alpha=0.88, zorder=2
-                    )
-                    dx, dy = edge_offsets.get((i, j), (0.0, 2.2))
-                    mx, my = (pt[0] + hb[0]) / 2 + dx, (pt[1] + hb[1]) / 2 + dy
-                    ax.text(
-                        mx,
-                        my,
-                        f"{kg:.1f} kg",
-                        ha="center",
-                        va="center",
-                        fontsize=7.6,
-                        fontweight="bold",
-                        color=TEAL,
-                        bbox={
-                            "boxstyle": "round,pad=0.2",
-                            "fc": "#ffffff",
-                            "ec": "#cbd5e1",
-                            "lw": 0.6,
-                        },
-                        zorder=4,
-                    )
-
-        for j, hb in enumerate(c.HUBS):
-            used = float(flow[:, j].sum())
-            cap = float(c.CAPACITY[j] * scale / 100.0)
-            is_full = used >= cap * 0.99
-            col = AMBER if is_full else TEAL
-            ax.scatter(
-                [hb[0]],
-                [hb[1]],
-                marker="s",
-                s=240,
-                color=col,
-                edgecolors="#ffffff",
-                lw=1.5,
-                zorder=5,
-            )
-            ax.text(
-                hb[0],
-                hb[1],
-                "ABC"[j],
-                ha="center",
-                va="center",
-                color="#d4f58c",
-                fontweight="bold",
-                fontsize=9.5,
-                zorder=6,
-            )
-            dx, dy, ha, va = hub_label_offsets[j]
-            ax.text(
-                hb[0] + dx,
-                hb[1] + dy,
-                f"Hub {'ABC'[j]}: {used:.1f}/{cap:.0f} kg" + (" (FULL)" if is_full else ""),
-                ha=ha,
-                va=va,
-                fontsize=7.6,
-                fontweight="bold",
-                color=col,
-                bbox={"boxstyle": "round,pad=0.18", "fc": "#ffffff", "alpha": 0.85, "ec": "none"},
-            )
-
-        for i, pt in enumerate(c.SITES):
-            ext_i = max(0.0, float(supply[i] - flow[i].sum()))
-            edge = CORAL if ext_i > 0.05 else EMERALD
-            ax.scatter(
-                [pt[0]],
-                [pt[1]],
-                marker="o",
-                s=195,
-                color="#ffffff",
-                edgecolors=edge,
-                lw=2.3,
-                zorder=5,
-            )
-            ax.text(
-                pt[0],
-                pt[1],
-                f"F{i + 1}",
-                ha="center",
-                va="center",
-                color=TEAL,
-                fontweight="bold",
-                fontsize=8.5,
-                zorder=6,
-            )
-            if ext_i > 0.05:
-                ax.text(
-                    pt[0],
-                    pt[1] - 5.2,
-                    f"External: {ext_i:.2f} kg",
-                    ha="center",
-                    va="top",
-                    fontsize=7.6,
-                    fontweight="bold",
-                    color=CORAL,
-                )
-
-        ax.set_title(
-            f"{title}\nRegional: {local:.2f} kg ({100 * local / supply.sum():.1f}%) · "
-            f"External: {ext_total:.2f} kg · Savings: CAD {p['savings']:.2f}/wk",
-            fontsize=9.5,
-        )
-        ax.set_xlabel("Synthetic Regional Easting (km)")
-        ax.set_xlim(-14, 152)
-        ax.set_ylim(-10, 44)
-        ax.grid(True, alpha=0.6)
-        ax.spines[["top", "right"]].set_visible(False)
-
-    axes[0].set_ylabel("Synthetic Regional Northing (km)")
     fig.tight_layout()
-    fig.savefig(ASSETS / "fig3_network_allocation.png", dpi=300, bbox_inches="tight")
+    fig.savefig(ASSETS / "fig5_environmental_scenarios.png")
     plt.close(fig)
 
 
 def main() -> None:
-    data = c.simulate()
-    supply, _, _ = c.forecast(data)
-    eval_out = c.evaluate_models(data)
-    make_fig1(data, eval_out)
-    make_fig2(supply)
-    make_fig3(supply)
-    print("Generated 3 publication-quality figures in", ASSETS)
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    fig1_ml_benchmark_and_shap(_load("forecasting_results.json"))
+    fig2_forecast_uncertainty_errors(_load("forecasting_results.json"))
+    fig3_milp_pareto_fairness(_load("milp_results.json"))
+    fig4_quebec_bsl_regional(_load("regional_quebec_results.json"))
+    fig5_environmental_scenarios(_load("environmental_results.json"))
+    print("Generated 5 publication figures in docs/assets/.")
 
 
 if __name__ == "__main__":
