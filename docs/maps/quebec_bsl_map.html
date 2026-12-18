@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_df53129d66119dc65745e03480e60777 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+    <div style="position:fixed;bottom:20px;left:20px;z-index:9999;background:white;
+                padding:10px 12px;border:1px solid #ccc;border-radius:8px;font-size:12px;
+                box-shadow:0 2px 6px rgba(0,0,0,0.15);">
+      <b>Bas-Saint-Laurent ICI Disposal (2023, Real Data)</b><br>
+      <span style="color:#1b7837;">&#9679;</span> Disposed inside MRC (4 MRCs)<br>
+      <span style="color:#d95f02;">&#9679;</span> Exported outside MRC (4 MRCs, 9,399 t)<br>
+      <span style="color:#003366;">&#9632;</span> Hypothetical regional hub (modeling only)
+    </div>
+    
+    
+            <div class="folium-map" id="map_df53129d66119dc65745e03480e60777" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_df53129d66119dc65745e03480e60777 = L.map(
+                "map_df53129d66119dc65745e03480e60777",
+                {
+                    center: [48.2, -68.65],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_200596da903c5b8e193a9928710cb272 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_200596da903c5b8e193a9928710cb272.addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+            var circle_marker_fbb0d913f74aa535402ef4665225929a = L.circleMarker(
+                [48.4667, -67.4333],
+                {"bubblingMouseEvents": true, "color": "#d95f02", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d95f02", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.186153846153847, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_78bc0c86c96479ff8657e410c3c956f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e128d6ac5f4b33f00a88a7743782ebde = $(`<div id="html_e128d6ac5f4b33f00a88a7743782ebde" style="width: 100.0%; height: 100.0%;"><b>La Matapédia</b> (Real MRC seat)<br>Population: 17,830<br>Inside-MRC disposal: 0 t<br>Outside-MRC disposal: 2,071 t<br>Total ICI (2023): 2,071 t (116.2 kg/cap)<br>Est. road distance to nearest hypothetical hub: 52.1 km</div>`)[0];
+                popup_78bc0c86c96479ff8657e410c3c956f2.setContent(html_e128d6ac5f4b33f00a88a7743782ebde);
+            
+        
+
+        circle_marker_fbb0d913f74aa535402ef4665225929a.bindPopup(popup_78bc0c86c96479ff8657e410c3c956f2)
+        ;
+
+        
+    
+    
+            circle_marker_fbb0d913f74aa535402ef4665225929a.bindTooltip(
+                `<div>
+                     La Matapédia: 2,071 t (Exports out-of-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_424e28142dda0082448590356cc94b03 = L.circleMarker(
+                [48.85, -67.5333],
+                {"bubblingMouseEvents": true, "color": "#1b7837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1b7837", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.792307692307691, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_7e4a7538aa6251df2508e258e5a459c6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ae5f40208b79c9affaabd7b3a508f6bb = $(`<div id="html_ae5f40208b79c9affaabd7b3a508f6bb" style="width: 100.0%; height: 100.0%;"><b>La Matanie</b> (Real MRC seat)<br>Population: 21,346<br>Inside-MRC disposal: 3,115 t<br>Outside-MRC disposal: 0 t<br>Total ICI (2023): 3,115 t (145.9 kg/cap)<br>Est. road distance to nearest hypothetical hub: 34.3 km</div>`)[0];
+                popup_7e4a7538aa6251df2508e258e5a459c6.setContent(html_ae5f40208b79c9affaabd7b3a508f6bb);
+            
+        
+
+        circle_marker_424e28142dda0082448590356cc94b03.bindPopup(popup_7e4a7538aa6251df2508e258e5a459c6)
+        ;
+
+        
+    
+    
+            circle_marker_424e28142dda0082448590356cc94b03.bindTooltip(
+                `<div>
+                     La Matanie: 3,115 t (Disposed in-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28b999b739ea50e8c3ceb209e2fc7aa4 = L.circleMarker(
+                [48.6, -68.1833],
+                {"bubblingMouseEvents": true, "color": "#d95f02", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d95f02", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.647692307692306, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_0c2459676aefd026e8a1b914a0a52fd4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7b73ce64d5764cba3735ba6996894111 = $(`<div id="html_7b73ce64d5764cba3735ba6996894111" style="width: 100.0%; height: 100.0%;"><b>La Mitis</b> (Real MRC seat)<br>Population: 18,542<br>Inside-MRC disposal: 0 t<br>Outside-MRC disposal: 3,021 t<br>Total ICI (2023): 3,021 t (162.9 kg/cap)<br>Est. road distance to nearest hypothetical hub: 35.0 km</div>`)[0];
+                popup_0c2459676aefd026e8a1b914a0a52fd4.setContent(html_7b73ce64d5764cba3735ba6996894111);
+            
+        
+
+        circle_marker_28b999b739ea50e8c3ceb209e2fc7aa4.bindPopup(popup_0c2459676aefd026e8a1b914a0a52fd4)
+        ;
+
+        
+    
+    
+            circle_marker_28b999b739ea50e8c3ceb209e2fc7aa4.bindTooltip(
+                `<div>
+                     La Mitis: 3,021 t (Exports out-of-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81bcfcde9f86638411b3e997ddc1c46f = L.circleMarker(
+                [48.4489, -68.5239],
+                {"bubblingMouseEvents": true, "color": "#1b7837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1b7837", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.18769230769231, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_dd92bac3d2d2f674251bbef2ec3cf420 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_406f9b5443a336bee7779ab9aec3065a = $(`<div id="html_406f9b5443a336bee7779ab9aec3065a" style="width: 100.0%; height: 100.0%;"><b>Rimouski-Neigette</b> (Real MRC seat)<br>Population: 58,404<br>Inside-MRC disposal: 9,872 t<br>Outside-MRC disposal: 0 t<br>Total ICI (2023): 9,872 t (169.0 kg/cap)<br>Est. road distance to nearest hypothetical hub: 2.4 km</div>`)[0];
+                popup_dd92bac3d2d2f674251bbef2ec3cf420.setContent(html_406f9b5443a336bee7779ab9aec3065a);
+            
+        
+
+        circle_marker_81bcfcde9f86638411b3e997ddc1c46f.bindPopup(popup_dd92bac3d2d2f674251bbef2ec3cf420)
+        ;
+
+        
+    
+    
+            circle_marker_81bcfcde9f86638411b3e997ddc1c46f.bindTooltip(
+                `<div>
+                     Rimouski-Neigette: 9,872 t (Disposed in-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_485bfc030f79da6edd99e7df1ed4c708 = L.circleMarker(
+                [48.1267, -69.1767],
+                {"bubblingMouseEvents": true, "color": "#d95f02", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d95f02", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.223076923076924, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_6bd2fa9cf0023fb19a71293be0f57191 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_82c743627421de7658f682924a8b65a3 = $(`<div id="html_82c743627421de7658f682924a8b65a3" style="width: 100.0%; height: 100.0%;"><b>Les Basques</b> (Real MRC seat)<br>Population: 9,034<br>Inside-MRC disposal: 0 t<br>Outside-MRC disposal: 2,095 t<br>Total ICI (2023): 2,095 t (231.9 kg/cap)<br>Est. road distance to nearest hypothetical hub: 51.2 km</div>`)[0];
+                popup_6bd2fa9cf0023fb19a71293be0f57191.setContent(html_82c743627421de7658f682924a8b65a3);
+            
+        
+
+        circle_marker_485bfc030f79da6edd99e7df1ed4c708.bindPopup(popup_6bd2fa9cf0023fb19a71293be0f57191)
+        ;
+
+        
+    
+    
+            circle_marker_485bfc030f79da6edd99e7df1ed4c708.bindTooltip(
+                `<div>
+                     Les Basques: 2,095 t (Exports out-of-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49dcc59d5210c9b5a2b35185a070128c = L.circleMarker(
+                [47.8364, -69.5356],
+                {"bubblingMouseEvents": true, "color": "#1b7837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1b7837", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.366153846153846, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_eb921681e5ed17a6bb0bc940568a00eb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f6a30e04a762902992ed645df6490100 = $(`<div id="html_f6a30e04a762902992ed645df6490100" style="width: 100.0%; height: 100.0%;"><b>Rivière-du-Loup</b> (Real MRC seat)<br>Population: 36,028<br>Inside-MRC disposal: 4,788 t<br>Outside-MRC disposal: 0 t<br>Total ICI (2023): 4,788 t (132.9 kg/cap)<br>Est. road distance to nearest hypothetical hub: 1.6 km</div>`)[0];
+                popup_eb921681e5ed17a6bb0bc940568a00eb.setContent(html_f6a30e04a762902992ed645df6490100);
+            
+        
+
+        circle_marker_49dcc59d5210c9b5a2b35185a070128c.bindPopup(popup_eb921681e5ed17a6bb0bc940568a00eb)
+        ;
+
+        
+    
+    
+            circle_marker_49dcc59d5210c9b5a2b35185a070128c.bindTooltip(
+                `<div>
+                     Rivière-du-Loup: 4,788 t (Disposed in-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b37186df10bfada83d2182f9f8b5986a = L.circleMarker(
+                [47.6833, -68.8833],
+                {"bubblingMouseEvents": true, "color": "#1b7837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1b7837", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.064615384615385, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_ca69c4bf32188220afc7ffb37e244ec0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f269beea295c750ad0d75d60883b44ae = $(`<div id="html_f269beea295c750ad0d75d60883b44ae" style="width: 100.0%; height: 100.0%;"><b>Témiscouata</b> (Real MRC seat)<br>Population: 19,729<br>Inside-MRC disposal: 2,642 t<br>Outside-MRC disposal: 0 t<br>Total ICI (2023): 2,642 t (133.9 kg/cap)<br>Est. road distance to nearest hypothetical hub: 63.6 km</div>`)[0];
+                popup_ca69c4bf32188220afc7ffb37e244ec0.setContent(html_f269beea295c750ad0d75d60883b44ae);
+            
+        
+
+        circle_marker_b37186df10bfada83d2182f9f8b5986a.bindPopup(popup_ca69c4bf32188220afc7ffb37e244ec0)
+        ;
+
+        
+    
+    
+            circle_marker_b37186df10bfada83d2182f9f8b5986a.bindTooltip(
+                `<div>
+                     Témiscouata: 2,642 t (Disposed in-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f188daf751d1cf119b268bbc80cec1f = L.circleMarker(
+                [47.5617, -69.8736],
+                {"bubblingMouseEvents": true, "color": "#d95f02", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d95f02", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.403076923076924, "stroke": true, "weight": 3}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+        var popup_aeb0b65b1a7bb3577284d87adb4de15f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ab839c0b634d6ae48487de94bee6b667 = $(`<div id="html_ab839c0b634d6ae48487de94bee6b667" style="width: 100.0%; height: 100.0%;"><b>Kamouraska</b> (Real MRC seat)<br>Population: 21,234<br>Inside-MRC disposal: 0 t<br>Outside-MRC disposal: 2,212 t<br>Total ICI (2023): 2,212 t (104.2 kg/cap)<br>Est. road distance to nearest hypothetical hub: 51.0 km</div>`)[0];
+                popup_aeb0b65b1a7bb3577284d87adb4de15f.setContent(html_ab839c0b634d6ae48487de94bee6b667);
+            
+        
+
+        circle_marker_0f188daf751d1cf119b268bbc80cec1f.bindPopup(popup_aeb0b65b1a7bb3577284d87adb4de15f)
+        ;
+
+        
+    
+    
+            circle_marker_0f188daf751d1cf119b268bbc80cec1f.bindTooltip(
+                `<div>
+                     Kamouraska: 2,212 t (Exports out-of-MRC)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_17cf0485cf49e39908608e29a7560b79 = L.marker(
+                [47.84, -69.52],
+                {
+}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+            var icon_14eba8937fb0cdfe6e4863b8bf3e5af2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_427cddc29e976c65b9aa95e3d9f286d3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b33711a958117eb9b243831184c13962 = $(`<div id="html_b33711a958117eb9b243831184c13962" style="width: 100.0%; height: 100.0%;"><b>Rivière-du-Loup Corridor Hub (Hypothetical)</b><br>Status: <i>Hypothetical modeling node</i></div>`)[0];
+                popup_427cddc29e976c65b9aa95e3d9f286d3.setContent(html_b33711a958117eb9b243831184c13962);
+            
+        
+
+        marker_17cf0485cf49e39908608e29a7560b79.bindPopup(popup_427cddc29e976c65b9aa95e3d9f286d3)
+        ;
+
+        
+    
+    
+            marker_17cf0485cf49e39908608e29a7560b79.bindTooltip(
+                `<div>
+                     Rivière-du-Loup Corridor Hub (Hypothetical)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_17cf0485cf49e39908608e29a7560b79.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_17cf0485cf49e39908608e29a7560b79.setIcon(icon_14eba8937fb0cdfe6e4863b8bf3e5af2);
+            
+    
+            var marker_977826bab752d5262cfd8f066ca0c8f9 = L.marker(
+                [48.455, -68.5],
+                {
+}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+            var icon_e4cc1ebd08bd0d3deec9aacb402d12f2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b8f4fc0dc6c0b10de6870590fa82c2ed = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f73f179255ce7cba1351be60f57bdece = $(`<div id="html_f73f179255ce7cba1351be60f57bdece" style="width: 100.0%; height: 100.0%;"><b>Rimouski Industrial Hub (Hypothetical)</b><br>Status: <i>Hypothetical modeling node</i></div>`)[0];
+                popup_b8f4fc0dc6c0b10de6870590fa82c2ed.setContent(html_f73f179255ce7cba1351be60f57bdece);
+            
+        
+
+        marker_977826bab752d5262cfd8f066ca0c8f9.bindPopup(popup_b8f4fc0dc6c0b10de6870590fa82c2ed)
+        ;
+
+        
+    
+    
+            marker_977826bab752d5262cfd8f066ca0c8f9.bindTooltip(
+                `<div>
+                     Rimouski Industrial Hub (Hypothetical)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_977826bab752d5262cfd8f066ca0c8f9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_977826bab752d5262cfd8f066ca0c8f9.setIcon(icon_e4cc1ebd08bd0d3deec9aacb402d12f2);
+            
+    
+            var marker_4dcb43fdc05e2db99aaa17f16f167ed2 = L.marker(
+                [48.72, -67.85],
+                {
+}
+            ).addTo(map_df53129d66119dc65745e03480e60777);
+        
+    
+            var icon_31b7cfcf972e107abbd607588e03cb11 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4c4b2b7d1333ef950438431fec4d9688 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_84f51ccd5818f4645c7e7f95e1d7f659 = $(`<div id="html_84f51ccd5818f4645c7e7f95e1d7f659" style="width: 100.0%; height: 100.0%;"><b>Matane–Mont-Joli Hub (Hypothetical)</b><br>Status: <i>Hypothetical modeling node</i></div>`)[0];
+                popup_4c4b2b7d1333ef950438431fec4d9688.setContent(html_84f51ccd5818f4645c7e7f95e1d7f659);
+            
+        
+
+        marker_4dcb43fdc05e2db99aaa17f16f167ed2.bindPopup(popup_4c4b2b7d1333ef950438431fec4d9688)
+        ;
+
+        
+    
+    
+            marker_4dcb43fdc05e2db99aaa17f16f167ed2.bindTooltip(
+                `<div>
+                     Matane–Mont-Joli Hub (Hypothetical)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4dcb43fdc05e2db99aaa17f16f167ed2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4dcb43fdc05e2db99aaa17f16f167ed2.setIcon(icon_31b7cfcf972e107abbd607588e03cb11);
+            
+</script>
+</html>
