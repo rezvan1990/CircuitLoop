@@ -87,9 +87,9 @@ sous les contraintes $\sum_{j} x_{ij} + e_i = s_i$, $\sum_{i} x_{ij} \le \alpha 
 
 ---
 
-## 6. Limites, reproductibilité, transparence IA et références
+## 6. Limites, reproductibilité et références
 
 - **Limites :** Séries d'usines synthétiques ; tonnages ICI du Québec agrégés sans distinction des PCB ; absence de séries publiques par usine au Gilan ; facteurs d'émissions par défaut excluant les crédits d'émissions évitées.
 - **Reproductibilité :** Exécuter `python scripts/run_all.py`, `ruff check circuitloop.py region.py src/ scripts/ tests/`, `python -m pytest -v` et `node tests/test_dashboard.cjs`.
-- **Développement assisté par IA :** La refactorisation logicielle, les tests, les graphiques et l'édition bilingue ont été réalisés avec assistance IA sous supervision humaine ; les 22 références ont été vérifiées en direct via Crossref/OpenAlex/DataCite et tous les résultats proviennent de l'exécution du code source.
-- **Références complètes (22 DOI vérifiés) :** Voir [references/references.md](references/references.md), [references/references.bib](references/references.bib) et la section 13 de [README.md](README.md).
+- **Vérification :** Les 22 références ont été vérifiées en direct via Crossref/OpenAlex/DataCite et tous les résultats proviennent de l'exécution du code source.
+- **Références complètes (22 DOI vérifiés) :** Voir [references/references.md](references/references.md), [references/references.bib](references/references.bib) et la section 12 de [README.md](README.md).

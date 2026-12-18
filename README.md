@@ -228,13 +228,11 @@ Executed notebooks are available in [notebooks/01_forecasting_and_shap.ipynb](no
 
 ---
 
-## 12. AI-Assisted Development Disclosure
-
-Code modularization, test scaffolding, figure generation scripts, and bilingual documentation editing were developed with AI coding assistance under human research direction. Every academic reference DOI was verified against live Crossref, OpenAlex, or DataCite APIs; emission factors were extracted directly from official US EPA (2025) and UK DESNZ (2025) workbooks; and all reported metrics are reproducible by running `python scripts/run_all.py`.
+Every academic reference DOI was verified against live Crossref, OpenAlex, or DataCite APIs; emission factors were extracted directly from official US EPA (2025) and UK DESNZ (2025) workbooks; and all reported metrics are reproducible by running `python scripts/run_all.py`.
 
 ---
 
-## 13. References
+## 12. References
 
 All 22 peer-reviewed references below (full BibTeX in [references/references.bib](references/references.bib)) were verified against live bibliographic APIs:
 
