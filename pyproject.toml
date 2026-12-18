@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circuitloop"
+version = "1.0.0"
+description = "Machine learning and operations research for industrial waste forecasting, circular economy optimization, and sustainable regional development."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Rezvan Rezaei", email = "Rezvan.ca90@gmail.com" }]
+dependencies = [
+    "numpy>=2.0,<3.0",
+    "scipy>=1.14,<2.0",
+    "scikit-learn>=1.5,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "matplotlib>=3.9",
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "playwright>=1.49",
+]
+
+[tool.setuptools]
+py-modules = ["circuitloop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
