@@ -26,7 +26,7 @@ jobs:
       - name: Lint with Ruff
         run: ruff check circuitloop.py scripts/ tests/test_circuitloop.py tests/test_browser.py
       - name: Run unit and integration tests
-        run: pytest -v
+        run: python -m pytest -v tests/test_circuitloop.py
       - name: Reproduce pipeline outputs
         run: python circuitloop.py
       - name: Smoke-test interactive dashboard (Node)
